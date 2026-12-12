@@ -1,0 +1,8 @@
+# Resolve this relative path from this document, and name the imported model Decay.
+use "models/decay.kdym" as Decay
+
+scenario Trajectory for Decay {
+  times = every 0.1 [h] until 12 [h]
+  report amount
+  metrics { remaining = amount at 6 [h] }
+}

@@ -1,0 +1,12 @@
+{
+  "mcsim_site_sc_Vmax_1": {
+    "source": "sc_Vmax(1)",
+    "conditioned": null,
+    "initial": 0.0026174
+  },
+  "mcsim_site_Km_1": {
+    "source": "Km(1)",
+    "conditioned": null,
+    "initial": 0.965432
+  }
+}

@@ -1,0 +1,27 @@
+model AnalysisDecayExample {
+  param k [1/h] = 0.2
+  state amount [mg] = 100
+  d(amount)/dt = -k * amount
+  output amount
+}
+
+scenario DecayAnalysis for AnalysisDecayExample {
+  times = every 0.1 [h] until 24 [h]
+  report amount
+
+  metrics {
+    peak = cmax(amount)
+    peak_time = tmax(amount)
+    exposure = auc(amount)
+    terminal_rate = elimination_rate_constant(amount)
+    terminal_half_life = half_life(amount)
+  }
+
+  export {
+    formats = json, csv
+  }
+
+  plots {
+    amount_time = time_series(amount)
+  }
+}

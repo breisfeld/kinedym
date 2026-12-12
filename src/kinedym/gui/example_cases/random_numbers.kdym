@@ -1,0 +1,77 @@
+# Translated from MCSim; suggested SciPy method: LSODA
+model MCSim_random {
+  time_unit = [h]
+  units = none
+  param x_beta = 0
+  param x_binomial = 0
+  param x_binomialbeta = 0
+  param x_chi2 = 0
+  param x_cauchy = 0
+  param x_exp = 0
+  param x_gamma = 0
+  param x_genlognormal = 0
+  param x_halfcauchy = 0
+  param x_halfnorm = 0
+  param x_invgamma = 0
+  param x_lognorm = 0
+  param x_lognormv = 0
+  param x_logunif = 0
+  param x_norm = 0
+  param x_normv = 0
+  param x_piecewise = 0
+  param x_poisson = 0
+  param x_studentt = 0
+  param x_truncinvgamma = 0
+  param x_trunclognorm = 0
+  param x_trunclognormv = 0
+  param x_truncnorm = 0
+  param x_truncnormv = 0
+  param x_unif = 0
+  let dummy = 0
+  output dummy
+}
+
+scenario MCSim_random_Trajectory for MCSim_random {
+  times = [h](1)
+  report dummy
+  integration = scipy(
+    method = LSODA,
+    rtol = 1e-05,
+    atol = 1e-07
+  )
+}
+
+montecarlo MCSim_random_MonteCarlo for MCSim_random {
+  samples = 10
+  seed = 45776
+  vary {
+    x_beta ~ scaled_beta(alpha = 2, beta = 2, lower = 1, upper = 5)
+    x_binomial ~ binomial(probability = 0.5, trials = 10)
+    x_binomialbeta ~ binomial_beta(expectation = 1, alpha = 2, beta = 2)
+    x_cauchy ~ cauchy(scale = 1)
+    x_chi2 ~ gamma(shape = 2 / 2, rate = 0.5)
+    x_exp ~ exponential(rate = 1)
+    x_gamma ~ gamma(shape = 2, rate = 2)
+    x_genlognormal ~ genlognormal(mean = 1, sd_normal = 1, sd_log = 2)
+    x_halfcauchy ~ halfcauchy(scale = 1)
+    x_halfnorm ~ halfnormal(sd = 1)
+    x_invgamma ~ invgamma(shape = 2, scale = 2)
+    x_lognorm ~ lognormal(gm = 1, gsd = 2)
+    x_lognormv ~ lognormal(meanlog = log(1), sdlog = sqrt(2))
+    x_logunif ~ loguniform(lower = 1, upper = 10)
+    x_norm ~ normal(mean = 0, sd = 1)
+    x_normv ~ normal(mean = 0, sd = sqrt(2))
+    x_piecewise ~ piecewise_density(minimum = 0, left = 1, right = 2, maximum = 3)
+    x_poisson ~ poisson(rate = 1)
+    x_studentt ~ student_t(df = 2, loc = 1, scale = 2)
+    x_truncinvgamma ~ truncinvgamma(shape = 2, scale = 2, lower = 1, upper = 10)
+    x_trunclognorm ~ trunclognormal(gm = 1, gsd = 2, lower = 0.5, upper = 10)
+    x_trunclognormv ~ trunclognormal(gm = 1, sdlog = sqrt(2), lower = 0.5, upper = 10)
+    x_truncnorm ~ truncnormal(mean = 0, sd = 2, lower = - 2, upper = 2)
+    x_truncnormv ~ truncnormal(mean = 0, sd = sqrt(2), lower = - 2, upper = 2)
+    x_unif ~ uniform(lower = 0, upper = 1)
+  }
+  metrics {
+    dummy_1_h = dummy at 1 [h]
+  }
+}

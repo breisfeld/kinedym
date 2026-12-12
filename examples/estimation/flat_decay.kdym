@@ -1,0 +1,28 @@
+model FittedDecay {
+  param k = 0.2 [1/h]
+  state amount [mg] = 100
+  d(amount)/dt = -k * amount
+  output amount
+}
+
+scenario Default for FittedDecay {
+  times = every 0.5 [h] until 12 [h]
+  report amount
+}
+
+estimation Fit for FittedDecay {
+  data {
+    source "decay_data.csv" {
+      time = "time_h" [h]
+      observe amount = "amount_mg" [mg]
+    }
+  }
+  priors { k ~ lognormal(gm = 0.2, sdlog = 0.5) }
+  likelihood {
+    error = normal
+    noise = 1.0
+  }
+  integration = lsoda(rtol = 1e-9, atol = 1e-12)
+  sampler = nuts(chains = 2, draws = 1000,
+                 tune = 1000, target_accept_prob = 0.9, seed = 42)
+}

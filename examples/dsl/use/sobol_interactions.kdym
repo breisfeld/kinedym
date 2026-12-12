@@ -1,0 +1,17 @@
+# Two independent parameters; first, total and pairwise Sobol effects.
+use "models/decay.kdym" as Decay
+
+sensitivity Interactions for Decay {
+  design sobol {
+    base_samples = 128
+    seed = 0
+    second_order = true
+  }
+  bootstrap_resamples = 1000
+  confidence_level = 0.9
+  parameters {
+    k = [0.1 [1/h], 0.3 [1/h]]
+    initial = [80 [mg], 120 [mg]]
+  }
+  metrics { remaining = amount at 6 [h] }
+}

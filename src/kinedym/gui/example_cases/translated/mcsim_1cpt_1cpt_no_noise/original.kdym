@@ -1,0 +1,93 @@
+# Translated from MCSim; suggested SciPy method: LSODA
+model MCSim_1cpt_1 {
+  time_unit = [h]
+  units = none
+  param ka = 0.1
+  param ke = 0.05
+  param F = 0.75
+  param V = 1
+  param SDb_ka = 0
+  param SDw_ka = 0
+  param SDb_ke = 0
+  param SDw_ke = 0
+  param SDb_V = 0
+  param min_F = 0
+  param max_F = 0
+  param SD_C_central = 0
+  param SD_AUC = 0
+  param CV_C_cen = 0
+  param CV_AUC = 0
+  param CV_C_cen_true = 0
+  param CV_AUC_true = 0
+  let tmp1 = (select(ka != ke -> (F * ka * Dose) / (V * (ka - ke)), otherwise -> (F * Dose) / V))
+  let tmp2 = (select(ka != ke -> 1 - exp (- ke * t), otherwise -> exp (- ka * t)))
+  let tmp3 = (select(ka != ke -> 1 - exp (- ka * t), otherwise -> ka * t))
+  let C_central = (select(ka != ke -> tmp1 * (tmp3 - tmp2), otherwise -> tmp1 * tmp2 * tmp3)) + (0)
+  let AUC = (select(ka != ke -> tmp1 * (tmp2 / ke - tmp3 / ka), otherwise -> tmp1 * (1 - (1 + tmp3) * tmp2) / ke)) + (0)
+  let ln_C_central = (select(C_central > 0 -> log (C_central), otherwise -> - 100))
+  let ln_AUC = (select(AUC > 0 -> log (AUC), otherwise -> - 100))
+  let SD_C_computed = (select(C_central > 0 -> C_central * CV_C_cen, otherwise -> 1e-10))
+  let SD_A_computed = (select(AUC > 0 -> AUC * CV_AUC, otherwise -> 1e-10))
+  let Dose = 1
+  output C_central
+  output AUC
+  output ln_C_central
+  output ln_AUC
+}
+
+scenario MCSim_1cpt_1_Trajectory for MCSim_1cpt_1 {
+  times = [h](1, 5, 10, 15, 20, 40, 60, 100, 140)
+  report C_central, AUC, ln_C_central, ln_AUC
+  integration = scipy(
+    method = LSODA,
+    rtol = 1e-05,
+    atol = 1e-07
+  )
+}
+
+# Translated from MCSim; suggested SciPy method: LSODA
+model MCSim_1cpt_2 {
+  time_unit = [h]
+  units = none
+  param ka = 0.1
+  param ke = 0.05
+  param F = 0.75
+  param V = 1
+  param SDb_ka = 0
+  param SDw_ka = 0
+  param SDb_ke = 0
+  param SDw_ke = 0
+  param SDb_V = 0
+  param min_F = 0
+  param max_F = 0
+  param SD_C_central = 0
+  param SD_AUC = 0
+  param CV_C_cen = 0
+  param CV_AUC = 0
+  param CV_C_cen_true = 0
+  param CV_AUC_true = 0
+  let tmp1 = (select(ka != ke -> (F * ka * Dose) / (V * (ka - ke)), otherwise -> (F * Dose) / V))
+  let tmp2 = (select(ka != ke -> 1 - exp (- ke * t), otherwise -> exp (- ka * t)))
+  let tmp3 = (select(ka != ke -> 1 - exp (- ka * t), otherwise -> ka * t))
+  let C_central = (select(ka != ke -> tmp1 * (tmp3 - tmp2), otherwise -> tmp1 * tmp2 * tmp3)) + (0)
+  let AUC = (select(ka != ke -> tmp1 * (tmp2 / ke - tmp3 / ka), otherwise -> tmp1 * (1 - (1 + tmp3) * tmp2) / ke)) + (0)
+  let ln_C_central = (select(C_central > 0 -> log (C_central), otherwise -> - 100))
+  let ln_AUC = (select(AUC > 0 -> log (AUC), otherwise -> - 100))
+  let SD_C_computed = (select(C_central > 0 -> C_central * CV_C_cen, otherwise -> 1e-10))
+  let SD_A_computed = (select(AUC > 0 -> AUC * CV_AUC, otherwise -> 1e-10))
+  let Dose = 10
+  output C_central
+  output AUC
+  output ln_C_central
+  output ln_AUC
+}
+
+scenario MCSim_1cpt_2_Trajectory for MCSim_1cpt_2 {
+  times = [h](1, 2, 3, 5, 10, 20, 40, 50, 100, 120, 140)
+  report C_central, AUC, ln_C_central, ln_AUC
+  integration = scipy(
+    method = LSODA,
+    rtol = 1e-05,
+    atol = 1e-07
+  )
+}

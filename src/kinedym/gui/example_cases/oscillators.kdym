@@ -1,0 +1,25 @@
+# Translated from MCSim; suggested SciPy method: LSODA
+model MCSim_oscillators {
+  time_unit = [h]
+  units = none
+  param omega_1 = 1
+  param omega_2 = 1.5
+  param k_1 = 1
+  param k_2 = 1
+  state theta_1 [unitless] = 3
+  state theta_2 [unitless] = 0
+  d(theta_1)/dt = omega_1 + k_1 * sin (theta_2 - theta_1)
+  d(theta_2)/dt = omega_2 + k_2 * sin (theta_1 - theta_2)
+  output theta_1
+  output theta_2
+}
+
+scenario MCSim_oscillators_Trajectory for MCSim_oscillators {
+  times = every 0.2 [h] until 200 [h]
+  report theta_1, theta_2
+  integration = scipy(
+    method = LSODA,
+    rtol = 1e-05,
+    atol = 1e-07
+  )
+}

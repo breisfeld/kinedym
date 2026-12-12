@@ -1,0 +1,17 @@
+# Explicit joint effects of independent physical inputs; no correlations.
+use "models/decay.kdym" as Decay
+
+sensitivity GroupedDrivers for Decay {
+  design sobol {
+    base_samples = 128
+    seed = 0
+  }
+  bootstrap_resamples = 1000
+  confidence_level = 0.9
+  parameters {
+    k = [0.1 [1/h], 0.3 [1/h]]
+    initial = [80 [mg], 120 [mg]]
+  }
+  groups { kinetics_and_dose = [k, initial] }
+  metrics { remaining = amount at 6 [h] }
+}

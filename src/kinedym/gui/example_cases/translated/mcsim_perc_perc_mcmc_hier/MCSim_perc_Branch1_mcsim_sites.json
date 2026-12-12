@@ -1,0 +1,72 @@
+{
+  "mcsim_site_sc_Vmax_1": {
+    "source": "sc_Vmax(1)",
+    "conditioned": null,
+    "initial": 0.0724636
+  },
+  "mcsim_site_Km_1": {
+    "source": "Km(1)",
+    "conditioned": null,
+    "initial": 29.6317
+  },
+  "mcsim_site_sc_Vmax_1_1": {
+    "source": "sc_Vmax(1.1)",
+    "conditioned": null,
+    "initial": 0.0111702
+  },
+  "mcsim_site_Km_1_1": {
+    "source": "Km(1.1)",
+    "conditioned": null,
+    "initial": 13.3941
+  },
+  "mcsim_site_sc_Vmax_1_2": {
+    "source": "sc_Vmax(1.2)",
+    "conditioned": null,
+    "initial": 0.232107
+  },
+  "mcsim_site_Km_1_2": {
+    "source": "Km(1.2)",
+    "conditioned": null,
+    "initial": 272.257
+  },
+  "mcsim_site_sc_Vmax_1_3": {
+    "source": "sc_Vmax(1.3)",
+    "conditioned": null,
+    "initial": 0.103023
+  },
+  "mcsim_site_Km_1_3": {
+    "source": "Km(1.3)",
+    "conditioned": null,
+    "initial": 71.3325
+  },
+  "mcsim_site_sc_Vmax_1_4": {
+    "source": "sc_Vmax(1.4)",
+    "conditioned": null,
+    "initial": 0.0639919
+  },
+  "mcsim_site_Km_1_4": {
+    "source": "Km(1.4)",
+    "conditioned": null,
+    "initial": 27.2901
+  },
+  "mcsim_site_sc_Vmax_1_5": {
+    "source": "sc_Vmax(1.5)",
+    "conditioned": null,
+    "initial": 0.0899268
+  },
+  "mcsim_site_Km_1_5": {
+    "source": "Km(1.5)",
+    "conditioned": null,
+    "initial": 110.249
+  },
+  "mcsim_site_sc_Vmax_1_6": {
+    "source": "sc_Vmax(1.6)",
+    "conditioned": null,
+    "initial": 0.0374095
+  },
+  "mcsim_site_Km_1_6": {
+    "source": "Km(1.6)",
+    "conditioned": null,
+    "initial": 103.541
+  }
+}

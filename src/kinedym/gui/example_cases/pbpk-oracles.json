@@ -1,0 +1,27 @@
+{
+  "schema": "kinedym.mcsim-example-oracles/v1",
+  "cases": [
+    {
+      "case": "pbpk_man",
+      "version": "6.2.0",
+      "model": "PBPK_base/pbpk_man.model",
+      "input": "PBPK_base/pbpk_man.in",
+      "model_sha256": "f4e272d03516cb267e5ee46e166deb3a5bf0c735b2cc90252deab15653a4f4ef",
+      "input_sha256": "cba4ff3f26168ab134b66d77689fb71edf9bf0ed12e94151d15cc7f91c9359af",
+      "oracle_input_sha256": "ddd856d31ca69eb948e5d15a2a61838e8527bd30aa073c8e92e8e93b9218c6e5",
+      "reference_sha256": "bfcc938d20dbc60556306462df8097246364c3e7e3868e7c355c372183a3420b",
+      "integrator": "Lsodes(rtol=1e-10, atol=1e-12, method=1)"
+    },
+    {
+      "case": "pbpk_woman",
+      "version": "6.2.0",
+      "model": "PBPK_base/pbpk_woman.model",
+      "input": "PBPK_base/pbpk_woman.in",
+      "model_sha256": "15720a9a359a19516fe09318aeb93386c23019762d0c8956d5cd6ea45c51fcd0",
+      "input_sha256": "706d903157d28d8a7751f7709c7c1ed0ff4a6d915ce789c8e40fa557f8e33c59",
+      "oracle_input_sha256": "d9ae1e9db0daa2fc6d257e22bd04d6bc914ccaef7f819d52d726cb042d778aad",
+      "reference_sha256": "548802827d6b706dcdfd51339e9f5cbb56244c0f24a8a5226781c98a0ffea6f2",
+      "integrator": "Lsodes(rtol=1e-10, atol=1e-12, method=1)"
+    }
+  ]
+}

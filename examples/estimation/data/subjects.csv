@@ -1,0 +1,7 @@
+time_h,amount_mg,STUDYID,SUBJID,weight_kg
+0,100.0,S1,A,60
+4,50.4,S1,A,60
+0,100.0,S1,B,80
+4,40.1,S1,B,80
+0,100.0,S2,C,70
+4,44.9,S2,C,70

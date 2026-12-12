@@ -1,0 +1,103 @@
+function flow_limited(flow, source_conc, tissue_conc, partition) {
+  return flow * (source_conc - tissue_conc / partition)
+}
+
+function saturable_transport(conc, Vmax, Km) {
+  return Vmax * conc / (Km + conc)
+}
+
+model EstimableComplexPbpk {
+  param BW [kg] = 70
+  param body_density [kg/L] = 1
+  param QCC [L/h/kg^0.75] = 15
+  param VBC [unitless] = 0.07
+  param VLC [unitless] = 0.026
+  param VFC [unitless] = 0.21
+  param QLC [unitless] = 0.25
+  param QFC [unitless] = 0.05
+  param PL [unitless] = 4.0
+  param k [1/h] = 0.08
+  param Vmax_transport [mg/h] = 5
+  param Km_transport [mg/L] = 2
+  param ka [1/h] = 0.8
+  param QC [L/h] = QCC * BW^0.75
+  param dose = 25 [mg]
+
+  compartment blood {
+    volume [L] = VBC * (BW / body_density)
+  }
+
+  compartment liver {
+    volume [L] = VLC * (BW / body_density)
+  }
+
+  param Q_liver [L/h] = QLC * QC
+  let liver_uptake [mg/h] = flow_limited(Q_liver, blood.conc, liver.conc, PL)
+  let liver_elim [mg/h] = k * liver.amount
+
+  compartment fat_vascular {
+    volume [L] = 0.02 * VFC * (BW / body_density)
+  }
+  compartment fat_tissue {
+    volume [L] = 0.98 * VFC * (BW / body_density)
+  }
+
+  param Q_fat [L/h] = QFC * QC
+  let fat_perfusion [mg/h] = Q_fat * (blood.conc - fat_vascular.conc)
+  let fat_transport [mg/h] = saturable_transport(
+    fat_vascular.conc, Vmax_transport, Km_transport
+  )
+
+  state liver.amount [mg] = 0
+  state fat_vascular.amount [mg] = 0
+  state fat_tissue.amount [mg] = 0
+  state blood.amount [mg] = 0
+  state gut [mg] = 0
+  let absorption = ka * gut
+  d(gut)/dt = -absorption
+
+  d(liver.amount)/dt = liver_uptake - liver_elim
+  d(fat_vascular.amount)/dt = fat_perfusion - fat_transport
+  d(fat_tissue.amount)/dt = fat_transport
+  d(blood.amount)/dt = absorption - liver_uptake - fat_perfusion
+
+  event loading {
+    at = 0 [h]
+    add blood.amount = 50 [mg]
+  }
+
+  event oral_maintenance {
+    at = every 12 [h] from 8 [h] for 4
+    add gut = dose
+  }
+
+  output blood.conc
+  output liver.conc
+  output fat_tissue.conc
+}
+
+scenario Default for EstimableComplexPbpk {
+  times = every 0.25 [h] until 72 [h]
+  report blood.conc
+  report liver.conc
+  report fat_tissue.conc
+}
+
+estimation ComplexFit for EstimableComplexPbpk {
+  data {
+    source "data/complex_pbpk_observations.csv" {
+      time = "time_h" [h]
+      observe blood.conc = "blood_conc_mg_L" [mg/L]
+    }
+  }
+  priors {
+    k ~ lognormal(gm = 0.08, sdlog = 0.45)
+    ka ~ lognormal(gm = 0.8, sdlog = 0.45)
+  }
+  likelihood {
+    error = normal
+    noise = 0.03
+  }
+  sampler = nuts(chains = 2, draws = 25, tune = 25,
+    target_accept_prob = 0.8, max_tree_depth = 4, seed = 20260902)
+}

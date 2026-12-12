@@ -1,0 +1,13 @@
+model OneCompartmentIvExample {
+  param CL [L/h] = 5
+  compartment central { volume [L] = 10 }
+  state central.amount [mg] = 100
+  d(central.amount)/dt = -CL * central.conc
+
+  output central.amount, central.conc
+}
+
+scenario Default for OneCompartmentIvExample {
+  times = every 0.1 [h] until 24 [h]
+  report central.amount, central.conc
+}

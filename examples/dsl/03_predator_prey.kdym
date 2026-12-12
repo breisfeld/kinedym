@@ -1,0 +1,19 @@
+model PredatorPreyExample {
+  param alpha [1/h] = 1.1
+  param beta [1/h/mg] = 0.04
+  param delta [1/h/mg] = 0.01
+  param gamma [1/h] = 0.4
+
+  state prey [mg] = 40
+  state predator [mg] = 9
+
+  d(prey)/dt = alpha * prey - beta * prey * predator
+  d(predator)/dt = delta * prey * predator - gamma * predator
+
+  output prey, predator
+}
+
+scenario Default for PredatorPreyExample {
+  times = every 0.05 [h] until 15 [h]
+  report prey, predator
+}

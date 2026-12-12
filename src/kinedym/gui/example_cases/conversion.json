@@ -1,0 +1,1664 @@
+{
+  "cases": [
+    {
+      "case": "oscillators",
+      "model": "oscillators/oscillators.model",
+      "input": "oscillators/oscillators.in",
+      "model_sha256": "e03e7274fb2ff081d114aa180eb03ba70697a50c3dc1a5e4bff4f6e148953e0a",
+      "input_sha256": "d42b7e8c9c22413153b900439dbe2dbaa55fe22febc5b8a5ff654bc930b0f86d",
+      "dsl_sha256": "90e881222c5a309a8d8b8e526ae79db17a9f365362172c8e13bbd835a6d1f03a",
+      "original_dsl_sha256": "53255c3d6889a06440026330d83a446e19b9425ed79dde20a70db5c0a4bbc730",
+      "time_unit": "h",
+      "reference_sampler": null,
+      "reference_draws": null,
+      "reference_tune": null,
+      "initial_trace": null,
+      "initial_trace_sha256": null,
+      "reference_output": null,
+      "reference_output_sha256": null,
+      "generated_files": {},
+      "compatibility_version": "6.2.0",
+      "warnings": [
+        {
+          "code": "MCSIM101",
+          "message": "MCSim has no unit metadata; translated model quantities are unannotated"
+        }
+      ]
+    },
+    {
+      "case": "events",
+      "model": "events/event.model",
+      "input": "events/event.in",
+      "model_sha256": "1614f9c5fe609696405f563a614ea4bb4a8660dea0f5f5ccffc13462d757bbf1",
+      "input_sha256": "aac431b11a65f1f49c4783ec820ba9d8c99e415ed50c54b6b9bc25b68a5a9035",
+      "dsl_sha256": "da1c012d1ddf4d6998bdde6af29cec3904382decf6fb336bd9d157cdebb7e908",
+      "original_dsl_sha256": "0aa6acc807d3e4737e2b9c35071e3df008e34ff138b028b62a01a1c2d3254bdb",
+      "time_unit": "h",
+      "reference_sampler": null,
+      "reference_draws": null,
+      "reference_tune": null,
+      "initial_trace": null,
+      "initial_trace_sha256": null,
+      "reference_output": null,
+      "reference_output_sha256": null,
+      "generated_files": {},
+      "compatibility_version": "6.2.0",
+      "warnings": [
+        {
+          "code": "MCSIM101",
+          "message": "MCSim has no unit metadata; translated model quantities are unannotated"
+        }
+      ]
+    },
+    {
+      "case": "discontinuity",
+      "model": "discontinuity/discontinuity.model",
+      "input": "discontinuity/discontinuity_lsodes.in",
+      "model_sha256": "d2cd3f77cff0796496a7cf430a32d8e349ba5bcbe7fa32fd9a8b27edb4f20ddc",
+      "input_sha256": "f21c8d630bfeeb4bf9a2f2735d81f47ae89936932c46f448abb033f02e73a664",
+      "dsl_sha256": "ad84f123cc1ecb1f62eb91ccf65c28e7b219b0765dcc03d70fb42d31d4e8e60b",
+      "original_dsl_sha256": "ad84f123cc1ecb1f62eb91ccf65c28e7b219b0765dcc03d70fb42d31d4e8e60b",
+      "time_unit": "h",
+      "reference_sampler": null,
+      "reference_draws": null,
+      "reference_tune": null,
+      "initial_trace": null,
+      "initial_trace_sha256": null,
+      "reference_output": null,
+      "reference_output_sha256": null,
+      "generated_files": {},
+      "compatibility_version": "6.2.0",
+      "warnings": [
+        {
+          "code": "MCSIM101",
+          "message": "MCSim has no unit metadata; translated model quantities are unannotated"
+        },
+        {
+          "code": "MCSIM102",
+          "message": "MCSim LSODES is approximated by SciPy LSODA; algorithms are not identical"
+        }
+      ]
+    },
+    {
+      "case": "diffusion_1",
+      "model": "diffusion/diffusion_1.model",
+      "input": "diffusion/diffusion_1.in",
+      "model_sha256": "05aa2fdd71e662238c51dfc88662f5ddbb3f73b9a79352c4c8e13ae62f5eddbc",
+      "input_sha256": "500220c6be05b6a8ae47dd562b7f030b1a5292b328dbef667b970d4fb8a8bfe0",
+      "dsl_sha256": "c8dca335604edc751c7e0a00856d5a03a5cde88649311ec07a8f09d2a0df4544",
+      "original_dsl_sha256": "c8dca335604edc751c7e0a00856d5a03a5cde88649311ec07a8f09d2a0df4544",
+      "time_unit": "h",
+      "reference_sampler": null,
+      "reference_draws": null,
+      "reference_tune": null,
+      "initial_trace": null,
+      "initial_trace_sha256": null,
+      "reference_output": null,
+      "reference_output_sha256": null,
+      "generated_files": {},
+      "compatibility_version": "6.2.0",
+      "warnings": [
+        {
+          "code": "MCSIM101",
+          "message": "MCSim has no unit metadata; translated model quantities are unannotated"
+        },
+        {
+          "code": "MCSIM102",
+          "message": "MCSim LSODES is approximated by SciPy LSODA; algorithms are not identical"
+        }
+      ]
+    },
+    {
+      "case": "diffusion_2",
+      "model": "diffusion/diffusion_2.model",
+      "input": "diffusion/diffusion_2.in",
+      "model_sha256": "a79f1910bd3c53c8e43d2d65a7b349127b972a89548cd277331796f610a94f6e",
+      "input_sha256": "dad27699acb33335b4420df2d7c4e4766bb29ef32962ec08888d8245511fe6d0",
+      "dsl_sha256": "7c222d89c35666c4ab39d79234e89a3fadaed448d7b8c5138895cf376158e5b5",
+      "original_dsl_sha256": "7c222d89c35666c4ab39d79234e89a3fadaed448d7b8c5138895cf376158e5b5",
+      "time_unit": "h",
+      "reference_sampler": null,
+      "reference_draws": null,
+      "reference_tune": null,
+      "initial_trace": null,
+      "initial_trace_sha256": null,
+      "reference_output": null,
+      "reference_output_sha256": null,
+      "generated_files": {},
+      "compatibility_version": "6.2.0",
+      "warnings": [
+        {
+          "code": "MCSIM101",
+          "message": "MCSim has no unit metadata; translated model quantities are unannotated"
+        },
+        {
+          "code": "MCSIM102",
+          "message": "MCSim's stiff integrator is approximated by SciPy BDF; algorithms are not identical"
+        }
+      ]
+    },
+    {
+      "case": "diffusion_c2",
+      "model": "diffusion/diffusion_c2.model",
+      "input": "diffusion/diffusion_c2.in",
+      "model_sha256": "93c08b9d9688977cf87ea7112585ff4949b736a08551cc4cf9f8a563b4ce6aff",
+      "input_sha256": "cab2ef3042ed5e7dd306625fda7b1cf31718aff4dee15b46934748f621c8cc1d",
+      "dsl_sha256": "01e08f83ec65ca1007f202ae44918eb4c304c6dcfa81f29448d0e1e7ec04559a",
+      "original_dsl_sha256": "35ece781fe3e67598f45b0a410dea2d22f48ee0d02a6e5611c49d2c29f5f02e8",
+      "time_unit": "h",
+      "reference_sampler": null,
+      "reference_draws": null,
+      "reference_tune": null,
+      "initial_trace": null,
+      "initial_trace_sha256": null,
+      "reference_output": null,
+      "reference_output_sha256": null,
+      "generated_files": {},
+      "compatibility_version": "6.2.0",
+      "warnings": [
+        {
+          "code": "MCSIM101",
+          "message": "MCSim has no unit metadata; translated model quantities are unannotated"
+        },
+        {
+          "code": "MCSIM102",
+          "message": "MCSim's stiff integrator is approximated by SciPy BDF; algorithms are not identical"
+        }
+      ]
+    },
+    {
+      "case": "pde2",
+      "model": "pde2/pde2.model",
+      "input": "pde2/pde2.in",
+      "model_sha256": "d43c7b700480ca578d25ef7eec40d40744afe67d383d404d6314b83492d93f86",
+      "input_sha256": "ec97fe633839f8a8b95f37c92801c4482dbe94ad65b6a4bfca309b13b4312b29",
+      "dsl_sha256": "eda5d3f6ac6f4acdb29a601712160e8abe744dd2c2fc3048f4171a9070d77f00",
+      "original_dsl_sha256": "eda5d3f6ac6f4acdb29a601712160e8abe744dd2c2fc3048f4171a9070d77f00",
+      "time_unit": "h",
+      "reference_sampler": null,
+      "reference_draws": null,
+      "reference_tune": null,
+      "initial_trace": null,
+      "initial_trace_sha256": null,
+      "reference_output": null,
+      "reference_output_sha256": null,
+      "generated_files": {},
+      "compatibility_version": "6.2.0",
+      "warnings": [
+        {
+          "code": "MCSIM101",
+          "message": "MCSim has no unit metadata; translated model quantities are unannotated"
+        },
+        {
+          "code": "MCSIM102",
+          "message": "MCSim LSODES is approximated by SciPy LSODA; algorithms are not identical"
+        }
+      ]
+    },
+    {
+      "case": "pbpk_man",
+      "model": "PBPK_base/pbpk_man.model",
+      "input": "PBPK_base/pbpk_man.in",
+      "model_sha256": "f4e272d03516cb267e5ee46e166deb3a5bf0c735b2cc90252deab15653a4f4ef",
+      "input_sha256": "cba4ff3f26168ab134b66d77689fb71edf9bf0ed12e94151d15cc7f91c9359af",
+      "dsl_sha256": "8f347e3135cf19d828c97f46ad35370fcfb602881a9637a113ea0929b75b524e",
+      "original_dsl_sha256": "8f347e3135cf19d828c97f46ad35370fcfb602881a9637a113ea0929b75b524e",
+      "time_unit": "min",
+      "reference_sampler": null,
+      "reference_draws": null,
+      "reference_tune": null,
+      "initial_trace": null,
+      "initial_trace_sha256": null,
+      "reference_output": "PBPK_base/pbpk_man.out",
+      "reference_output_sha256": "4ded625c5fb8720eaafb50ef2cd98241fc1e21a3998ec6d94c5cdc53a11fe5c6",
+      "generated_files": {},
+      "compatibility_version": "6.2.0",
+      "warnings": [
+        {
+          "code": "MCSIM101",
+          "message": "MCSim has no unit metadata; translated model quantities are unannotated"
+        }
+      ]
+    },
+    {
+      "case": "pbpk_woman",
+      "model": "PBPK_base/pbpk_woman.model",
+      "input": "PBPK_base/pbpk_woman.in",
+      "model_sha256": "15720a9a359a19516fe09318aeb93386c23019762d0c8956d5cd6ea45c51fcd0",
+      "input_sha256": "706d903157d28d8a7751f7709c7c1ed0ff4a6d915ce789c8e40fa557f8e33c59",
+      "dsl_sha256": "b3cd18f6e3c403da58b90829a9a0841ddf78c44a3d88573445e18347365644b1",
+      "original_dsl_sha256": "b3cd18f6e3c403da58b90829a9a0841ddf78c44a3d88573445e18347365644b1",
+      "time_unit": "min",
+      "reference_sampler": null,
+      "reference_draws": null,
+      "reference_tune": null,
+      "initial_trace": null,
+      "initial_trace_sha256": null,
+      "reference_output": "PBPK_base/pbpk_woman.out",
+      "reference_output_sha256": "8fafa48988f22c73c1e896b9584abeea18fd153286fceb66c396b73c2686ee5a",
+      "generated_files": {},
+      "compatibility_version": "6.2.0",
+      "warnings": [
+        {
+          "code": "MCSIM101",
+          "message": "MCSim has no unit metadata; translated model quantities are unannotated"
+        }
+      ]
+    },
+    {
+      "case": "random_numbers",
+      "model": "random_numbers/random.model",
+      "input": "random_numbers/random.in",
+      "model_sha256": "6552daab94fe14dbd756cf3b083519e8d76fe72fbb196e84b95bb386248fc3ee",
+      "input_sha256": "96eca758dab5ab2588e162091fd3291dfd9d1bdeea1917dbe2ec50c01f780ec4",
+      "dsl_sha256": "eade69f6d5c9b4cb6de4d798dc3a3c997dc2940283b0faaa463dd9453298efe7",
+      "original_dsl_sha256": "eade69f6d5c9b4cb6de4d798dc3a3c997dc2940283b0faaa463dd9453298efe7",
+      "time_unit": "h",
+      "reference_sampler": null,
+      "reference_draws": null,
+      "reference_tune": null,
+      "initial_trace": null,
+      "initial_trace_sha256": null,
+      "reference_output": null,
+      "reference_output_sha256": null,
+      "generated_files": {},
+      "compatibility_version": "6.2.0",
+      "warnings": [
+        {
+          "code": "MCSIM101",
+          "message": "MCSim has no unit metadata; translated model quantities are unannotated"
+        },
+        {
+          "code": "MCSIM106",
+          "message": "MonteCarlo solver settings are emitted as run metadata; pass MCSimRun.solver_options() when executing run_monte_carlo"
+        }
+      ]
+    },
+    {
+      "case": "binomial",
+      "model": "binomial/binomial.model",
+      "input": "binomial/binomial.MCMC.in",
+      "model_sha256": "5b8f7e9e40f64bf89d9b2022ec212ed9a1d52d4465f42480c8788d19f7f5cf5f",
+      "input_sha256": "32ad58ea42045328953056c25c441a5f7c22b53cccf474b92bae2eb97b0d3493",
+      "dsl_sha256": "de27feca6fdabca2a4a9e82ba0fa297793492cd9b2af2d7a95ab8e324e256e0a",
+      "original_dsl_sha256": "fb9047074ad4567d458d4efbe5c7901826ef157be12063dd22155e356433afbd",
+      "time_unit": "h",
+      "reference_sampler": "  sampler = random_walk(\n    chains = 4, draws = 20000,\n    tune = 5000, seed = 434563\n  )",
+      "reference_draws": null,
+      "reference_tune": null,
+      "initial_trace": null,
+      "initial_trace_sha256": null,
+      "reference_output": null,
+      "reference_output_sha256": null,
+      "generated_files": {
+        "MCSim_binomial_mcmc_data.csv": "89ea458dafbb0c936e8fd793c602898f959e5ef43966cbda0778a89bda042504"
+      },
+      "compatibility_version": "6.2.0",
+      "warnings": [
+        {
+          "code": "MCSIM101",
+          "message": "MCSim has no unit metadata; translated model quantities are unannotated"
+        },
+        {
+          "code": "MCSIM103",
+          "message": "MCMC uses resolved MCSim 6.2.0 sampling sites; adaptation, thinning, and random streams differ"
+        }
+      ]
+    },
+    {
+      "case": "mcsim_1cpt_1cpt_MCMC1",
+      "model": "1cpt/1cpt.model",
+      "input": "1cpt/1cpt.MCMC1.in",
+      "model_sha256": "5c07783bb0ff271b7965f2ad67b033e75c33605e0f46c290d111e3f68c4ed574",
+      "input_sha256": "a180451aedd4185ee92b1612f5bfef3000bf01368565b12716f11a50d0fc4ea5",
+      "dsl_sha256": "ee0627a40e4f37cd50ba62c4678b8bb9d3a12551538f81c443b6f6808df7bf2a",
+      "original_dsl_sha256": "e8106ddd88da2fffa0d3dc5861420b86b5192516512dda5421c7aba3555bcec6",
+      "time_unit": "h",
+      "reference_sampler": null,
+      "reference_draws": 32,
+      "reference_tune": 32,
+      "initial_trace": null,
+      "initial_trace_sha256": null,
+      "reference_output": null,
+      "reference_output_sha256": null,
+      "generated_files": {
+        "MCSim_1cpt_mcmc_data_ln_C_central.csv": "b378f2902e780ca7703c208d8505aa03f757d88a303229528538c0f04f12d163",
+        "MCSim_1cpt_mcmc_data_ln_AUC.csv": "2570e47806e202922a1066ee38a04b7363eca06cfd295c6d0f54a3042c9916b2"
+      },
+      "compatibility_version": "6.2.0",
+      "warnings": [
+        {
+          "code": "MCSIM101",
+          "message": "MCSim has no unit metadata; translated model quantities are unannotated"
+        },
+        {
+          "code": "MCSIM103",
+          "message": "MCMC uses resolved MCSim 6.2.0 sampling sites; adaptation, thinning, and random streams differ"
+        }
+      ]
+    },
+    {
+      "case": "mcsim_1cpt_1cpt_MCMC2",
+      "model": "1cpt/1cpt.model",
+      "input": "1cpt/1cpt.MCMC2.in",
+      "model_sha256": "5c07783bb0ff271b7965f2ad67b033e75c33605e0f46c290d111e3f68c4ed574",
+      "input_sha256": "87f342ab89124793d7e855bf64a99b1ac7a3edec9a3b3d26de9373801d15c427",
+      "dsl_sha256": "e37fd47aaa0f707cae402bf0bfa5d7c0b14c5f5b446be91081f2ff70d207d43b",
+      "original_dsl_sha256": "64aae5de0c40e4f1db853d847ccb130239cf7fe596777f53770bcf3ca0116972",
+      "time_unit": "h",
+      "reference_sampler": null,
+      "reference_draws": 32,
+      "reference_tune": 32,
+      "initial_trace": null,
+      "initial_trace_sha256": null,
+      "reference_output": null,
+      "reference_output_sha256": null,
+      "generated_files": {
+        "MCSim_1cpt_mcmc_data_ln_C_central.csv": "b378f2902e780ca7703c208d8505aa03f757d88a303229528538c0f04f12d163",
+        "MCSim_1cpt_mcmc_data_ln_AUC.csv": "2570e47806e202922a1066ee38a04b7363eca06cfd295c6d0f54a3042c9916b2"
+      },
+      "compatibility_version": "6.2.0",
+      "warnings": [
+        {
+          "code": "MCSIM101",
+          "message": "MCSim has no unit metadata; translated model quantities are unannotated"
+        },
+        {
+          "code": "MCSIM103",
+          "message": "MCMC uses resolved MCSim 6.2.0 sampling sites; adaptation, thinning, and random streams differ"
+        }
+      ]
+    },
+    {
+      "case": "mcsim_1cpt_1cpt_MCMC3",
+      "model": "1cpt/1cpt.model",
+      "input": "1cpt/1cpt.MCMC3.in",
+      "model_sha256": "5c07783bb0ff271b7965f2ad67b033e75c33605e0f46c290d111e3f68c4ed574",
+      "input_sha256": "5d34250dd908e8f779f503cb1de8cc9e523829a7e492a309d5168498b997f1a3",
+      "dsl_sha256": "e37fd47aaa0f707cae402bf0bfa5d7c0b14c5f5b446be91081f2ff70d207d43b",
+      "original_dsl_sha256": "64aae5de0c40e4f1db853d847ccb130239cf7fe596777f53770bcf3ca0116972",
+      "time_unit": "h",
+      "reference_sampler": null,
+      "reference_draws": 32,
+      "reference_tune": 32,
+      "initial_trace": null,
+      "initial_trace_sha256": null,
+      "reference_output": null,
+      "reference_output_sha256": null,
+      "generated_files": {
+        "MCSim_1cpt_mcmc_data_ln_C_central.csv": "b378f2902e780ca7703c208d8505aa03f757d88a303229528538c0f04f12d163",
+        "MCSim_1cpt_mcmc_data_ln_AUC.csv": "2570e47806e202922a1066ee38a04b7363eca06cfd295c6d0f54a3042c9916b2"
+      },
+      "compatibility_version": "6.2.0",
+      "warnings": [
+        {
+          "code": "MCSIM101",
+          "message": "MCSim has no unit metadata; translated model quantities are unannotated"
+        },
+        {
+          "code": "MCSIM103",
+          "message": "MCMC uses resolved MCSim 6.2.0 sampling sites; adaptation, thinning, and random streams differ"
+        }
+      ]
+    },
+    {
+      "case": "mcsim_1cpt_1cpt_MCMC4",
+      "model": "1cpt/1cpt.model",
+      "input": "1cpt/1cpt.MCMC4.in",
+      "model_sha256": "5c07783bb0ff271b7965f2ad67b033e75c33605e0f46c290d111e3f68c4ed574",
+      "input_sha256": "cca1768e3a0e24de9b46d6940b02ff268746747edb2ac02c89c37c38acc2215b",
+      "dsl_sha256": "166b13b94bf93d8361a8d21c5a0475d2af01a515f48d9f88d04cb70e30330a00",
+      "original_dsl_sha256": "3fb41531729e2fd35655eae3dc56d881f5245c0c91389983bf0e64cad9777a4b",
+      "time_unit": "h",
+      "reference_sampler": null,
+      "reference_draws": 32,
+      "reference_tune": 32,
+      "initial_trace": null,
+      "initial_trace_sha256": null,
+      "reference_output": null,
+      "reference_output_sha256": null,
+      "generated_files": {
+        "MCSim_1cpt_mcmc_data_ln_C_central.csv": "e00dbe1c38630ef364766fee5406d3d55b6c24c0e85e3bf7e2d8a9044de49e38",
+        "MCSim_1cpt_mcmc_data_ln_AUC.csv": "53b69e57fed278ccc1ed6fbe1d92f779ecf52fc148c269845fe5de95f2f29408"
+      },
+      "compatibility_version": "6.2.0",
+      "warnings": [
+        {
+          "code": "MCSIM101",
+          "message": "MCSim has no unit metadata; translated model quantities are unannotated"
+        },
+        {
+          "code": "MCSIM103",
+          "message": "MCMC uses resolved MCSim 6.2.0 sampling sites; adaptation, thinning, and random streams differ"
+        }
+      ]
+    },
+    {
+      "case": "mcsim_1cpt_1cpt_MCMC5",
+      "model": "1cpt/1cpt.model",
+      "input": "1cpt/1cpt.MCMC5.in",
+      "model_sha256": "5c07783bb0ff271b7965f2ad67b033e75c33605e0f46c290d111e3f68c4ed574",
+      "input_sha256": "dba4b53ceef2524e9e68f8d07cd22d7424f5f5761695e42fca9915336285e5a6",
+      "dsl_sha256": "a9cce7f40c1a2b88ba32349c027b55d1dccd526d56b5d3e56a49a7c71496035a",
+      "original_dsl_sha256": "543f8eca8313a677adcf58cb09c87eb3e02a5b6a28d4a29ade40b065e472b455",
+      "time_unit": "h",
+      "reference_sampler": null,
+      "reference_draws": 32,
+      "reference_tune": 32,
+      "initial_trace": null,
+      "initial_trace_sha256": null,
+      "reference_output": null,
+      "reference_output_sha256": null,
+      "generated_files": {
+        "MCSim_1cpt_mcmc_data_C_central.csv": "f99d1b6a21ebfa5998cf4fff76ee8b8412cc3a70010894fcf1b826d6b377ad86",
+        "MCSim_1cpt_mcmc_data_AUC.csv": "a4576d3f9a23e159314cd9b640faaf2ffc8b7da7f4fc8bf12f0ecf6e33ac9047"
+      },
+      "compatibility_version": "6.2.0",
+      "warnings": [
+        {
+          "code": "MCSIM101",
+          "message": "MCSim has no unit metadata; translated model quantities are unannotated"
+        },
+        {
+          "code": "MCSIM103",
+          "message": "MCMC uses resolved MCSim 6.2.0 sampling sites; adaptation, thinning, and random streams differ"
+        }
+      ]
+    },
+    {
+      "case": "mcsim_1cpt_1cpt_no_noise",
+      "model": "1cpt/1cpt.model",
+      "input": "1cpt/1cpt_no_noise.in",
+      "model_sha256": "5c07783bb0ff271b7965f2ad67b033e75c33605e0f46c290d111e3f68c4ed574",
+      "input_sha256": "4994dbf93b6053da3d36d442afb49d0ea5799399c77642762612f142598f118c",
+      "dsl_sha256": "5923645c9a63c4631d5784f2ebddde800d28f64f18fefe0ac82755c26bce3584",
+      "original_dsl_sha256": "5923645c9a63c4631d5784f2ebddde800d28f64f18fefe0ac82755c26bce3584",
+      "time_unit": "h",
+      "reference_sampler": null,
+      "reference_draws": null,
+      "reference_tune": null,
+      "initial_trace": null,
+      "initial_trace_sha256": null,
+      "reference_output": null,
+      "reference_output_sha256": null,
+      "generated_files": {},
+      "compatibility_version": "6.2.0",
+      "warnings": [
+        {
+          "code": "MCSIM101",
+          "message": "MCSim has no unit metadata; translated model quantities are unannotated"
+        }
+      ]
+    },
+    {
+      "case": "mcsim_1cpt_1cpt_w__noise",
+      "model": "1cpt/1cpt.model",
+      "input": "1cpt/1cpt_w._noise.in",
+      "model_sha256": "5c07783bb0ff271b7965f2ad67b033e75c33605e0f46c290d111e3f68c4ed574",
+      "input_sha256": "06db8a65cf7d54ed03cc3fa6b0d4f0bd18cd29784520a893b8fa81c7e61f42bb",
+      "dsl_sha256": "feca27e3f98e22bbcbf81f0ae533ddf0a0ddf0205a10faede056f9e63fcb7717",
+      "original_dsl_sha256": "feca27e3f98e22bbcbf81f0ae533ddf0a0ddf0205a10faede056f9e63fcb7717",
+      "time_unit": "h",
+      "reference_sampler": null,
+      "reference_draws": null,
+      "reference_tune": null,
+      "initial_trace": null,
+      "initial_trace_sha256": null,
+      "reference_output": null,
+      "reference_output_sha256": null,
+      "generated_files": {},
+      "compatibility_version": "6.2.0",
+      "warnings": [
+        {
+          "code": "MCSIM101",
+          "message": "MCSim has no unit metadata; translated model quantities are unannotated"
+        }
+      ]
+    },
+    {
+      "case": "mcsim_binomial_binomial_fit",
+      "model": "binomial/binomial.model",
+      "input": "binomial/binomial.fit.in",
+      "model_sha256": "5b8f7e9e40f64bf89d9b2022ec212ed9a1d52d4465f42480c8788d19f7f5cf5f",
+      "input_sha256": "867af864284d85fac2750769c094533013057f73eb8d857275869243a7f60b15",
+      "dsl_sha256": "85af551ad26e2b13c9b593aa02f3dda6f08ee5b26ba96372cc017de3986fcec9",
+      "original_dsl_sha256": "0194bf8c802c5396f2b6ce3de20de5d9a53c6c3928e8e9f0c810128bb08ba7a3",
+      "time_unit": "h",
+      "reference_sampler": null,
+      "reference_draws": null,
+      "reference_tune": null,
+      "initial_trace": null,
+      "initial_trace_sha256": null,
+      "reference_output": null,
+      "reference_output_sha256": null,
+      "generated_files": {
+        "binomial_mcsim_restart.txt": "61535a093afc3271bf2a724a25bbd2cdfc1c564b78920bbef8fa4addd0cf2bfa",
+        "binomial_prediction_observations.csv": "a27c6c519617d85a801786e7b35b1960455b18ab4bf8a14d7e80e3a26c094f6a",
+        "binomial_mcsim_predictions.json": "bc3872b5a0e90fd0ba44a24e3e1634d39fa5d32f6c86c40bdf8c9ad8bc2ad3ad"
+      },
+      "compatibility_version": "6.2.0",
+      "warnings": [
+        {
+          "code": "MCSIM101",
+          "message": "MCSim has no unit metadata; translated model quantities are unannotated"
+        },
+        {
+          "code": "MCSIM112",
+          "message": "MCMC mode 1 emits forward scenarios at the last restart values; no sampling or likelihood evaluation is performed. Translated solver settings are included in each scenario"
+        }
+      ]
+    },
+    {
+      "case": "mcsim_butadiene_butadiene_MCMC_inter_1",
+      "model": "butadiene/butadiene.model",
+      "input": "butadiene/butadiene.MCMC.inter.1.in",
+      "model_sha256": "2b89c3ae0247fd7a3f1ff20a9a8deba42764cc6800bf8c62ce45780bbf0a3d6c",
+      "input_sha256": "50a3591cb43dfecb69e8bc30e43871807c4b045da992ad1e4badd07e02c68bfb",
+      "dsl_sha256": "fcddab4b4b1dc466bdd68443064d788cb54ea15fe412c12fc45ada0fe05e2b22",
+      "original_dsl_sha256": "36ef9e08239c9cca58f933f12c5b3fdf81aa5f6d55933c7f3b8715ba15abd19d",
+      "time_unit": "h",
+      "reference_sampler": null,
+      "reference_draws": 2,
+      "reference_tune": 1,
+      "initial_trace": "tests/fixtures/mcsim/butadiene_loguniform/butadiene.MCMC.inter.1.out",
+      "initial_trace_sha256": "7796aad5dc9aef6e907d09ef1b697ce0fe2792e961b615fa79e7a4c1dd819f78",
+      "reference_output": null,
+      "reference_output_sha256": null,
+      "generated_files": {
+        "butadiene_mcsim_restart.txt": "7796aad5dc9aef6e907d09ef1b697ce0fe2792e961b615fa79e7a4c1dd819f78",
+        "MCSim_butadiene_Branch1_mcsim_sites.json": "04e3f0a8d7ef8e47084d4c20dbeab5ce3b7d4648f9f3bf089d3f49f79d318ba6",
+        "MCSim_butadiene_mcmc_data_C_exh.csv": "ac71eca9a1258a61c4e3732b31c8260b740bb72aefdba0409d287dd5e164e265",
+        "MCSim_butadiene_mcmc_data_Flow_pul_obs.csv": "8cb05196cfb1c7c4bac93387372812f11647cf9c6f9462affe60ceee4c3d415c",
+        "MCSim_butadiene_mcmc_data_PC_art_obs.csv": "b198a72359280021e7d287f88d7a0255fe1322c97a8be509488ce1464e36096a"
+      },
+      "compatibility_version": "6.2.0",
+      "warnings": [
+        {
+          "code": "MCSIM101",
+          "message": "MCSim has no unit metadata; translated model quantities are unannotated"
+        },
+        {
+          "code": "MCSIM102",
+          "message": "MCSim LSODES is approximated by SciPy LSODA; algorithms are not identical"
+        },
+        {
+          "code": "MCSIM103",
+          "message": "MCMC uses resolved MCSim 6.2.0 sampling sites; adaptation, thinning, and random streams differ"
+        }
+      ]
+    },
+    {
+      "case": "mcsim_butadiene_butadiene_MCMC_inter_2",
+      "model": "butadiene/butadiene.model",
+      "input": "butadiene/butadiene.MCMC.inter.2.in",
+      "model_sha256": "2b89c3ae0247fd7a3f1ff20a9a8deba42764cc6800bf8c62ce45780bbf0a3d6c",
+      "input_sha256": "4c178ac36b3bc44424a5d15868e885690fff92a9cfc758b0603325848ac21690",
+      "dsl_sha256": "e52f4b33d22e05b1edf978cbbea81b64c953061ed1a3254e6049dd5971ae1a13",
+      "original_dsl_sha256": "3c25f7910de896caf9a1317b87f10994d79a34f4971571759507459b323e60e9",
+      "time_unit": "h",
+      "reference_sampler": null,
+      "reference_draws": 2,
+      "reference_tune": 1,
+      "initial_trace": "tests/fixtures/mcsim/butadiene_loguniform/butadiene.MCMC.inter.2.out",
+      "initial_trace_sha256": "7796aad5dc9aef6e907d09ef1b697ce0fe2792e961b615fa79e7a4c1dd819f78",
+      "reference_output": null,
+      "reference_output_sha256": null,
+      "generated_files": {
+        "butadiene_mcsim_restart.txt": "7796aad5dc9aef6e907d09ef1b697ce0fe2792e961b615fa79e7a4c1dd819f78",
+        "MCSim_butadiene_Branch1_mcsim_sites.json": "04e3f0a8d7ef8e47084d4c20dbeab5ce3b7d4648f9f3bf089d3f49f79d318ba6",
+        "MCSim_butadiene_mcmc_data_C_exh.csv": "ac71eca9a1258a61c4e3732b31c8260b740bb72aefdba0409d287dd5e164e265",
+        "MCSim_butadiene_mcmc_data_Flow_pul_obs.csv": "8cb05196cfb1c7c4bac93387372812f11647cf9c6f9462affe60ceee4c3d415c",
+        "MCSim_butadiene_mcmc_data_PC_art_obs.csv": "b198a72359280021e7d287f88d7a0255fe1322c97a8be509488ce1464e36096a"
+      },
+      "compatibility_version": "6.2.0",
+      "warnings": [
+        {
+          "code": "MCSIM101",
+          "message": "MCSim has no unit metadata; translated model quantities are unannotated"
+        },
+        {
+          "code": "MCSIM102",
+          "message": "MCSim LSODES is approximated by SciPy LSODA; algorithms are not identical"
+        },
+        {
+          "code": "MCSIM103",
+          "message": "MCMC uses resolved MCSim 6.2.0 sampling sites; adaptation, thinning, and random streams differ"
+        }
+      ]
+    },
+    {
+      "case": "mcsim_butadiene_butadiene_MCMC_inter_3",
+      "model": "butadiene/butadiene.model",
+      "input": "butadiene/butadiene.MCMC.inter.3.in",
+      "model_sha256": "2b89c3ae0247fd7a3f1ff20a9a8deba42764cc6800bf8c62ce45780bbf0a3d6c",
+      "input_sha256": "4989617de29a359cf24607fc3f7b3a73648e6f7777cb30c60a5c397b9a540a22",
+      "dsl_sha256": "984aa2782a65e7df4fe682ad13a280a79f72b2ce8ad8de233e74bb8c54051d71",
+      "original_dsl_sha256": "6fbae7f20ba68891c266b126d4bd54abc8a0ed9cf1592600a8c3dc811ca13560",
+      "time_unit": "h",
+      "reference_sampler": null,
+      "reference_draws": 2,
+      "reference_tune": 1,
+      "initial_trace": "tests/fixtures/mcsim/butadiene_loguniform/butadiene.MCMC.inter.3.out",
+      "initial_trace_sha256": "7796aad5dc9aef6e907d09ef1b697ce0fe2792e961b615fa79e7a4c1dd819f78",
+      "reference_output": null,
+      "reference_output_sha256": null,
+      "generated_files": {
+        "butadiene_mcsim_restart.txt": "7796aad5dc9aef6e907d09ef1b697ce0fe2792e961b615fa79e7a4c1dd819f78",
+        "MCSim_butadiene_Branch1_mcsim_sites.json": "04e3f0a8d7ef8e47084d4c20dbeab5ce3b7d4648f9f3bf089d3f49f79d318ba6",
+        "MCSim_butadiene_mcmc_data_C_exh.csv": "ac71eca9a1258a61c4e3732b31c8260b740bb72aefdba0409d287dd5e164e265",
+        "MCSim_butadiene_mcmc_data_Flow_pul_obs.csv": "8cb05196cfb1c7c4bac93387372812f11647cf9c6f9462affe60ceee4c3d415c",
+        "MCSim_butadiene_mcmc_data_PC_art_obs.csv": "b198a72359280021e7d287f88d7a0255fe1322c97a8be509488ce1464e36096a"
+      },
+      "compatibility_version": "6.2.0",
+      "warnings": [
+        {
+          "code": "MCSIM101",
+          "message": "MCSim has no unit metadata; translated model quantities are unannotated"
+        },
+        {
+          "code": "MCSIM102",
+          "message": "MCSim LSODES is approximated by SciPy LSODA; algorithms are not identical"
+        },
+        {
+          "code": "MCSIM103",
+          "message": "MCMC uses resolved MCSim 6.2.0 sampling sites; adaptation, thinning, and random streams differ"
+        }
+      ]
+    },
+    {
+      "case": "mcsim_butadiene_butadiene_MCMC_intra_1",
+      "model": "butadiene/butadiene.model",
+      "input": "butadiene/butadiene.MCMC.intra.1.in",
+      "model_sha256": "2b89c3ae0247fd7a3f1ff20a9a8deba42764cc6800bf8c62ce45780bbf0a3d6c",
+      "input_sha256": "191561ed01b5c653d0e8f6993bc2a50d1114b60afc46099f6f3f32b759136641",
+      "dsl_sha256": "31ac58a41ef4e7bd66ff9373bdc33b8864f6e887dec807b09ee63b51a4c4b888",
+      "original_dsl_sha256": "925bcd9e71fa32b7de019ff8e1318e28bbe9d105a2655515152def941c47557f",
+      "time_unit": "h",
+      "reference_sampler": null,
+      "reference_draws": 2,
+      "reference_tune": 1,
+      "initial_trace": "tests/fixtures/mcsim/butadiene_loguniform/butadiene.MCMC.intra.1.out",
+      "initial_trace_sha256": "255ce8dca269b6bde5f33e30436c1569d5629e1d56a491c1f8364801e3b907f4",
+      "reference_output": null,
+      "reference_output_sha256": null,
+      "generated_files": {
+        "butadiene_mcsim_restart.txt": "255ce8dca269b6bde5f33e30436c1569d5629e1d56a491c1f8364801e3b907f4",
+        "MCSim_butadiene_Branch1_mcsim_sites.json": "c0c891938f51f59380defe5c1f532eb729a61781bc85503724ffcc38e964188d",
+        "MCSim_butadiene_mcmc_data_C_exh.csv": "ac71eca9a1258a61c4e3732b31c8260b740bb72aefdba0409d287dd5e164e265",
+        "MCSim_butadiene_mcmc_data_Flow_pul_obs.csv": "8cb05196cfb1c7c4bac93387372812f11647cf9c6f9462affe60ceee4c3d415c",
+        "MCSim_butadiene_mcmc_data_PC_art_obs.csv": "b198a72359280021e7d287f88d7a0255fe1322c97a8be509488ce1464e36096a"
+      },
+      "compatibility_version": "6.2.0",
+      "warnings": [
+        {
+          "code": "MCSIM101",
+          "message": "MCSim has no unit metadata; translated model quantities are unannotated"
+        },
+        {
+          "code": "MCSIM102",
+          "message": "MCSim LSODES is approximated by SciPy LSODA; algorithms are not identical"
+        },
+        {
+          "code": "MCSIM103",
+          "message": "MCMC uses resolved MCSim 6.2.0 sampling sites; adaptation, thinning, and random streams differ"
+        }
+      ]
+    },
+    {
+      "case": "mcsim_butadiene_butadiene_MCMC_intra_2",
+      "model": "butadiene/butadiene.model",
+      "input": "butadiene/butadiene.MCMC.intra.2.in",
+      "model_sha256": "2b89c3ae0247fd7a3f1ff20a9a8deba42764cc6800bf8c62ce45780bbf0a3d6c",
+      "input_sha256": "c216dc5f22c9416631128e6098d18dfe78354c86eb555acf19bdb9da833a0567",
+      "dsl_sha256": "d556055c628b2bfacd5ae2390c0c3417cc5c777aa533cc1ad6b576c056ae51e0",
+      "original_dsl_sha256": "123be1ff7bdff561d79634b010275c38ae6eff6b99a81054440bd37151387fae",
+      "time_unit": "h",
+      "reference_sampler": null,
+      "reference_draws": 2,
+      "reference_tune": 1,
+      "initial_trace": "tests/fixtures/mcsim/butadiene_loguniform/butadiene.MCMC.intra.2.out",
+      "initial_trace_sha256": "255ce8dca269b6bde5f33e30436c1569d5629e1d56a491c1f8364801e3b907f4",
+      "reference_output": null,
+      "reference_output_sha256": null,
+      "generated_files": {
+        "butadiene_mcsim_restart.txt": "255ce8dca269b6bde5f33e30436c1569d5629e1d56a491c1f8364801e3b907f4",
+        "MCSim_butadiene_Branch1_mcsim_sites.json": "c0c891938f51f59380defe5c1f532eb729a61781bc85503724ffcc38e964188d",
+        "MCSim_butadiene_mcmc_data_C_exh.csv": "ac71eca9a1258a61c4e3732b31c8260b740bb72aefdba0409d287dd5e164e265",
+        "MCSim_butadiene_mcmc_data_Flow_pul_obs.csv": "8cb05196cfb1c7c4bac93387372812f11647cf9c6f9462affe60ceee4c3d415c",
+        "MCSim_butadiene_mcmc_data_PC_art_obs.csv": "b198a72359280021e7d287f88d7a0255fe1322c97a8be509488ce1464e36096a"
+      },
+      "compatibility_version": "6.2.0",
+      "warnings": [
+        {
+          "code": "MCSIM101",
+          "message": "MCSim has no unit metadata; translated model quantities are unannotated"
+        },
+        {
+          "code": "MCSIM102",
+          "message": "MCSim LSODES is approximated by SciPy LSODA; algorithms are not identical"
+        },
+        {
+          "code": "MCSIM103",
+          "message": "MCMC uses resolved MCSim 6.2.0 sampling sites; adaptation, thinning, and random streams differ"
+        }
+      ]
+    },
+    {
+      "case": "mcsim_butadiene_butadiene_MCMC_intra_3",
+      "model": "butadiene/butadiene.model",
+      "input": "butadiene/butadiene.MCMC.intra.3.in",
+      "model_sha256": "2b89c3ae0247fd7a3f1ff20a9a8deba42764cc6800bf8c62ce45780bbf0a3d6c",
+      "input_sha256": "72210dd11b34a510831fb7dd2a48e0d79eedd5511bb2bdecbf798d3605360b29",
+      "dsl_sha256": "51a9dfeb6e8c4e1ab6a2c58e67205596387ef22e14b94ca83aabe64b98e861f4",
+      "original_dsl_sha256": "f89f6d4645591faca1e5fbd7b817ee06c7b6303baad3ad9ea0d26367d387cb4b",
+      "time_unit": "h",
+      "reference_sampler": null,
+      "reference_draws": 2,
+      "reference_tune": 1,
+      "initial_trace": "tests/fixtures/mcsim/butadiene_loguniform/butadiene.MCMC.intra.3.out",
+      "initial_trace_sha256": "255ce8dca269b6bde5f33e30436c1569d5629e1d56a491c1f8364801e3b907f4",
+      "reference_output": null,
+      "reference_output_sha256": null,
+      "generated_files": {
+        "butadiene_mcsim_restart.txt": "255ce8dca269b6bde5f33e30436c1569d5629e1d56a491c1f8364801e3b907f4",
+        "MCSim_butadiene_Branch1_mcsim_sites.json": "c0c891938f51f59380defe5c1f532eb729a61781bc85503724ffcc38e964188d",
+        "MCSim_butadiene_mcmc_data_C_exh.csv": "ac71eca9a1258a61c4e3732b31c8260b740bb72aefdba0409d287dd5e164e265",
+        "MCSim_butadiene_mcmc_data_Flow_pul_obs.csv": "8cb05196cfb1c7c4bac93387372812f11647cf9c6f9462affe60ceee4c3d415c",
+        "MCSim_butadiene_mcmc_data_PC_art_obs.csv": "b198a72359280021e7d287f88d7a0255fe1322c97a8be509488ce1464e36096a"
+      },
+      "compatibility_version": "6.2.0",
+      "warnings": [
+        {
+          "code": "MCSIM101",
+          "message": "MCSim has no unit metadata; translated model quantities are unannotated"
+        },
+        {
+          "code": "MCSIM102",
+          "message": "MCSim LSODES is approximated by SciPy LSODA; algorithms are not identical"
+        },
+        {
+          "code": "MCSIM103",
+          "message": "MCMC uses resolved MCSim 6.2.0 sampling sites; adaptation, thinning, and random streams differ"
+        }
+      ]
+    },
+    {
+      "case": "mcsim_discontinuity_discontinuity_cvodes",
+      "model": "discontinuity/discontinuity.model",
+      "input": "discontinuity/discontinuity_cvodes.in",
+      "model_sha256": "d2cd3f77cff0796496a7cf430a32d8e349ba5bcbe7fa32fd9a8b27edb4f20ddc",
+      "input_sha256": "6c4d88f44f393f2723bbc0b78a43798343867085537d19b13b5dd768fe7f51df",
+      "dsl_sha256": "774cec1380b8fb8cd13b454d605f4e0397c9ba9f88e084e7f2ac8f07d3e3c7ea",
+      "original_dsl_sha256": "774cec1380b8fb8cd13b454d605f4e0397c9ba9f88e084e7f2ac8f07d3e3c7ea",
+      "time_unit": "h",
+      "reference_sampler": null,
+      "reference_draws": null,
+      "reference_tune": null,
+      "initial_trace": null,
+      "initial_trace_sha256": null,
+      "reference_output": null,
+      "reference_output_sha256": null,
+      "generated_files": {},
+      "compatibility_version": "6.2.0",
+      "warnings": [
+        {
+          "code": "MCSIM101",
+          "message": "MCSim has no unit metadata; translated model quantities are unannotated"
+        },
+        {
+          "code": "MCSIM102",
+          "message": "MCSim's stiff integrator is approximated by SciPy BDF; algorithms are not identical"
+        }
+      ]
+    },
+    {
+      "case": "mcsim_err_in_var_err_in_var",
+      "model": "err_in_var/err_in_var.model",
+      "input": "err_in_var/err_in_var.in",
+      "model_sha256": "3cdb5eba314a0561e345e6727d064c232db137c1210cba4ea5d95a01613cb72c",
+      "input_sha256": "7703cd96989bef80e1c721768e26a7d39e44c5b2c3441561beaf7ddb5ef7e809",
+      "dsl_sha256": "8b59156ddfa60b55c4a203698e061380256158e25487f25a083333a1223164ca",
+      "original_dsl_sha256": "3266cb52a982b8c6e2c4fcab6ea62be9616af730b4545231b440ef9126497fab",
+      "time_unit": "h",
+      "reference_sampler": null,
+      "reference_draws": 2,
+      "reference_tune": 1,
+      "initial_trace": "tests/fixtures/mcsim/hierarchy_inputs/sparse/reference.out",
+      "initial_trace_sha256": "ecee08c39f030792e364f4faccadea775457e738a5e9454e7185e4795595bf1f",
+      "reference_output": null,
+      "reference_output_sha256": null,
+      "generated_files": {
+        "err_in_var_mcsim_restart.txt": "ecee08c39f030792e364f4faccadea775457e738a5e9454e7185e4795595bf1f",
+        "MCSim_err_in_var_Branch1_mcsim_sites.json": "8afbd3eeef062fc5c662d158f58501ce2a6cd4cf8b3732fdbdc0c07f01ae7335",
+        "MCSim_err_in_var_mcmc_data_U_out1.csv": "b792a8c37700ac9684746b79366210b1cd71a48a42fa29b711e49f37a30cf5a5",
+        "MCSim_err_in_var_mcmc_data_V_out2.csv": "8c2f3ea0c016bf7a8f0dee36c687f5d647496f56327226cf48cf32e8fb9e4029",
+        "MCSim_err_in_var_mcmc_data_W_out3.csv": "43a6ccf0070eeb51fed8bbe0e5d61d1d2d2a29ad89d83bf859368d382cd347cd",
+        "MCSim_err_in_var_mcmc_data_U_out12.csv": "8971528232f18527db7b4b52a59c497e79ab28c18cb779f746eff03858e89df5",
+        "MCSim_err_in_var_mcmc_data_V_out12.csv": "737d146084ed1fd8adc2b0ed2014a58f7bb390ada657f08750086753598e4b93",
+        "MCSim_err_in_var_mcmc_data_U_out13.csv": "c1b134e3080c7ff4104fa91c0f3720e1940959698b503880a6149ca9fe61d4e5",
+        "MCSim_err_in_var_mcmc_data_W_out13.csv": "3365c268681c5820dafe5661f0d41dd1e25666cd82eeaa9a545b83d20c32fc8c",
+        "MCSim_err_in_var_mcmc_data_V_out23.csv": "7da21716270c0dbaa4d0a030b6dc826c1e72b8e1ac889d2cdba26440d6843cb4",
+        "MCSim_err_in_var_mcmc_data_W_out23.csv": "45ba87b37a22ff9f8df1f9b321d368dd39d659db2b845f3a7b99997bb099bbf0",
+        "MCSim_err_in_var_mcmc_data_U_out123.csv": "4c0844dbb183a113018d8f53bf299d3aa7f3dd8e2216a541dad5c1f4f6b041cf",
+        "MCSim_err_in_var_mcmc_data_V_out123.csv": "bad7ccfabf8484c2e639124fa9c58bb7da8d2874d19a9d9b610dcac454d67add",
+        "MCSim_err_in_var_mcmc_data_W_out123.csv": "59df7ada85628f4930873712f09a8041971fb4ffdd3de456d0eafc5e80a3195c"
+      },
+      "compatibility_version": "6.2.0",
+      "warnings": [
+        {
+          "code": "MCSIM101",
+          "message": "MCSim has no unit metadata; translated model quantities are unannotated"
+        },
+        {
+          "code": "MCSIM103",
+          "message": "MCMC uses resolved MCSim 6.2.0 sampling sites; adaptation, thinning, and random streams differ"
+        }
+      ]
+    },
+    {
+      "case": "mcsim_linear_linear_H_MCMC1",
+      "model": "linear/linear.model",
+      "input": "linear/linear.H.MCMC1.in",
+      "model_sha256": "4f9645cf91cf9334d70f6ecc9fe3ad9f6a55dee2b377b16f7fd6348bfaf73eac",
+      "input_sha256": "1ee9eb47f8c311dfdc26695d1d453102e1ddf8abc46ccf68c7830d7231eac9ad",
+      "dsl_sha256": "ce162087338507879be9df9ed0a8201d5ef80c70ca707c083f68147abc020603",
+      "original_dsl_sha256": "9c2814a5c8ac31c0404e40f7fcc870b29cd73dcd285a8a22017067fca8a61f1d",
+      "time_unit": "h",
+      "reference_sampler": null,
+      "reference_draws": 32,
+      "reference_tune": 32,
+      "initial_trace": null,
+      "initial_trace_sha256": null,
+      "reference_output": null,
+      "reference_output_sha256": null,
+      "generated_files": {
+        "MCSim_linear_mcmc_data.csv": "d56e9a450c4335362cf6f847f8b2f1b78e81dd255dacdcf93aa2a805a19c8cd4"
+      },
+      "compatibility_version": "6.2.0",
+      "warnings": [
+        {
+          "code": "MCSIM101",
+          "message": "MCSim has no unit metadata; translated model quantities are unannotated"
+        },
+        {
+          "code": "MCSIM103",
+          "message": "MCMC uses resolved MCSim 6.2.0 sampling sites; adaptation, thinning, and random streams differ"
+        }
+      ]
+    },
+    {
+      "case": "mcsim_linear_linear_H_MCMC2",
+      "model": "linear/linear.model",
+      "input": "linear/linear.H.MCMC2.in",
+      "model_sha256": "4f9645cf91cf9334d70f6ecc9fe3ad9f6a55dee2b377b16f7fd6348bfaf73eac",
+      "input_sha256": "87c294f877ffd87844f3d4e1252573bffd3109340e114cf3779cf54f6fb365fd",
+      "dsl_sha256": "6d5af409df5989c4baf29948d79ecb9fe9f017d25e1d845b9900bb95d8f3daea",
+      "original_dsl_sha256": "afc55badf3fdcc326df38fb1a095f4b00bff49d23e9ee3dcb891f17d7ccef870",
+      "time_unit": "h",
+      "reference_sampler": null,
+      "reference_draws": 32,
+      "reference_tune": 32,
+      "initial_trace": null,
+      "initial_trace_sha256": null,
+      "reference_output": null,
+      "reference_output_sha256": null,
+      "generated_files": {
+        "MCSim_linear_Branch1_mcsim_sites.json": "afe116d66b326463de708da06703ac19cebd33ee45bb5d4887016973dae69935",
+        "MCSim_linear_mcmc_data.csv": "1e66d8471db9400f74a70916fcc3bd9200289728d34ca53db75a612b7ac88ebe"
+      },
+      "compatibility_version": "6.2.0",
+      "warnings": [
+        {
+          "code": "MCSIM101",
+          "message": "MCSim has no unit metadata; translated model quantities are unannotated"
+        },
+        {
+          "code": "MCSIM103",
+          "message": "MCMC uses resolved MCSim 6.2.0 sampling sites; adaptation, thinning, and random streams differ"
+        }
+      ]
+    },
+    {
+      "case": "mcsim_linear_linear_H_MCMC3",
+      "model": "linear/linear.model",
+      "input": "linear/linear.H.MCMC3.in",
+      "model_sha256": "4f9645cf91cf9334d70f6ecc9fe3ad9f6a55dee2b377b16f7fd6348bfaf73eac",
+      "input_sha256": "1745a19ac67bebdca1f79c9fdd74208e4b83a0aa6a837cf7b0931751605e1c08",
+      "dsl_sha256": "bfb3cf43d46ceb4c73703ac206de366512384f3b7d284d86eadcc86be5b2420f",
+      "original_dsl_sha256": "92e6d0bb34ecb633ef5c073e5f5464e8069fa7638eaaf01e9337728210ede7f2",
+      "time_unit": "h",
+      "reference_sampler": null,
+      "reference_draws": 32,
+      "reference_tune": 32,
+      "initial_trace": null,
+      "initial_trace_sha256": null,
+      "reference_output": null,
+      "reference_output_sha256": null,
+      "generated_files": {
+        "linear_mcsim_restart.txt": "74901fc56f40b4bb21ac364ed336cacf3df85c29e76b00cce977616dacbbc026",
+        "MCSim_linear_Branch1_mcsim_sites.json": "742f3a5e201704e4c646a4b4596bd462f0de5bde3d7694bd2ff450dc3bf4968f",
+        "MCSim_linear_mcmc_data.csv": "1e66d8471db9400f74a70916fcc3bd9200289728d34ca53db75a612b7ac88ebe"
+      },
+      "compatibility_version": "6.2.0",
+      "warnings": [
+        {
+          "code": "MCSIM101",
+          "message": "MCSim has no unit metadata; translated model quantities are unannotated"
+        },
+        {
+          "code": "MCSIM110",
+          "message": "MCMC restart initializes parameters from the last row only; iteration counts, proposal adaptation, and random state are not restored"
+        },
+        {
+          "code": "MCSIM103",
+          "message": "MCMC uses resolved MCSim 6.2.0 sampling sites; adaptation, thinning, and random streams differ"
+        }
+      ]
+    },
+    {
+      "case": "mcsim_linear_linear_MCMC1",
+      "model": "linear/linear.model",
+      "input": "linear/linear.MCMC1.in",
+      "model_sha256": "4f9645cf91cf9334d70f6ecc9fe3ad9f6a55dee2b377b16f7fd6348bfaf73eac",
+      "input_sha256": "edc4f66e680e10067a7dbd5cde86b06bcce7fc7d9b2539d32bd43d16e0452120",
+      "dsl_sha256": "b5c28d449dfc4b606de2cbc6897902ff5025389a96735a63ba76f6cff3a54443",
+      "original_dsl_sha256": "fb175162a8b85edeb36375e06eaa09e7bb7ce372784596d607d7df83c677a080",
+      "time_unit": "h",
+      "reference_sampler": null,
+      "reference_draws": 32,
+      "reference_tune": 32,
+      "initial_trace": null,
+      "initial_trace_sha256": null,
+      "reference_output": null,
+      "reference_output_sha256": null,
+      "generated_files": {
+        "MCSim_linear_mcmc_data.csv": "7f65984aba73d612c3538989b10c55dde4f50ceb9bee9c907dd35bd340485db7"
+      },
+      "compatibility_version": "6.2.0",
+      "warnings": [
+        {
+          "code": "MCSIM101",
+          "message": "MCSim has no unit metadata; translated model quantities are unannotated"
+        },
+        {
+          "code": "MCSIM103",
+          "message": "MCMC uses resolved MCSim 6.2.0 sampling sites; adaptation, thinning, and random streams differ"
+        }
+      ]
+    },
+    {
+      "case": "mcsim_linear_linear_MCMC2",
+      "model": "linear/linear.model",
+      "input": "linear/linear.MCMC2.in",
+      "model_sha256": "4f9645cf91cf9334d70f6ecc9fe3ad9f6a55dee2b377b16f7fd6348bfaf73eac",
+      "input_sha256": "8d156b4de39d3d58e3a5c55510659a3c01a2857528774165ebf1331276b7e64f",
+      "dsl_sha256": "4569e8581710e86398f0a92067f6dce3b549b7a25d8eab9459e4c52321bd0953",
+      "original_dsl_sha256": "fcb15d1ca5c0a2d67e5a7f218aac83228006217b9fdfdf35b797adb412b7e854",
+      "time_unit": "h",
+      "reference_sampler": null,
+      "reference_draws": 32,
+      "reference_tune": 32,
+      "initial_trace": null,
+      "initial_trace_sha256": null,
+      "reference_output": null,
+      "reference_output_sha256": null,
+      "generated_files": {
+        "MCSim_linear_mcmc_data.csv": "c05014f3e119f47f3e8a08e6f179821e764194f661b136a4b59623446e6e541c"
+      },
+      "compatibility_version": "6.2.0",
+      "warnings": [
+        {
+          "code": "MCSIM101",
+          "message": "MCSim has no unit metadata; translated model quantities are unannotated"
+        },
+        {
+          "code": "MCSIM103",
+          "message": "MCMC uses resolved MCSim 6.2.0 sampling sites; adaptation, thinning, and random streams differ"
+        }
+      ]
+    },
+    {
+      "case": "mcsim_linear_linear_MCMC3",
+      "model": "linear/linear.model",
+      "input": "linear/linear.MCMC3.in",
+      "model_sha256": "4f9645cf91cf9334d70f6ecc9fe3ad9f6a55dee2b377b16f7fd6348bfaf73eac",
+      "input_sha256": "a7dcfaeabc166f41a7f3df28b70e898fa22cc76985b31354f3e00c6ef68205c7",
+      "dsl_sha256": "4569e8581710e86398f0a92067f6dce3b549b7a25d8eab9459e4c52321bd0953",
+      "original_dsl_sha256": "fcb15d1ca5c0a2d67e5a7f218aac83228006217b9fdfdf35b797adb412b7e854",
+      "time_unit": "h",
+      "reference_sampler": null,
+      "reference_draws": 32,
+      "reference_tune": 32,
+      "initial_trace": null,
+      "initial_trace_sha256": null,
+      "reference_output": null,
+      "reference_output_sha256": null,
+      "generated_files": {
+        "linear_mcsim_external_data.txt": "1734160672ba8a8cfae2cb20f502b98ed5b5226bf6685d42a25855624e6fd059",
+        "MCSim_linear_mcmc_data.csv": "c05014f3e119f47f3e8a08e6f179821e764194f661b136a4b59623446e6e541c"
+      },
+      "compatibility_version": "6.2.0",
+      "warnings": [
+        {
+          "code": "MCSIM101",
+          "message": "MCSim has no unit metadata; translated model quantities are unannotated"
+        },
+        {
+          "code": "MCSIM103",
+          "message": "MCMC uses resolved MCSim 6.2.0 sampling sites; adaptation, thinning, and random streams differ"
+        }
+      ]
+    },
+    {
+      "case": "mcsim_linear_linear_hier_mtc",
+      "model": "linear/linear.model",
+      "input": "linear/linear.hier.mtc.in",
+      "model_sha256": "4f9645cf91cf9334d70f6ecc9fe3ad9f6a55dee2b377b16f7fd6348bfaf73eac",
+      "input_sha256": "ac161b317a9206ff5c79af92112dc8ac9389eefa76c918d9ea8e2bd68a831bfb",
+      "dsl_sha256": "48d0ff0709e81c5f143163bc90155adac31193e4bef8c5ff41fab8d4f795a0f5",
+      "original_dsl_sha256": "48d0ff0709e81c5f143163bc90155adac31193e4bef8c5ff41fab8d4f795a0f5",
+      "time_unit": "h",
+      "reference_sampler": null,
+      "reference_draws": null,
+      "reference_tune": null,
+      "initial_trace": null,
+      "initial_trace_sha256": null,
+      "reference_output": null,
+      "reference_output_sha256": null,
+      "generated_files": {},
+      "compatibility_version": "6.2.0",
+      "warnings": [
+        {
+          "code": "MCSIM101",
+          "message": "MCSim has no unit metadata; translated model quantities are unannotated"
+        },
+        {
+          "code": "MCSIM106",
+          "message": "MonteCarlo solver settings are emitted as run metadata; pass MCSimRun.solver_options() when executing run_monte_carlo"
+        }
+      ]
+    },
+    {
+      "case": "mcsim_linear_linear",
+      "model": "linear/linear.model",
+      "input": "linear/linear.in",
+      "model_sha256": "4f9645cf91cf9334d70f6ecc9fe3ad9f6a55dee2b377b16f7fd6348bfaf73eac",
+      "input_sha256": "4ff274e8422cdb6d4f891043264c128c1ac65584c1310324f14a6a53faa2475d",
+      "dsl_sha256": "ca140e9f5ad9010b87846dec57714e104b6dfa937811f7ccffc5f4fe4836763a",
+      "original_dsl_sha256": "ca140e9f5ad9010b87846dec57714e104b6dfa937811f7ccffc5f4fe4836763a",
+      "time_unit": "h",
+      "reference_sampler": null,
+      "reference_draws": null,
+      "reference_tune": null,
+      "initial_trace": null,
+      "initial_trace_sha256": null,
+      "reference_output": null,
+      "reference_output_sha256": null,
+      "generated_files": {},
+      "compatibility_version": "6.2.0",
+      "warnings": [
+        {
+          "code": "MCSIM101",
+          "message": "MCSim has no unit metadata; translated model quantities are unannotated"
+        }
+      ]
+    },
+    {
+      "case": "mcsim_pde1_pde1",
+      "model": "pde1/pde1.model",
+      "input": "pde1/pde1.in",
+      "model_sha256": "c2effde250f97ee95dd376d3d3e72ffa36c34838edc37f6ce0f718dc1a126294",
+      "input_sha256": "b2524b220330421799bdc425853c2e09a9d371c965ccf3c30d0fbcb6d3aef095",
+      "dsl_sha256": "94fb833e64df4e3c40dc1d68ab121f42308e53f196ddad13dab2a5f92dc152af",
+      "original_dsl_sha256": "94fb833e64df4e3c40dc1d68ab121f42308e53f196ddad13dab2a5f92dc152af",
+      "time_unit": "h",
+      "reference_sampler": null,
+      "reference_draws": null,
+      "reference_tune": null,
+      "initial_trace": null,
+      "initial_trace_sha256": null,
+      "reference_output": null,
+      "reference_output_sha256": null,
+      "generated_files": {},
+      "compatibility_version": "6.2.0",
+      "warnings": [
+        {
+          "code": "MCSIM101",
+          "message": "MCSim has no unit metadata; translated model quantities are unannotated"
+        },
+        {
+          "code": "MCSIM102",
+          "message": "MCSim LSODES is approximated by SciPy LSODA; algorithms are not identical"
+        }
+      ]
+    },
+    {
+      "case": "mcsim_perc_perc_cvodes",
+      "model": "perc/perc.model",
+      "input": "perc/perc.cvodes.in",
+      "model_sha256": "8a5e8661c9e0eb5ae39e466045b6d9f9326e3dba446a79fb9e140d14d47edb9d",
+      "input_sha256": "4931fc6b7fce9a2c7f472c848891d09cf31cb3abbbab2f3bea1cbfa44a37e26e",
+      "dsl_sha256": "b68e6d52c479ac04e1218fb805b466bddc63019097cf19f596e9486e6013bcc2",
+      "original_dsl_sha256": "b68e6d52c479ac04e1218fb805b466bddc63019097cf19f596e9486e6013bcc2",
+      "time_unit": "h",
+      "reference_sampler": null,
+      "reference_draws": null,
+      "reference_tune": null,
+      "initial_trace": null,
+      "initial_trace_sha256": null,
+      "reference_output": null,
+      "reference_output_sha256": null,
+      "generated_files": {},
+      "compatibility_version": "6.2.0",
+      "warnings": [
+        {
+          "code": "MCSIM101",
+          "message": "MCSim has no unit metadata; translated model quantities are unannotated"
+        },
+        {
+          "code": "MCSIM108",
+          "message": "MCSim Jacobian callback omitted; translated ODE equations use the solver's numerical Jacobian"
+        },
+        {
+          "code": "MCSIM102",
+          "message": "MCSim's stiff integrator is approximated by SciPy BDF; algorithms are not identical"
+        },
+        {
+          "code": "MCSIM102",
+          "message": "MCSim's stiff integrator is approximated by SciPy BDF; algorithms are not identical"
+        }
+      ]
+    },
+    {
+      "case": "mcsim_perc_perc_fit",
+      "model": "perc/perc.model",
+      "input": "perc/perc.fit.in",
+      "model_sha256": "8a5e8661c9e0eb5ae39e466045b6d9f9326e3dba446a79fb9e140d14d47edb9d",
+      "input_sha256": "17d1863f65d08f0cd2758586ef6117dc6c8e98776bad0a4cf07e7ba7b1bc63d5",
+      "dsl_sha256": "2c0565c18fdaba8cbc8c14ed2a1d1f1bdcc8acb14934b6fcaed71ae633d2330d",
+      "original_dsl_sha256": "2c0565c18fdaba8cbc8c14ed2a1d1f1bdcc8acb14934b6fcaed71ae633d2330d",
+      "time_unit": "h",
+      "reference_sampler": null,
+      "reference_draws": null,
+      "reference_tune": null,
+      "initial_trace": null,
+      "initial_trace_sha256": null,
+      "reference_output": null,
+      "reference_output_sha256": null,
+      "generated_files": {
+        "perc_mcsim_restart.txt": "297b185eccb4fe771b12294441b4aa03cbcc094a4ecf7e83fda214532a8e6029",
+        "perc_prediction_observations.csv": "02dd464c858c2c0fd3ef96feb0f1a81f1cee360b1ec722fb5507c0e8ff2956b0",
+        "perc_mcsim_predictions.json": "2a5f6c14fe31fad7df5835aa69c8b4c2b503f7e7a0118d94e22b1028a68bc5bd"
+      },
+      "compatibility_version": "6.2.0",
+      "warnings": [
+        {
+          "code": "MCSIM101",
+          "message": "MCSim has no unit metadata; translated model quantities are unannotated"
+        },
+        {
+          "code": "MCSIM108",
+          "message": "MCSim Jacobian callback omitted; translated ODE equations use the solver's numerical Jacobian"
+        },
+        {
+          "code": "MCSIM102",
+          "message": "MCSim LSODES is approximated by SciPy LSODA; algorithms are not identical"
+        },
+        {
+          "code": "MCSIM102",
+          "message": "MCSim LSODES is approximated by SciPy LSODA; algorithms are not identical"
+        },
+        {
+          "code": "MCSIM102",
+          "message": "MCSim LSODES is approximated by SciPy LSODA; algorithms are not identical"
+        },
+        {
+          "code": "MCSIM102",
+          "message": "MCSim LSODES is approximated by SciPy LSODA; algorithms are not identical"
+        },
+        {
+          "code": "MCSIM102",
+          "message": "MCSim LSODES is approximated by SciPy LSODA; algorithms are not identical"
+        },
+        {
+          "code": "MCSIM102",
+          "message": "MCSim LSODES is approximated by SciPy LSODA; algorithms are not identical"
+        },
+        {
+          "code": "MCSIM102",
+          "message": "MCSim LSODES is approximated by SciPy LSODA; algorithms are not identical"
+        },
+        {
+          "code": "MCSIM102",
+          "message": "MCSim LSODES is approximated by SciPy LSODA; algorithms are not identical"
+        },
+        {
+          "code": "MCSIM102",
+          "message": "MCSim LSODES is approximated by SciPy LSODA; algorithms are not identical"
+        },
+        {
+          "code": "MCSIM102",
+          "message": "MCSim LSODES is approximated by SciPy LSODA; algorithms are not identical"
+        },
+        {
+          "code": "MCSIM102",
+          "message": "MCSim LSODES is approximated by SciPy LSODA; algorithms are not identical"
+        },
+        {
+          "code": "MCSIM102",
+          "message": "MCSim LSODES is approximated by SciPy LSODA; algorithms are not identical"
+        },
+        {
+          "code": "MCSIM112",
+          "message": "MCMC mode 1 emits forward scenarios at the last restart values; no sampling or likelihood evaluation is performed. Translated solver settings are included in each scenario"
+        }
+      ]
+    },
+    {
+      "case": "mcsim_perc_perc_lsodes",
+      "model": "perc/perc.model",
+      "input": "perc/perc.lsodes.in",
+      "model_sha256": "8a5e8661c9e0eb5ae39e466045b6d9f9326e3dba446a79fb9e140d14d47edb9d",
+      "input_sha256": "4941decd9be31fe2000bcc6117bb80611116905ae2988e174b9351c6daf59c62",
+      "dsl_sha256": "9d4724d631d97310933f2e5133a7a9396e113f30435f6dcb46bf69895a7aa5e7",
+      "original_dsl_sha256": "9d4724d631d97310933f2e5133a7a9396e113f30435f6dcb46bf69895a7aa5e7",
+      "time_unit": "h",
+      "reference_sampler": null,
+      "reference_draws": null,
+      "reference_tune": null,
+      "initial_trace": null,
+      "initial_trace_sha256": null,
+      "reference_output": null,
+      "reference_output_sha256": null,
+      "generated_files": {},
+      "compatibility_version": "6.2.0",
+      "warnings": [
+        {
+          "code": "MCSIM101",
+          "message": "MCSim has no unit metadata; translated model quantities are unannotated"
+        },
+        {
+          "code": "MCSIM108",
+          "message": "MCSim Jacobian callback omitted; translated ODE equations use the solver's numerical Jacobian"
+        },
+        {
+          "code": "MCSIM102",
+          "message": "MCSim LSODES is approximated by SciPy LSODA; algorithms are not identical"
+        },
+        {
+          "code": "MCSIM102",
+          "message": "MCSim LSODES is approximated by SciPy LSODA; algorithms are not identical"
+        }
+      ]
+    },
+    {
+      "case": "mcsim_perc_perc_mcmc_hier",
+      "model": "perc/perc.model",
+      "input": "perc/perc.mcmc-hier.in",
+      "model_sha256": "8a5e8661c9e0eb5ae39e466045b6d9f9326e3dba446a79fb9e140d14d47edb9d",
+      "input_sha256": "aa7f619ef89182222855d5a9705cf5186452d021a0e3a2ed02f0797c6d4d1e9e",
+      "dsl_sha256": "6a4e85034f473b4996a96aaddc01d12e07b5accfa02985e715f9fb18ddbc4fdb",
+      "original_dsl_sha256": "7e389bd1be59dc524c0d8ef0553ff38b95d23ba03707c62876354270c78bbd3b",
+      "time_unit": "h",
+      "reference_sampler": null,
+      "reference_draws": 2,
+      "reference_tune": 1,
+      "initial_trace": "tests/fixtures/mcsim/validation_oracles/perc.mcmc-hier.out",
+      "initial_trace_sha256": "fe20d3c63430fd58b9ea6fdbc0c50db81241909a36f5b4a7275d624513c6ed93",
+      "reference_output": null,
+      "reference_output_sha256": null,
+      "generated_files": {
+        "perc_mcsim_restart.txt": "fe20d3c63430fd58b9ea6fdbc0c50db81241909a36f5b4a7275d624513c6ed93",
+        "MCSim_perc_Branch1_mcsim_sites.json": "a0988af0245a613493f4d305d19a15040d63c4bfa54297c936ae525f758292c4",
+        "MCSim_perc_mcmc_data_C_exh_ug.csv": "b1094c5d094a4eaac89c4e2bbca91b083ceaf2a9744e60200e7bc0ea65a882a6",
+        "MCSim_perc_mcmc_data_C_ven.csv": "da86df457341289b367ebf77ff866922556004e8fe2ec82f15356adeba6b9229"
+      },
+      "compatibility_version": "6.2.0",
+      "warnings": [
+        {
+          "code": "MCSIM101",
+          "message": "MCSim has no unit metadata; translated model quantities are unannotated"
+        },
+        {
+          "code": "MCSIM108",
+          "message": "MCSim Jacobian callback omitted; translated ODE equations use the solver's numerical Jacobian"
+        },
+        {
+          "code": "MCSIM102",
+          "message": "MCSim LSODES is approximated by SciPy LSODA; algorithms are not identical"
+        },
+        {
+          "code": "MCSIM103",
+          "message": "MCMC uses resolved MCSim 6.2.0 sampling sites; adaptation, thinning, and random streams differ"
+        }
+      ]
+    },
+    {
+      "case": "mcsim_perc_perc_mcmc",
+      "model": "perc/perc.model",
+      "input": "perc/perc.mcmc.in",
+      "model_sha256": "8a5e8661c9e0eb5ae39e466045b6d9f9326e3dba446a79fb9e140d14d47edb9d",
+      "input_sha256": "212a817e30a333a2ff06e4f4754eb7a985a1e462a52b917d12a5c0b58ea44c69",
+      "dsl_sha256": "1a9bd457fad95465630c9548759ba7567fdeb76654bc87efb539a51f300e0eff",
+      "original_dsl_sha256": "5c8d311cc3ad2bd7a16b4220afb9b687448bc7b5684f31728331756271be44c6",
+      "time_unit": "h",
+      "reference_sampler": null,
+      "reference_draws": 2,
+      "reference_tune": 1,
+      "initial_trace": "tests/fixtures/mcsim/validation_oracles/perc.mcmc.out",
+      "initial_trace_sha256": "6eb1863f6b5d29be2fe2195c3604b41b9343809186064ad59de3cb94a4086c8e",
+      "reference_output": null,
+      "reference_output_sha256": null,
+      "generated_files": {
+        "perc_mcsim_restart.txt": "6eb1863f6b5d29be2fe2195c3604b41b9343809186064ad59de3cb94a4086c8e",
+        "MCSim_perc_Branch1_mcsim_sites.json": "a07c833e5b4b23efbda2c48e85888e2eb8f9ffdd8e850b9062649ec8de99cfd4",
+        "MCSim_perc_mcmc_data_C_exh_ug.csv": "07cb5f0c229e7a3b69c0599f32036372a2141ee0960d543ad57b4c77323cc530",
+        "MCSim_perc_mcmc_data_C_ven.csv": "169cbc7b5b4dd4641508f800525da245030f881cd764be8d44836ad3ba31d26b"
+      },
+      "compatibility_version": "6.2.0",
+      "warnings": [
+        {
+          "code": "MCSIM101",
+          "message": "MCSim has no unit metadata; translated model quantities are unannotated"
+        },
+        {
+          "code": "MCSIM108",
+          "message": "MCSim Jacobian callback omitted; translated ODE equations use the solver's numerical Jacobian"
+        },
+        {
+          "code": "MCSIM102",
+          "message": "MCSim LSODES is approximated by SciPy LSODA; algorithms are not identical"
+        },
+        {
+          "code": "MCSIM103",
+          "message": "MCMC uses resolved MCSim 6.2.0 sampling sites; adaptation, thinning, and random streams differ"
+        }
+      ]
+    },
+    {
+      "case": "mcsim_perc_perc_mtc",
+      "model": "perc/perc.model",
+      "input": "perc/perc.mtc.in",
+      "model_sha256": "8a5e8661c9e0eb5ae39e466045b6d9f9326e3dba446a79fb9e140d14d47edb9d",
+      "input_sha256": "8b5357558844d907b344415aea0fdc308f9584304b4eb51d1559554da68b8ef7",
+      "dsl_sha256": "0ce7370e1943a3e4206ed191de7447af83eb079a1175d6171a1fef6d1ea84b7e",
+      "original_dsl_sha256": "0ce7370e1943a3e4206ed191de7447af83eb079a1175d6171a1fef6d1ea84b7e",
+      "time_unit": "h",
+      "reference_sampler": null,
+      "reference_draws": null,
+      "reference_tune": null,
+      "initial_trace": null,
+      "initial_trace_sha256": null,
+      "reference_output": null,
+      "reference_output_sha256": null,
+      "generated_files": {},
+      "compatibility_version": "6.2.0",
+      "warnings": [
+        {
+          "code": "MCSIM101",
+          "message": "MCSim has no unit metadata; translated model quantities are unannotated"
+        },
+        {
+          "code": "MCSIM108",
+          "message": "MCSim Jacobian callback omitted; translated ODE equations use the solver's numerical Jacobian"
+        },
+        {
+          "code": "MCSIM102",
+          "message": "MCSim LSODES is approximated by SciPy LSODA; algorithms are not identical"
+        },
+        {
+          "code": "MCSIM102",
+          "message": "MCSim LSODES is approximated by SciPy LSODA; algorithms are not identical"
+        },
+        {
+          "code": "MCSIM106",
+          "message": "MonteCarlo solver settings are emitted as run metadata; pass MCSimRun.solver_options() when executing run_monte_carlo"
+        }
+      ]
+    },
+    {
+      "case": "mcsim_perc_perc_ndoses",
+      "model": "perc/perc.model",
+      "input": "perc/perc.ndoses.in",
+      "model_sha256": "8a5e8661c9e0eb5ae39e466045b6d9f9326e3dba446a79fb9e140d14d47edb9d",
+      "input_sha256": "cc431cdc722a35ced7b7d249feea77f3926e9c33703aaba59f213b9aa315ac14",
+      "dsl_sha256": "4c730d5fe5087424d06aa8ab39cdf624f95ea3b2332c90d4a5b6d1c6a2fc88db",
+      "original_dsl_sha256": "4c730d5fe5087424d06aa8ab39cdf624f95ea3b2332c90d4a5b6d1c6a2fc88db",
+      "time_unit": "h",
+      "reference_sampler": null,
+      "reference_draws": null,
+      "reference_tune": null,
+      "initial_trace": null,
+      "initial_trace_sha256": null,
+      "reference_output": null,
+      "reference_output_sha256": null,
+      "generated_files": {},
+      "compatibility_version": "6.2.0",
+      "warnings": [
+        {
+          "code": "MCSIM101",
+          "message": "MCSim has no unit metadata; translated model quantities are unannotated"
+        },
+        {
+          "code": "MCSIM108",
+          "message": "MCSim Jacobian callback omitted; translated ODE equations use the solver's numerical Jacobian"
+        },
+        {
+          "code": "MCSIM102",
+          "message": "MCSim LSODES is approximated by SciPy LSODA; algorithms are not identical"
+        }
+      ]
+    },
+    {
+      "case": "mcsim_perc_perc_setpoint",
+      "model": "perc/perc.model",
+      "input": "perc/perc.setpoint.in",
+      "model_sha256": "8a5e8661c9e0eb5ae39e466045b6d9f9326e3dba446a79fb9e140d14d47edb9d",
+      "input_sha256": "0da7822ee4671c9704dbf0b9a26b41870d4b93c6e63c02fd266caa7782d6ac78",
+      "dsl_sha256": "423764f85e2c3d064ca23cf64b49e4cf05301c101b864e6d962b4b6847197f22",
+      "original_dsl_sha256": "423764f85e2c3d064ca23cf64b49e4cf05301c101b864e6d962b4b6847197f22",
+      "time_unit": "h",
+      "reference_sampler": null,
+      "reference_draws": null,
+      "reference_tune": null,
+      "initial_trace": null,
+      "initial_trace_sha256": null,
+      "reference_output": null,
+      "reference_output_sha256": null,
+      "generated_files": {
+        "perc_setpoints.csv": "69ac42627b23f4a049d58816f5bd2e8e56888bf7d0c4c6b02c8960dafa5782c8"
+      },
+      "compatibility_version": "6.2.0",
+      "warnings": [
+        {
+          "code": "MCSIM101",
+          "message": "MCSim has no unit metadata; translated model quantities are unannotated"
+        },
+        {
+          "code": "MCSIM108",
+          "message": "MCSim Jacobian callback omitted; translated ODE equations use the solver's numerical Jacobian"
+        },
+        {
+          "code": "MCSIM102",
+          "message": "MCSim LSODES is approximated by SciPy LSODA; algorithms are not identical"
+        },
+        {
+          "code": "MCSIM104",
+          "message": "MCSim keeps the pre-transition forcing value at final simulation time; Kinedym evaluates the new value"
+        },
+        {
+          "code": "MCSIM102",
+          "message": "MCSim LSODES is approximated by SciPy LSODA; algorithms are not identical"
+        },
+        {
+          "code": "MCSIM104",
+          "message": "MCSim keeps the pre-transition forcing value at final simulation time; Kinedym evaluates the new value"
+        },
+        {
+          "code": "MCSIM106",
+          "message": "SetPoints solver settings are emitted as run metadata; pass MCSimRun.solver_options() when executing run_ensemble"
+        },
+        {
+          "code": "MCSIM111",
+          "message": "SetPoints draws run once per row in declaration order and are shared across Simulations; Kinedym uses a reproducible PCG64 stream, not MCSim's random stream"
+        }
+      ]
+    },
+    {
+      "case": "mcsim_perc_perc_vect_ndoses",
+      "model": "perc/perc.vect.model",
+      "input": "perc/perc.vect.ndoses.in",
+      "model_sha256": "b9abbf002d7132292f6c239cac4249ca3bb13c1f968e5e0afcb076e36485b20a",
+      "input_sha256": "e9eb14d51e4344e5d65bd76c8d9a0c18c9a05e1004dce685a4f4e083732a62c5",
+      "dsl_sha256": "7fc11091f6ad06fbf24a154b0f3ffa6e07263333d790796fd7805166459f76b5",
+      "original_dsl_sha256": "7fc11091f6ad06fbf24a154b0f3ffa6e07263333d790796fd7805166459f76b5",
+      "time_unit": "h",
+      "reference_sampler": null,
+      "reference_draws": null,
+      "reference_tune": null,
+      "initial_trace": null,
+      "initial_trace_sha256": null,
+      "reference_output": null,
+      "reference_output_sha256": null,
+      "generated_files": {},
+      "compatibility_version": "6.2.0",
+      "warnings": [
+        {
+          "code": "MCSIM101",
+          "message": "MCSim has no unit metadata; translated model quantities are unannotated"
+        },
+        {
+          "code": "MCSIM108",
+          "message": "MCSim Jacobian callback omitted; translated ODE equations use the solver's numerical Jacobian"
+        },
+        {
+          "code": "MCSIM102",
+          "message": "MCSim LSODES is approximated by SciPy LSODA; algorithms are not identical"
+        },
+        {
+          "code": "MCSIM102",
+          "message": "MCSim LSODES is approximated by SciPy LSODA; algorithms are not identical"
+        }
+      ]
+    },
+    {
+      "case": "mcsim_perc_perc_vect_setpoint",
+      "model": "perc/perc.vect.model",
+      "input": "perc/perc.vect.setpoint.in",
+      "model_sha256": "b9abbf002d7132292f6c239cac4249ca3bb13c1f968e5e0afcb076e36485b20a",
+      "input_sha256": "51d8a9ba2108b9a7b55d84226129e301ced4c7d5b39766a41e1dbe1f3e8e65bf",
+      "dsl_sha256": "26454e4d159683b8bb431534fe25644ebaefd86c0bd487ea0910944e97c6263b",
+      "original_dsl_sha256": "26454e4d159683b8bb431534fe25644ebaefd86c0bd487ea0910944e97c6263b",
+      "time_unit": "h",
+      "reference_sampler": null,
+      "reference_draws": null,
+      "reference_tune": null,
+      "initial_trace": null,
+      "initial_trace_sha256": null,
+      "reference_output": null,
+      "reference_output_sha256": null,
+      "generated_files": {
+        "perc_vect_setpoints.csv": "431cf445d09c52ff199256e9185afdda87829e65e19de78cfc7d95b407257be7"
+      },
+      "compatibility_version": "6.2.0",
+      "warnings": [
+        {
+          "code": "MCSIM101",
+          "message": "MCSim has no unit metadata; translated model quantities are unannotated"
+        },
+        {
+          "code": "MCSIM108",
+          "message": "MCSim Jacobian callback omitted; translated ODE equations use the solver's numerical Jacobian"
+        },
+        {
+          "code": "MCSIM102",
+          "message": "MCSim LSODES is approximated by SciPy LSODA; algorithms are not identical"
+        },
+        {
+          "code": "MCSIM106",
+          "message": "SetPoints solver settings are emitted as run metadata; pass MCSimRun.solver_options() when executing run_ensemble"
+        }
+      ]
+    },
+    {
+      "case": "mcsim_probit_probit",
+      "model": "probit/probit.model",
+      "input": "probit/probit.in",
+      "model_sha256": "bdc65f81c622bb78c2fbad77b05eb73dca64ee2ea9dd2e15af1ee18c0ac1fc35",
+      "input_sha256": "69a635689d8d474538cbb57168ae93bafe3edf0cedb23131123ca204600f8b00",
+      "dsl_sha256": "2b278097ec058c24c944f83ba94fc5c5ea62548c5da4f973107af385d7c13214",
+      "original_dsl_sha256": "2aaecd6223979192fb6baaf7647d8075ad51cf70108cb32e2a0e86efe9e12a5c",
+      "time_unit": "h",
+      "reference_sampler": null,
+      "reference_draws": 32,
+      "reference_tune": 32,
+      "initial_trace": null,
+      "initial_trace_sha256": null,
+      "reference_output": null,
+      "reference_output_sha256": null,
+      "generated_files": {
+        "MCSim_probit_mcmc_data.csv": "b1a364e824d3b1a4ac9141bec84da7c9c1c5fc360043aac01b65defbfd9592fe"
+      },
+      "compatibility_version": "6.2.0",
+      "warnings": [
+        {
+          "code": "MCSIM101",
+          "message": "MCSim has no unit metadata; translated model quantities are unannotated"
+        },
+        {
+          "code": "MCSIM109",
+          "message": "MCSim Input 'time' renamed to 'mcsim_input_time'; the original name is reserved in Kinedym"
+        },
+        {
+          "code": "MCSIM103",
+          "message": "MCMC uses resolved MCSim 6.2.0 sampling sites; adaptation, thinning, and random streams differ"
+        }
+      ]
+    },
+    {
+      "case": "mcsim_test_transit_input_test_transit_input",
+      "model": "test_transit_input/test_transit_input.model",
+      "input": "test_transit_input/test_transit_input.in",
+      "model_sha256": "4fdd7b8eaec2c5f96a6f128bf9e8fbe7ed2508e5004cf071b108023fad0c3ca2",
+      "input_sha256": "62e28c828bb2bff9cfd496c6df582fb635b970088b70577e363529a8f48c11c0",
+      "dsl_sha256": "62bfe5834af8a804a2fe222020e0804f8c59bf6d88c3c87f9f193ded52865813",
+      "original_dsl_sha256": "eda03930658786fbf8fd3b72372be31bebd2012ec29b4649e318f9e36bb6b66d",
+      "time_unit": "h",
+      "reference_sampler": null,
+      "reference_draws": null,
+      "reference_tune": null,
+      "initial_trace": null,
+      "initial_trace_sha256": null,
+      "reference_output": null,
+      "reference_output_sha256": null,
+      "generated_files": {},
+      "compatibility_version": "6.2.0",
+      "warnings": [
+        {
+          "code": "MCSIM101",
+          "message": "MCSim has no unit metadata; translated model quantities are unannotated"
+        },
+        {
+          "code": "MCSIM104",
+          "message": "MCSim keeps the pre-transition forcing value at final simulation time; Kinedym evaluates the new value"
+        },
+        {
+          "code": "MCSIM104",
+          "message": "MCSim keeps the pre-transition forcing value at final simulation time; Kinedym evaluates the new value"
+        },
+        {
+          "code": "MCSIM104",
+          "message": "MCSim keeps the pre-transition forcing value at final simulation time; Kinedym evaluates the new value"
+        },
+        {
+          "code": "MCSIM104",
+          "message": "MCSim keeps the pre-transition forcing value at final simulation time; Kinedym evaluates the new value"
+        },
+        {
+          "code": "MCSIM104",
+          "message": "MCSim keeps the pre-transition forcing value at final simulation time; Kinedym evaluates the new value"
+        }
+      ]
+    }
+  ]
+}

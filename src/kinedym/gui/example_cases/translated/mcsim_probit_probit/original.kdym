@@ -1,0 +1,55 @@
+# Translated from MCSim; suggested SciPy method: LSODA
+model MCSim_probit {
+  time_unit = [h]
+  units = none
+  param a = 0
+  param b = 0
+  param c = 0
+  param mcsim_simulation = 0
+  param mcsim_initial_mcsim_input_time = 10
+  let Y = a * log (C) + b * log (mcsim_input_time) + c
+  let P = normal_cdf (Y)
+  let C = select(mcsim_simulation == 0 -> sequence(step(20950, start = 0 [h]), step((23380) - (20950), start = 1.5 [h]), step((26410) - (23380), start = 2.5 [h]), step((27220) - (26410), start = 3.5 [h]), step((37820) - (27220), start = 4.5 [h])), mcsim_simulation == 1 -> sequence(step(18290, start = 0 [h]), step((19030) - (18290), start = 1.5 [h]), step((19450) - (19030), start = 2.5 [h]), step((21420) - (19450), start = 3.5 [h]), step((23200) - (21420), start = 4.5 [h])), mcsim_simulation == 2 -> sequence(step(12620, start = 0 [h]), step((13410) - (12620), start = 1.5 [h]), step((15870) - (13410), start = 2.5 [h]), step((16290) - (15870), start = 3.5 [h]), step((16840) - (16290), start = 4.5 [h])), otherwise -> sequence(step(9870, start = 0 [h]), step((10230) - (9870), start = 1.5 [h]), step((11300) - (10230), start = 2.5 [h]), step((12500) - (11300), start = 3.5 [h]), step((13240) - (12500), start = 4.5 [h])))
+  let mcsim_input_time = mcsim_initial_mcsim_input_time
+  output P
+}
+
+scenario MCSim_probit_Trajectory for MCSim_probit {
+  times = [h](1, 2, 3, 4, 5)
+  report P
+  integration = scipy(
+    method = LSODA,
+    rtol = 1e-05,
+    atol = 1e-07
+  )
+}
+
+estimation MCSim_probit_Hierarchical for MCSim_probit {
+  data {
+    source "MCSim_probit_mcmc_data.csv" {
+      time = "time_h" [h]
+      observe P = "P" [unitless]
+      id individual = "individual"
+    }
+  }
+  covariates {
+    mcsim_simulation = "covariate_mcsim_simulation"
+    mcsim_initial_mcsim_input_time = "covariate_mcsim_initial_mcsim_input_time"
+  }
+  priors {
+    a ~ uniform(lower = 0, upper = 10.0)
+    b ~ uniform(lower = 0, upper = 10)
+    c ~ uniform(lower = -100, upper = 100)
+  }
+  likelihood {
+    error = binomial(trials = "trials_P")
+    output P {
+      error = binomial(trials = "trials_P")
+    }
+  }
+  integration = scipy(method = LSODA, rtol = 1e-05, atol = 1e-07)
+  sampler = random_walk(
+    chains = 1, draws = 5000,
+    tune = 2500, seed = 464115
+  )
+}

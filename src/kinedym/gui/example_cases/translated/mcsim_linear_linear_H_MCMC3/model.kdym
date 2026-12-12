@@ -1,0 +1,140 @@
+# Translated from MCSim; suggested SciPy method: LSODA
+model MCSim_linear {
+  time_unit = [h]
+  units = none
+  param A = select (mcsim_leaf == 0 -> mcsim_site_A_1_1, mcsim_leaf == 1 -> mcsim_site_A_1_2, mcsim_leaf == 2 -> mcsim_site_A_1_3, mcsim_leaf == 3 -> mcsim_site_A_1_4, mcsim_leaf == 4 -> mcsim_site_A_1_5, mcsim_leaf == 5 -> mcsim_site_A_1_6, mcsim_leaf == 6 -> mcsim_site_A_1_7, mcsim_leaf == 7 -> mcsim_site_A_1_8, mcsim_leaf == 8 -> mcsim_site_A_1_9, otherwise -> mcsim_site_A_1_10)
+  param B = select (mcsim_leaf == 0 -> mcsim_site_B_1_1, mcsim_leaf == 1 -> mcsim_site_B_1_2, mcsim_leaf == 2 -> mcsim_site_B_1_3, mcsim_leaf == 3 -> mcsim_site_B_1_4, mcsim_leaf == 4 -> mcsim_site_B_1_5, mcsim_leaf == 5 -> mcsim_site_B_1_6, mcsim_leaf == 6 -> mcsim_site_B_1_7, mcsim_leaf == 7 -> mcsim_site_B_1_8, mcsim_leaf == 8 -> mcsim_site_B_1_9, otherwise -> mcsim_site_B_1_10)
+  param SD_true = 0
+  param mcsim_leaf = 0
+  param mcsim_site_A_1 = 0
+  param mcsim_site_B_1 = 1
+  param mcsim_site_A_1_1 = 0
+  param mcsim_site_B_1_1 = 1
+  param mcsim_site_A_1_2 = 0
+  param mcsim_site_B_1_2 = 1
+  param mcsim_site_A_1_3 = 0
+  param mcsim_site_B_1_3 = 1
+  param mcsim_site_A_1_4 = 0
+  param mcsim_site_B_1_4 = 1
+  param mcsim_site_A_1_5 = 0
+  param mcsim_site_B_1_5 = 1
+  param mcsim_site_A_1_6 = 0
+  param mcsim_site_B_1_6 = 1
+  param mcsim_site_A_1_7 = 0
+  param mcsim_site_B_1_7 = 1
+  param mcsim_site_A_1_8 = 0
+  param mcsim_site_B_1_8 = 1
+  param mcsim_site_A_1_9 = 0
+  param mcsim_site_B_1_9 = 1
+  param mcsim_site_A_1_10 = 0
+  param mcsim_site_B_1_10 = 1
+  let y = A + B * t + (0)
+  let mcsim_variance_y = (select(0.05 > 0 -> ((0.05) ^ (2)), otherwise -> -1))
+  output y
+  output mcsim_variance_y
+}
+
+scenario MCSim_linear_Trajectory for MCSim_linear {
+  times = [h](0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10)
+  report y, mcsim_variance_y
+  integration = scipy(
+    method = LSODA,
+    rtol = 1e-05,
+    atol = 1e-07
+  )
+}
+
+estimation MCSim_linear_Hierarchical for MCSim_linear {
+  data {
+    source "MCSim_linear_mcmc_data.csv" {
+      time = "time_h" [h]
+      observe y = "y" [unitless]
+      id mcsim_joint = "mcsim_joint"
+      id individual = "individual"
+    }
+  }
+  covariates {
+    mcsim_leaf = "covariate_mcsim_leaf"
+  }
+  hierarchical {
+    nested mcsim_groups = mcsim_joint -> individual
+    mcsim_site_A_1 in mcsim_groups {
+      mcsim_joint ~ normal(mean = 0, sd = 10, initial = 0.015205)
+    }
+    mcsim_site_B_1 in mcsim_groups {
+      mcsim_joint ~ normal(mean = 1, sd = 10, initial = 1.259)
+    }
+    mcsim_site_A_1_1 in mcsim_groups {
+      mcsim_joint ~ normal(mean = at(mcsim_site_A_1, mcsim_joint), sd = 0.1, initial = -0.026147)
+    }
+    mcsim_site_B_1_1 in mcsim_groups {
+      mcsim_joint ~ normal(mean = at(mcsim_site_B_1, mcsim_joint), sd = 0.2, initial = 1.1638)
+    }
+    mcsim_site_A_1_2 in mcsim_groups {
+      mcsim_joint ~ normal(mean = at(mcsim_site_A_1, mcsim_joint), sd = 0.1, initial = 0.15463)
+    }
+    mcsim_site_B_1_2 in mcsim_groups {
+      mcsim_joint ~ normal(mean = at(mcsim_site_B_1, mcsim_joint), sd = 0.2, initial = 1.4356)
+    }
+    mcsim_site_A_1_3 in mcsim_groups {
+      mcsim_joint ~ normal(mean = at(mcsim_site_A_1, mcsim_joint), sd = 0.1, initial = -0.086172)
+    }
+    mcsim_site_B_1_3 in mcsim_groups {
+      mcsim_joint ~ normal(mean = at(mcsim_site_B_1, mcsim_joint), sd = 0.2, initial = 1.1086)
+    }
+    mcsim_site_A_1_4 in mcsim_groups {
+      mcsim_joint ~ normal(mean = at(mcsim_site_A_1, mcsim_joint), sd = 0.1, initial = 0.21736)
+    }
+    mcsim_site_B_1_4 in mcsim_groups {
+      mcsim_joint ~ normal(mean = at(mcsim_site_B_1, mcsim_joint), sd = 0.2, initial = 1.2883)
+    }
+    mcsim_site_A_1_5 in mcsim_groups {
+      mcsim_joint ~ normal(mean = at(mcsim_site_A_1, mcsim_joint), sd = 0.1, initial = 0.0095545)
+    }
+    mcsim_site_B_1_5 in mcsim_groups {
+      mcsim_joint ~ normal(mean = at(mcsim_site_B_1, mcsim_joint), sd = 0.2, initial = 1.1353)
+    }
+    mcsim_site_A_1_6 in mcsim_groups {
+      mcsim_joint ~ normal(mean = at(mcsim_site_A_1, mcsim_joint), sd = 0.1, initial = -0.035974)
+    }
+    mcsim_site_B_1_6 in mcsim_groups {
+      mcsim_joint ~ normal(mean = at(mcsim_site_B_1, mcsim_joint), sd = 0.2, initial = 1.156)
+    }
+    mcsim_site_A_1_7 in mcsim_groups {
+      mcsim_joint ~ normal(mean = at(mcsim_site_A_1, mcsim_joint), sd = 0.1, initial = -0.061476)
+    }
+    mcsim_site_B_1_7 in mcsim_groups {
+      mcsim_joint ~ normal(mean = at(mcsim_site_B_1, mcsim_joint), sd = 0.2, initial = 0.94369)
+    }
+    mcsim_site_A_1_8 in mcsim_groups {
+      mcsim_joint ~ normal(mean = at(mcsim_site_A_1, mcsim_joint), sd = 0.1, initial = -0.1832)
+    }
+    mcsim_site_B_1_8 in mcsim_groups {
+      mcsim_joint ~ normal(mean = at(mcsim_site_B_1, mcsim_joint), sd = 0.2, initial = 1.0633)
+    }
+    mcsim_site_A_1_9 in mcsim_groups {
+      mcsim_joint ~ normal(mean = at(mcsim_site_A_1, mcsim_joint), sd = 0.1, initial = 0.12589)
+    }
+    mcsim_site_B_1_9 in mcsim_groups {
+      mcsim_joint ~ normal(mean = at(mcsim_site_B_1, mcsim_joint), sd = 0.2, initial = 1.2938)
+    }
+    mcsim_site_A_1_10 in mcsim_groups {
+      mcsim_joint ~ normal(mean = at(mcsim_site_A_1, mcsim_joint), sd = 0.1, initial = 0.041381)
+    }
+    mcsim_site_B_1_10 in mcsim_groups {
+      mcsim_joint ~ normal(mean = at(mcsim_site_B_1, mcsim_joint), sd = 0.2, initial = 1.2669)
+    }
+  }
+  likelihood {
+    error = normal
+    output y {
+      error = normal
+      noise = sqrt(prediction(mcsim_variance_y))
+    }
+  }
+  integration = scipy(method = LSODA, rtol = 1e-05, atol = 1e-07)
+  sampler = random_walk(
+    chains = 1, draws = 32,
+    tune = 32, seed = 434563, initialize_from_map = false
+  )
+}

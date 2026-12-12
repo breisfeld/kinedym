@@ -1,0 +1,90 @@
+{
+  "mcsim_site_A_1": {
+    "source": "A(1)",
+    "conditioned": null
+  },
+  "mcsim_site_B_1": {
+    "source": "B(1)",
+    "conditioned": null
+  },
+  "mcsim_site_A_1_1": {
+    "source": "A(1.1)",
+    "conditioned": null
+  },
+  "mcsim_site_B_1_1": {
+    "source": "B(1.1)",
+    "conditioned": 1.1687
+  },
+  "mcsim_site_A_1_2": {
+    "source": "A(1.2)",
+    "conditioned": null
+  },
+  "mcsim_site_B_1_2": {
+    "source": "B(1.2)",
+    "conditioned": null
+  },
+  "mcsim_site_A_1_3": {
+    "source": "A(1.3)",
+    "conditioned": null
+  },
+  "mcsim_site_B_1_3": {
+    "source": "B(1.3)",
+    "conditioned": null
+  },
+  "mcsim_site_A_1_4": {
+    "source": "A(1.4)",
+    "conditioned": null
+  },
+  "mcsim_site_B_1_4": {
+    "source": "B(1.4)",
+    "conditioned": null
+  },
+  "mcsim_site_A_1_5": {
+    "source": "A(1.5)",
+    "conditioned": null
+  },
+  "mcsim_site_B_1_5": {
+    "source": "B(1.5)",
+    "conditioned": null
+  },
+  "mcsim_site_A_1_6": {
+    "source": "A(1.6)",
+    "conditioned": null
+  },
+  "mcsim_site_B_1_6": {
+    "source": "B(1.6)",
+    "conditioned": null
+  },
+  "mcsim_site_A_1_7": {
+    "source": "A(1.7)",
+    "conditioned": null
+  },
+  "mcsim_site_B_1_7": {
+    "source": "B(1.7)",
+    "conditioned": null
+  },
+  "mcsim_site_A_1_8": {
+    "source": "A(1.8)",
+    "conditioned": null
+  },
+  "mcsim_site_B_1_8": {
+    "source": "B(1.8)",
+    "conditioned": null
+  },
+  "mcsim_site_A_1_9": {
+    "source": "A(1.9)",
+    "conditioned": null
+  },
+  "mcsim_site_B_1_9": {
+    "source": "B(1.9)",
+    "conditioned": null
+  },
+  "mcsim_site_A_1_10": {
+    "source": "A(1.10)",
+    "conditioned": null
+  },
+  "mcsim_site_B_1_10": {
+    "source": "B(1.10)",
+    "conditioned": null
+  }
+}

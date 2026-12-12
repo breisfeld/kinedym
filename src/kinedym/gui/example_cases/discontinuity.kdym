@@ -1,0 +1,22 @@
+# Translated from MCSim; suggested SciPy method: LSODA
+model MCSim_discontinuity {
+  time_unit = [h]
+  units = none
+  param ke = 0.1
+  let dQ = (rate_in - ke * Q)
+  let rate_in = sequence(step(1, start = 0 [h]), step((0) - (1), start = 100 [h]))
+  state Q [unitless] = 0
+  d(Q)/dt = rate_in - ke * Q
+  output Q
+  output dQ
+}
+
+scenario MCSim_discontinuity_Trajectory for MCSim_discontinuity {
+  times = every 0.2 [h] until 200 [h]
+  report Q, dQ
+  integration = scipy(
+    method = LSODA,
+    rtol = 1e-06,
+    atol = 1e-06
+  )
+}

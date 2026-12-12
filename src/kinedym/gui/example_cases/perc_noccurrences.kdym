@@ -1,0 +1,81 @@
+# Port of perc/perc.noccurrences.in, using the existing PERC physiological equations.
+model MCSimPercNDoses {
+  param PPM_per_mg_per_l = 72.0/0.488 [unitless]
+  param InhMag = 1.0 [unitless]
+  param R_ing = 0.0 [mg/h]
+  param LeanBodyWt = 55.0 [kg]
+  param Pct_M_fat = 0.16 [unitless]
+  param Pct_LM_liv = 0.03 [unitless]
+  param Pct_LM_wp = 0.17 [unitless]
+  param Pct_Flow_fat = 0.09 [unitless]
+  param Pct_Flow_liv = 0.34 [unitless]
+  param Pct_Flow_pp = 0.07 [unitless]
+  param PC_fat = 144 [unitless]
+  param PC_liv = 4.6 [unitless]
+  param PC_wp = 8.7 [unitless]
+  param PC_pp = 1.4 [unitless]
+  param PC_art = 12.0 [unitless]
+  param Flow_pul = 480.0 [L/h]
+  param Vent_Perf = 1.14 [unitless]
+  param sc_Vmax = 0.156 [mg/h]
+  param Km = 1.0 [mg]
+  param V_fat [L] = Pct_M_fat * (LeanBodyWt/(1 - Pct_M_fat))/0.92 [kg/L]
+  param V_liv [L] = (Pct_LM_liv * LeanBodyWt)/1 [kg/L]
+  param V_wp [L] = (Pct_LM_wp * LeanBodyWt)/1 [kg/L]
+  param V_pp [L] = 0.9 [L/kg] * LeanBodyWt - V_liv - V_wp
+  param Flow_alv [L/h] = Flow_pul * 0.7
+  param Flow_tot [L/h] = Flow_alv/Vent_Perf
+  param Flow_fat [L/h] = Pct_Flow_fat * Flow_tot
+  param Flow_liv [L/h] = Pct_Flow_liv * Flow_tot
+  param Flow_pp [L/h] = Pct_Flow_pp * Flow_tot
+  param Flow_wp [L/h] = Flow_tot - Flow_fat - Flow_liv - Flow_pp
+  param Vmax [mg/h] = sc_Vmax * (LeanBodyWt/1 [kg])^0.7
+
+  compartment exposure {
+    volume [L] = 1
+  }
+
+  let C_inh = exposure.amount
+  let Pct_metabolized = 100 * Q_met/(24 [h] * Flow_alv * InhMag/PPM_per_mg_per_l * 1 [mg/L])
+  let C_inh_mg_per_l = exposure.amount/PPM_per_mg_per_l * 1 [mg/L]
+  let Cout_fat = Q_fat/(V_fat * PC_fat)
+  let Cout_wp = Q_wp/(V_wp * PC_wp)
+  let Cout_pp = Q_pp/(V_pp * PC_pp)
+  let Cout_liv = Q_liv/(V_liv * PC_liv)
+  let dQ_ven = Flow_fat * Cout_fat + Flow_wp * Cout_wp + Flow_pp * Cout_pp + Flow_liv * Cout_liv
+  let C_ven = dQ_ven/Flow_tot
+  let C_art = (Flow_alv * C_inh_mg_per_l + dQ_ven)/(Flow_tot + Flow_alv/PC_art)
+  let C_alv = C_art/PC_art
+  let C_exh = 0.7 * C_alv + 0.3 * C_inh_mg_per_l
+  let dQmet_liv = Vmax * Q_liv/(Km + Q_liv)
+  let C_liv = Q_liv/V_liv
+  let C_exh_ug = C_exh * 1000
+
+  state Q_fat [mg] = 0
+  state Q_wp [mg] = 0
+  state Q_pp [mg] = 0
+  state Q_liv [mg] = 0
+  state Q_exh [mg] = 0
+  state Q_met [mg] = 0
+  state exposure.amount [unitless] = 0
+  d(Q_exh)/dt = Flow_alv * C_alv
+  d(Q_fat)/dt = Flow_fat * (C_art - Cout_fat)
+  d(Q_wp)/dt = Flow_wp * (C_art - Cout_wp)
+  d(Q_pp)/dt = Flow_pp * (C_art - Cout_pp)
+  d(Q_liv)/dt = R_ing + Flow_liv * (C_art - Cout_liv) - dQmet_liv
+  d(Q_met)/dt = dQmet_liv
+  d(exposure.amount)/dt = 0 [unitless/h]
+
+  # NDoses sets inhaled concentration; signed spikes change its held level.
+  event inhalation {
+    at = (0 [h] -> InhMag, (2500 [h]/60) -> -InhMag, (5000 [h]/60) -> InhMag)
+    add exposure.amount = event.value
+  }
+
+  output C_inh, C_liv, C_ven, C_exh, C_exh_ug, Q_met, Pct_metabolized
+}
+
+scenario Default for MCSimPercNDoses {
+  times = every 1 [h] until (10000 [h]/60)
+  report C_inh, C_liv, C_ven, C_exh, C_exh_ug, Q_met, Pct_metabolized
+}

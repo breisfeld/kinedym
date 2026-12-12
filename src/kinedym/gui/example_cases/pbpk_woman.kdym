@@ -1,0 +1,286 @@
+# Translated from MCSim; suggested SciPy method: LSODA
+model MCSim_pbpk_woman {
+  time_unit = [min]
+  units = none
+  param F_dead_space = 0.67
+  param Age = 30
+  param Fr_art_blood = 0.0178 / (0.0178 + 0.0533)
+  param density_adip = 0.9
+  param density_bone = 2.0
+  param sc_V_adrenal = 8.0e-3
+  param sc_V_bone = 1.564
+  param sc_V_brain = 0.798
+  param sc_V_gut = 0.589
+  param sc_V_gut_lumen = 0.331
+  param sc_V_heart = 0.153
+  param sc_V_kidney = 0.169
+  param sc_V_liver = 0.859
+  param sc_V_lung = 0.215
+  param sc_V_marrow = 1.656
+  param sc_V_muscle = 11.043
+  param sc_V_other = 4.012
+  param sc_V_pancreas = 0.052
+  param sc_V_skin = 1.530
+  param sc_V_spleen = 0.092
+  param sc_V_stomach = 0.086
+  param sc_V_stom_lumen = 0.098
+  param sc_V_thyroid = 0.010
+  param sc_V_uterus = 0.049
+  param sc_F_adip = 0.03
+  param sc_F_adrenal = 1.68
+  param sc_F_brain = 0.49
+  param sc_F_breast = 0.27
+  param sc_F_eport = 0.25
+  param sc_F_gut = 0.95
+  param sc_F_heart = 1.08
+  param sc_F_kidney = 4.41
+  param sc_F_marrow = 0.10
+  param sc_F_muscle = 0.04
+  param sc_F_pancreas = 0.60
+  param sc_F_skin = 0.29
+  param sc_F_spleen = 1.07
+  param sc_F_stomach = 0.52
+  param sc_F_thyroid = 4.72
+  param sc_F_uterus = 1.095
+  param sc_F_other = 0.027
+  param Fl_stom_lumen = 0.0034
+  param Fl_gut_lumen = 0.00008
+  param frac_fat_blood = 0.0052
+  param frac_fat_adip = 0.859
+  param frac_fat_adrenal = 0.049
+  param frac_fat_brain = 0.11
+  param frac_fat_breast = 0.049
+  param frac_fat_gut = 0.065
+  param frac_fat_gut_lumen = 0.049
+  param frac_fat_heart = 0.083
+  param frac_fat_kidney = 0.052
+  param frac_fat_liver = 0.049
+  param frac_fat_lung = 0.017
+  param frac_fat_marrow = 0.186
+  param frac_fat_muscle = 0.064
+  param frac_fat_other = 0.049
+  param frac_fat_pancreas = 0.105
+  param frac_fat_skin = 0.150
+  param frac_fat_spleen = 0.030
+  param frac_fat_stomach = 0.049
+  param frac_fat_stom_lumen = 0.049
+  param frac_fat_thymus = 0.859
+  param frac_fat_thyroid = 0.049
+  param frac_fat_uterus = 0.049
+  param Ka_stomach = 0.1
+  param Ka_gut = 0.1
+  param Ke_bile = 0.0
+  param PC_lung_over_air = 10
+  param PC_adip = 187.6
+  param Ke_renal = 1E-6
+  param scKm_liver = 8.45E-6
+  param scKm_gut = 1E-8
+  param scKm_lung = 1E-8
+  param PC_fat = PC_adip / frac_fat_adip
+  param PC_adrenal = frac_fat_adrenal * PC_fat
+  param PC_brain = frac_fat_brain * PC_fat
+  param PC_breast = frac_fat_breast * PC_fat
+  param PC_gut = frac_fat_gut * PC_fat
+  param PC_heart = frac_fat_heart * PC_fat
+  param PC_kidney = frac_fat_kidney * PC_fat
+  param PC_liver = frac_fat_liver * PC_fat
+  param PC_lung = frac_fat_lung * PC_fat
+  param PC_marrow = frac_fat_marrow * PC_fat
+  param PC_muscle = frac_fat_muscle * PC_fat
+  param PC_other = frac_fat_other * PC_fat
+  param PC_pancreas = frac_fat_pancreas * PC_fat
+  param PC_skin = frac_fat_skin * PC_fat
+  param PC_spleen = frac_fat_spleen * PC_fat
+  param PC_stomach = frac_fat_stomach * PC_fat
+  param PC_thymus = frac_fat_thymus * PC_fat
+  param PC_thyroid = frac_fat_thyroid * PC_fat
+  param PC_uterus = frac_fat_uterus * PC_fat
+  param height = (select(Age < 1 -> 51 + Age * (76 - 51), otherwise -> (select(Age < 5 -> 76 + (Age - 1) * (109 - 76) / 4.0, otherwise -> (select(Age < 10 -> 109 + (Age - 5) * (138 - 109) / 5.0, otherwise -> (select(Age < 15 -> 138 + (Age - 10) * (161 - 138) / 5.0, otherwise -> (select(Age < 20 -> 161 + (Age - 15) * (163 - 161) / 5.0, otherwise -> 163)))))))))) * 0.01
+  param dtmp = ((W_lean) ^ (0.25))
+  param Km_liver = scKm_liver / dtmp
+  param Km_gut = scKm_gut / dtmp
+  param Km_lung = scKm_lung / dtmp
+  param W_lean = V_adrenal + V_blood + V_bone * density_bone + V_brain + V_breast + V_gut + V_gut_lumen + V_heart + V_kidney + V_liver + V_lung + V_marrow + V_muscle + V_other + V_pancreas + V_skin + V_spleen + V_stomach + V_stom_lumen + V_thyroid + V_uterus
+  param W_total = W_lean + V_adip * density_adip
+  param V_blood = (select(Age < 1 -> 0.27 + Age * (0.5 - 0.27), otherwise -> (select(Age < 5 -> 0.5 + (Age - 1) * (1.4 - 0.5) / 4.0, otherwise -> (select(Age < 10 -> 1.4 + (Age - 5) * (2.4 - 1.4) / 5.0, otherwise -> (select(Age < 15 -> 2.4 + (Age - 10) * (3.3 - 2.4) / 5.0, otherwise -> (select(Age < 20 -> 3.3 + (Age - 15) * (3.9 - 3.3) / 5.0, otherwise -> 3.9))))))))))
+  param V_adip = (select(Age < 1 -> 0.37 + Age * (2.3 - 0.37), otherwise -> (select(Age < 5 -> 2.3 + (Age - 1) * (3.6 - 2.3) / 4.0, otherwise -> (select(Age < 10 -> 3.6 + (Age - 5) * (6 - 3.6) / 5.0, otherwise -> (select(Age < 15 -> 6.0 + (Age - 10) * (14 - 6) / 5.0, otherwise -> 14 + (Age - 15) * 17 / 55.0)))))))) / density_adip
+  param V_adrenal = sc_V_adrenal * height
+  param V_art = V_blood * Fr_art_blood
+  param V_ven = V_blood - V_art
+  param V_bone = sc_V_bone * height
+  param V_brain = sc_V_brain * height
+  param V_breast = (select(Age < 10 -> 0.01, otherwise -> (select(Age < 15 -> 0.01 + (Age - 10) * (0.25 - 0.01) / 5.0, otherwise -> (select(Age < 20 -> 0.25 + (Age - 15) * (0.5 - 0.25) / 5.0, otherwise -> 0.5))))))
+  param V_gut = sc_V_gut * height
+  param V_gut_lumen = sc_V_gut_lumen * height
+  param V_heart = sc_V_heart * height
+  param V_kidney = sc_V_kidney * height
+  param V_liver = sc_V_liver * height
+  param V_lung = sc_V_lung * height
+  param V_marrow = sc_V_marrow * height
+  param V_muscle = sc_V_muscle * height
+  param V_other = sc_V_other * height
+  param V_pancreas = sc_V_pancreas * height
+  param V_skin = sc_V_skin * height
+  param V_spleen = sc_V_spleen * height
+  param V_stomach = sc_V_stomach * height
+  param V_stom_lumen = sc_V_stom_lumen * height
+  param V_thyroid = sc_V_thyroid * height
+  param V_uterus = sc_V_uterus * height
+  param F_adip = sc_F_adip * V_adip
+  param F_adrenal = sc_F_adrenal * V_adrenal
+  param F_alv = F_pul * F_dead_space
+  param F_brain = sc_F_brain * V_brain
+  param F_breast = sc_F_breast * V_breast
+  param F_eport = sc_F_eport * V_liver
+  param F_gut = sc_F_gut * V_gut
+  param F_heart = sc_F_heart * V_heart
+  param F_kidney = sc_F_kidney * V_kidney
+  param F_marrow = sc_F_marrow * V_marrow
+  param F_muscle = sc_F_muscle * V_muscle
+  param F_other = sc_F_other * V_other
+  param F_pancreas = sc_F_pancreas * V_pancreas
+  param F_pul = (select(Age < 1 -> 1.5 + Age * (3.7 - 1.5), otherwise -> (select(Age < 5 -> 3.7 + (Age - 1) * (5.3 - 3.7) / 4.0, otherwise -> (select(Age < 10 -> 5.3 + (Age - 5) * (6.3 - 5.3) / 5.0, otherwise -> (select(Age < 15 -> 6.3 + (Age - 10) * (6.7 - 6.3) / 5.0, otherwise -> (select(Age < 20 -> 6.7 + (Age - 15) * (6.5 - 6.7) / 5.0, otherwise -> 6.7))))))))))
+  param F_skin = sc_F_skin * V_skin
+  param F_spleen = sc_F_spleen * V_spleen
+  param F_stomach = sc_F_stomach * V_stomach
+  param F_thyroid = sc_F_thyroid * V_thyroid
+  param F_uterus = sc_F_uterus * V_uterus
+  param F_liver = F_eport + F_spleen + F_pancreas + F_gut + F_stomach
+  param F_blood = F_adip + F_adrenal + F_brain + F_breast + F_heart + F_kidney + F_liver + F_marrow + F_muscle + F_other + F_skin + F_thyroid + F_uterus
+  let C_adip = Q_adip / V_adip
+  let C_adip_v = C_adip / PC_adip
+  let C_adrenal = Q_adrenal / V_adrenal
+  let C_adrenal_v = C_adrenal / PC_adrenal
+  let C_brain = Q_brain / V_brain
+  let C_brain_v = C_brain / PC_brain
+  let C_breast = Q_breast / V_breast
+  let C_breast_v = C_breast / PC_breast
+  let C_gut = Q_gut / V_gut
+  let C_gut_v = C_gut / PC_gut
+  let C_heart = Q_heart / V_heart
+  let C_heart_v = C_heart / PC_heart
+  let C_kidney = Q_kidney / V_kidney
+  let C_kidney_v = C_kidney / PC_kidney
+  let C_liver = Q_liver / V_liver
+  let C_liver_v = C_liver / PC_liver
+  let C_lung = Q_lung / V_lung
+  let C_lung_v = C_lung / PC_lung
+  let C_marrow = Q_marrow / V_marrow
+  let C_marrow_v = C_marrow / PC_marrow
+  let C_muscle = Q_muscle / V_muscle
+  let C_muscle_v = C_muscle / PC_muscle
+  let C_other = Q_other / V_other
+  let C_other_v = C_other / PC_other
+  let C_pancreas = Q_pancreas / V_pancreas
+  let C_pancreas_v = C_pancreas / PC_pancreas
+  let C_skin = Q_skin / V_skin
+  let C_skin_v = C_skin / PC_skin
+  let C_spleen = Q_spleen / V_spleen
+  let C_spleen_v = C_spleen / PC_spleen
+  let C_stomach = Q_stomach / V_stomach
+  let C_stomach_v = C_stomach / PC_stomach
+  let C_thyroid = Q_thyroid / V_thyroid
+  let C_thyroid_v = C_thyroid / PC_thyroid
+  let C_uterus = Q_uterus / V_uterus
+  let C_uterus_v = C_uterus / PC_uterus
+  let C_gut_lumen = Q_gut_lumen / V_gut_lumen
+  let C_stom_lumen = Q_stom_lumen / V_stom_lumen
+  let C_art = Q_art / V_art
+  let C_ven = Q_ven / V_ven
+  let Q_total = Q_adip + Q_adrenal + Q_art + Q_brain + Q_breast + Q_gut + Q_gut_lumen + Q_heart + Q_kidney + Q_liver + Q_lung + Q_marrow + Q_muscle + Q_other + Q_pancreas + Q_skin + Q_spleen + Q_stomach + Q_stom_lumen + Q_thyroid + Q_uterus + Q_ven + Q_met_liver + Q_met_lung + Q_met_gut + Q_exhaled + Q_feces + Q_urine
+  let C_exh = 0.7 * C_ven + 0.3 * C_inh
+  let C_null = 0
+  let C_inh = sequence(step(1, start = 0 [min]), step((0) - (1), start = 60 [min]))
+  let Q_ing_rate = 0
+  state Q_adip [unitless] = 0
+  state Q_adrenal [unitless] = 0
+  state Q_art [unitless] = 0
+  state Q_brain [unitless] = 0
+  state Q_breast [unitless] = 0
+  state Q_gut [unitless] = 0
+  state Q_gut_lumen [unitless] = 0
+  state Q_heart [unitless] = 0
+  state Q_kidney [unitless] = 0
+  state Q_liver [unitless] = 0
+  state Q_lung [unitless] = 0
+  state Q_marrow [unitless] = 0
+  state Q_muscle [unitless] = 0
+  state Q_other [unitless] = 0
+  state Q_pancreas [unitless] = 0
+  state Q_skin [unitless] = 0
+  state Q_spleen [unitless] = 0
+  state Q_stomach [unitless] = 0
+  state Q_stom_lumen [unitless] = 0
+  state Q_thyroid [unitless] = 0
+  state Q_uterus [unitless] = 0
+  state Q_ven [unitless] = 0
+  state Q_met_liver [unitless] = 0
+  state Q_met_lung [unitless] = 0
+  state Q_met_gut [unitless] = 0
+  state Q_ing [unitless] = 0
+  state Q_inh [unitless] = 0
+  state Q_exhaled [unitless] = 0
+  state Q_feces [unitless] = 0
+  state Q_urine [unitless] = 0
+  d(Q_adip)/dt = F_adip * (C_art - C_adip_v)
+  d(Q_adrenal)/dt = F_adrenal * (C_art - C_adrenal_v)
+  d(Q_art)/dt = F_blood * (C_lung_v - C_art)
+  d(Q_brain)/dt = F_brain * (C_art - C_brain_v)
+  d(Q_breast)/dt = F_breast * (C_art - C_breast_v)
+  d(Q_gut)/dt = Ka_gut * C_gut_lumen + F_gut * (C_art - C_gut_v) - (Km_gut * Q_gut)
+  d(Q_gut_lumen)/dt = Fl_stom_lumen * C_stom_lumen + Ke_bile * C_liver - Ka_gut * C_gut_lumen - (Fl_gut_lumen * C_gut_lumen)
+  d(Q_heart)/dt = F_heart * (C_art - C_heart_v)
+  d(Q_kidney)/dt = F_kidney * (C_art - C_kidney_v) - (Ke_renal * C_kidney)
+  d(Q_liver)/dt = F_eport * C_art + F_spleen * C_spleen_v + F_pancreas * C_pancreas_v + F_gut * C_gut_v + F_stomach * C_stomach_v - F_liver * C_liver_v - Ke_bile * C_liver - (Km_liver * Q_liver)
+  d(Q_lung)/dt = F_blood * (C_ven - C_lung_v) + (F_alv * C_inh) - (F_alv * (C_lung / PC_lung_over_air)) - (Km_lung * Q_lung)
+  d(Q_marrow)/dt = F_marrow * (C_art - C_marrow_v)
+  d(Q_muscle)/dt = F_muscle * (C_art - C_muscle_v)
+  d(Q_other)/dt = F_other * (C_art - C_other_v)
+  d(Q_pancreas)/dt = F_pancreas * (C_art - C_pancreas_v)
+  d(Q_skin)/dt = F_skin * (C_art - C_skin_v)
+  d(Q_spleen)/dt = F_spleen * (C_art - C_spleen_v)
+  d(Q_stomach)/dt = Ka_stomach * C_stom_lumen + F_stomach * (C_art - C_stomach_v)
+  d(Q_stom_lumen)/dt = Q_ing_rate - (Fl_stom_lumen + Ka_stomach) * C_stom_lumen
+  d(Q_thyroid)/dt = F_thyroid * (C_art - C_thyroid_v)
+  d(Q_uterus)/dt = F_uterus * (C_art - C_uterus_v)
+  d(Q_ven)/dt = C_skin_v * F_skin + C_heart_v * F_heart + C_other_v * F_other + C_liver_v * F_liver + C_adip_v * F_adip + C_adrenal_v * F_adrenal + C_marrow_v * F_marrow + C_breast_v * F_breast + C_muscle_v * F_muscle + C_brain_v * F_brain + C_thyroid_v * F_thyroid + C_uterus_v * F_uterus + C_kidney_v * F_kidney - F_blood * C_ven
+  d(Q_met_liver)/dt = Km_liver * Q_liver
+  d(Q_met_lung)/dt = Km_lung * Q_lung
+  d(Q_met_gut)/dt = Km_gut * Q_gut
+  d(Q_ing)/dt = Q_ing_rate
+  d(Q_inh)/dt = F_alv * C_inh
+  d(Q_exhaled)/dt = F_alv * (C_lung / PC_lung_over_air)
+  d(Q_feces)/dt = Fl_gut_lumen * C_gut_lumen
+  d(Q_urine)/dt = Ke_renal * C_kidney
+  output C_skin
+  output C_brain
+  output C_null
+  output C_muscle
+  output C_lung
+  output C_heart
+  output C_liver
+  output C_kidney
+  output C_stomach
+  output C_gut
+  output C_pancreas
+  output C_adrenal
+  output C_adip
+  output C_art
+  output C_ven
+  output C_stom_lumen
+  output C_marrow
+  output C_thyroid
+  output C_spleen
+  output C_gut_lumen
+  output C_other
+}
+
+scenario MCSim_pbpk_woman_Trajectory for MCSim_pbpk_woman {
+  times = every 1 [min] until 300 [min]
+  report C_skin, C_brain, C_null, C_muscle, C_lung, C_heart, C_liver, C_kidney, C_stomach, C_gut, C_pancreas, C_adrenal, C_adip, C_art, C_ven, C_stom_lumen, C_marrow, C_thyroid, C_spleen, C_gut_lumen, C_other
+  integration = scipy(
+    method = LSODA,
+    rtol = 1e-05,
+    atol = 1e-07
+  )
+}

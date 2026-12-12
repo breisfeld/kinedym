@@ -1,0 +1,10 @@
+[
+  {
+    "model": "MCSim_linear",
+    "integrator": "Lsodes",
+    "method": "LSODA",
+    "rtol": 1e-05,
+    "atol": 1e-07,
+    "fixed_step": null
+  }
+]

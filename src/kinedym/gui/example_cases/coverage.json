@@ -1,0 +1,487 @@
+{
+  "schema": "kinedym.example-library-coverage/v1",
+  "inputs": 60,
+  "included": 48,
+  "cases": [
+    {
+      "input": "1cpt/1cpt.MCMC1.in",
+      "model": "1cpt/1cpt.model",
+      "input_sha256": "a180451aedd4185ee92b1612f5bfef3000bf01368565b12716f11a50d0fc4ea5",
+      "model_sha256": "5c07783bb0ff271b7965f2ad67b033e75c33605e0f46c290d111e3f68c4ed574",
+      "status": "included",
+      "case": "mcsim_1cpt_1cpt_MCMC1"
+    },
+    {
+      "input": "1cpt/1cpt.MCMC2.in",
+      "model": "1cpt/1cpt.model",
+      "input_sha256": "87f342ab89124793d7e855bf64a99b1ac7a3edec9a3b3d26de9373801d15c427",
+      "model_sha256": "5c07783bb0ff271b7965f2ad67b033e75c33605e0f46c290d111e3f68c4ed574",
+      "status": "included",
+      "case": "mcsim_1cpt_1cpt_MCMC2"
+    },
+    {
+      "input": "1cpt/1cpt.MCMC3.in",
+      "model": "1cpt/1cpt.model",
+      "input_sha256": "5d34250dd908e8f779f503cb1de8cc9e523829a7e492a309d5168498b997f1a3",
+      "model_sha256": "5c07783bb0ff271b7965f2ad67b033e75c33605e0f46c290d111e3f68c4ed574",
+      "status": "included",
+      "case": "mcsim_1cpt_1cpt_MCMC3"
+    },
+    {
+      "input": "1cpt/1cpt.MCMC4.in",
+      "model": "1cpt/1cpt.model",
+      "input_sha256": "cca1768e3a0e24de9b46d6940b02ff268746747edb2ac02c89c37c38acc2215b",
+      "model_sha256": "5c07783bb0ff271b7965f2ad67b033e75c33605e0f46c290d111e3f68c4ed574",
+      "status": "included",
+      "case": "mcsim_1cpt_1cpt_MCMC4"
+    },
+    {
+      "input": "1cpt/1cpt.MCMC5.in",
+      "model": "1cpt/1cpt.model",
+      "input_sha256": "dba4b53ceef2524e9e68f8d07cd22d7424f5f5761695e42fca9915336285e5a6",
+      "model_sha256": "5c07783bb0ff271b7965f2ad67b033e75c33605e0f46c290d111e3f68c4ed574",
+      "status": "included",
+      "case": "mcsim_1cpt_1cpt_MCMC5"
+    },
+    {
+      "input": "1cpt/1cpt.SO.in",
+      "model": "1cpt/1cpt.model",
+      "input_sha256": "3a64af5d04e84a91f6f5b6d7a48b51245ff0faa94c35244052292c88de5c216f",
+      "model_sha256": "5c07783bb0ff271b7965f2ad67b033e75c33605e0f46c290d111e3f68c4ed574",
+      "status": "unsupported",
+      "reason": "only MCMC modes 0 (sampling) and 1 (prediction) are supported"
+    },
+    {
+      "input": "1cpt/1cpt.T.in",
+      "model": "1cpt/1cpt.model",
+      "input_sha256": "10091a3b41da2ac690fd9881a76d2b88a4e53be971296258d79761e5cde5928e",
+      "model_sha256": "5c07783bb0ff271b7965f2ad67b033e75c33605e0f46c290d111e3f68c4ed574",
+      "status": "unsupported",
+      "reason": "MCMC requires one top Level"
+    },
+    {
+      "input": "1cpt/1cpt_no_noise.in",
+      "model": "1cpt/1cpt.model",
+      "input_sha256": "4994dbf93b6053da3d36d442afb49d0ea5799399c77642762612f142598f118c",
+      "model_sha256": "5c07783bb0ff271b7965f2ad67b033e75c33605e0f46c290d111e3f68c4ed574",
+      "status": "included",
+      "case": "mcsim_1cpt_1cpt_no_noise"
+    },
+    {
+      "input": "1cpt/1cpt_w._noise.in",
+      "model": "1cpt/1cpt.model",
+      "input_sha256": "06db8a65cf7d54ed03cc3fa6b0d4f0bd18cd29784520a893b8fa81c7e61f42bb",
+      "model_sha256": "5c07783bb0ff271b7965f2ad67b033e75c33605e0f46c290d111e3f68c4ed574",
+      "status": "included",
+      "case": "mcsim_1cpt_1cpt_w__noise"
+    },
+    {
+      "input": "PBPK_ACAT/Drug_X.simple.in",
+      "model": "PBPK_ACAT/ACAT_like.model",
+      "input_sha256": "023a87f2537e6f104da815c1d0f0466c68a9dc3ee3c04d46c9eb4a2f487285d6",
+      "model_sha256": "38539ddd6e719cfff98d3d6b9d160dceaf123f719f4015129fa2af44d1df2c9c",
+      "status": "excluded",
+      "reason": "The original ACAT input produces a nonfinite Instant_Ka_gi output at time zero (0/0). Translation alone is insufficient for a runnable GUI example."
+    },
+    {
+      "input": "PBPK_base/pbpk_man.in",
+      "model": "PBPK_base/pbpk_man.model",
+      "input_sha256": "cba4ff3f26168ab134b66d77689fb71edf9bf0ed12e94151d15cc7f91c9359af",
+      "model_sha256": "f4e272d03516cb267e5ee46e166deb3a5bf0c735b2cc90252deab15653a4f4ef",
+      "status": "included",
+      "case": "pbpk_man"
+    },
+    {
+      "input": "PBPK_base/pbpk_woman.in",
+      "model": "PBPK_base/pbpk_woman.model",
+      "input_sha256": "706d903157d28d8a7751f7709c7c1ed0ff4a6d915ce789c8e40fa557f8e33c59",
+      "model_sha256": "15720a9a359a19516fe09318aeb93386c23019762d0c8956d5cd6ea45c51fcd0",
+      "status": "included",
+      "case": "pbpk_woman"
+    },
+    {
+      "input": "R/perc_delay.in",
+      "model": "R/perc_delay.model",
+      "input_sha256": "01ce62e7e7905fa7c7727b9be159d67115887a8cd600558e6738be2955ea85fe",
+      "model_sha256": "9cd9753f08b6c3b4d23c512eb3f34835cf6c47aab8890fd067fd715bfda5d5ad",
+      "status": "unsupported",
+      "reason": "translated DSL did not pass Kinedym validation: call to unknown function 'CalcDelay'"
+    },
+    {
+      "input": "SBML/SBML_List.in",
+      "model": "SBML/2cpt.model",
+      "input_sha256": "0afacff6a9918a77922bac4a6ff469bff39e598f2ccbf98bfc83d9f0d798f2ca",
+      "model_sha256": "a83165fec43a57422caf019c23f6ec49836aaea74e70366f3d56e618d1c42a74",
+      "status": "unsupported",
+      "reason": "input file contains no Simulation or Experiment"
+    },
+    {
+      "input": "SBML/pure_SBML.in",
+      "model": "SBML/2cpt.model",
+      "input_sha256": "a2162200363aa4002220d85cd2f65d66cdc621458161ac5828dc72c3e9997c67",
+      "model_sha256": "a83165fec43a57422caf019c23f6ec49836aaea74e70366f3d56e618d1c42a74",
+      "status": "unsupported",
+      "reason": "input file contains no Simulation or Experiment"
+    },
+    {
+      "input": "binomial/binomial.MCMC.in",
+      "model": "binomial/binomial.model",
+      "input_sha256": "32ad58ea42045328953056c25c441a5f7c22b53cccf474b92bae2eb97b0d3493",
+      "model_sha256": "5b8f7e9e40f64bf89d9b2022ec212ed9a1d52d4465f42480c8788d19f7f5cf5f",
+      "status": "included",
+      "case": "binomial"
+    },
+    {
+      "input": "binomial/binomial.fit.in",
+      "model": "binomial/binomial.model",
+      "input_sha256": "867af864284d85fac2750769c094533013057f73eb8d857275869243a7f60b15",
+      "model_sha256": "5b8f7e9e40f64bf89d9b2022ec212ed9a1d52d4465f42480c8788d19f7f5cf5f",
+      "status": "included",
+      "case": "mcsim_binomial_binomial_fit"
+    },
+    {
+      "input": "butadiene/butadiene.MCMC.inter.1.in",
+      "model": "butadiene/butadiene.model",
+      "input_sha256": "50a3591cb43dfecb69e8bc30e43871807c4b045da992ad1e4badd07e02c68bfb",
+      "model_sha256": "2b89c3ae0247fd7a3f1ff20a9a8deba42764cc6800bf8c62ce45780bbf0a3d6c",
+      "status": "included",
+      "case": "mcsim_butadiene_butadiene_MCMC_inter_1"
+    },
+    {
+      "input": "butadiene/butadiene.MCMC.inter.2.in",
+      "model": "butadiene/butadiene.model",
+      "input_sha256": "4c178ac36b3bc44424a5d15868e885690fff92a9cfc758b0603325848ac21690",
+      "model_sha256": "2b89c3ae0247fd7a3f1ff20a9a8deba42764cc6800bf8c62ce45780bbf0a3d6c",
+      "status": "included",
+      "case": "mcsim_butadiene_butadiene_MCMC_inter_2"
+    },
+    {
+      "input": "butadiene/butadiene.MCMC.inter.3.in",
+      "model": "butadiene/butadiene.model",
+      "input_sha256": "4989617de29a359cf24607fc3f7b3a73648e6f7777cb30c60a5c397b9a540a22",
+      "model_sha256": "2b89c3ae0247fd7a3f1ff20a9a8deba42764cc6800bf8c62ce45780bbf0a3d6c",
+      "status": "included",
+      "case": "mcsim_butadiene_butadiene_MCMC_inter_3"
+    },
+    {
+      "input": "butadiene/butadiene.MCMC.intra.1.in",
+      "model": "butadiene/butadiene.model",
+      "input_sha256": "191561ed01b5c653d0e8f6993bc2a50d1114b60afc46099f6f3f32b759136641",
+      "model_sha256": "2b89c3ae0247fd7a3f1ff20a9a8deba42764cc6800bf8c62ce45780bbf0a3d6c",
+      "status": "included",
+      "case": "mcsim_butadiene_butadiene_MCMC_intra_1"
+    },
+    {
+      "input": "butadiene/butadiene.MCMC.intra.2.in",
+      "model": "butadiene/butadiene.model",
+      "input_sha256": "c216dc5f22c9416631128e6098d18dfe78354c86eb555acf19bdb9da833a0567",
+      "model_sha256": "2b89c3ae0247fd7a3f1ff20a9a8deba42764cc6800bf8c62ce45780bbf0a3d6c",
+      "status": "included",
+      "case": "mcsim_butadiene_butadiene_MCMC_intra_2"
+    },
+    {
+      "input": "butadiene/butadiene.MCMC.intra.3.in",
+      "model": "butadiene/butadiene.model",
+      "input_sha256": "72210dd11b34a510831fb7dd2a48e0d79eedd5511bb2bdecbf798d3605360b29",
+      "model_sha256": "2b89c3ae0247fd7a3f1ff20a9a8deba42764cc6800bf8c62ce45780bbf0a3d6c",
+      "status": "included",
+      "case": "mcsim_butadiene_butadiene_MCMC_intra_3"
+    },
+    {
+      "input": "delay_diff_eqns/perc.in",
+      "model": "delay_diff_eqns/perc_delay.model",
+      "input_sha256": "f6999c5e0936aa9c0341a5165e4c3f70a2ad65fa1dc5ba6d98bd140d96183eda",
+      "model_sha256": "74bdd98fbea13ab51ceb94148d5085ecc2074016ed4ba3fe9a440eccb056841e",
+      "status": "unsupported",
+      "reason": "translated DSL did not pass Kinedym validation: call to unknown function 'CalcDelay'; call to unknown function 'CalcDelay'"
+    },
+    {
+      "input": "diffusion/diffusion_1.in",
+      "model": "diffusion/diffusion_1.model",
+      "input_sha256": "500220c6be05b6a8ae47dd562b7f030b1a5292b328dbef667b970d4fb8a8bfe0",
+      "model_sha256": "05aa2fdd71e662238c51dfc88662f5ddbb3f73b9a79352c4c8e13ae62f5eddbc",
+      "status": "included",
+      "case": "diffusion_1"
+    },
+    {
+      "input": "diffusion/diffusion_2.in",
+      "model": "diffusion/diffusion_2.model",
+      "input_sha256": "dad27699acb33335b4420df2d7c4e4766bb29ef32962ec08888d8245511fe6d0",
+      "model_sha256": "a79f1910bd3c53c8e43d2d65a7b349127b972a89548cd277331796f610a94f6e",
+      "status": "included",
+      "case": "diffusion_2"
+    },
+    {
+      "input": "diffusion/diffusion_c2.in",
+      "model": "diffusion/diffusion_c2.model",
+      "input_sha256": "cab2ef3042ed5e7dd306625fda7b1cf31718aff4dee15b46934748f621c8cc1d",
+      "model_sha256": "93c08b9d9688977cf87ea7112585ff4949b736a08551cc4cf9f8a563b4ce6aff",
+      "status": "included",
+      "case": "diffusion_c2"
+    },
+    {
+      "input": "discontinuity/discontinuity_cvodes.in",
+      "model": "discontinuity/discontinuity.model",
+      "input_sha256": "6c4d88f44f393f2723bbc0b78a43798343867085537d19b13b5dd768fe7f51df",
+      "model_sha256": "d2cd3f77cff0796496a7cf430a32d8e349ba5bcbe7fa32fd9a8b27edb4f20ddc",
+      "status": "included",
+      "case": "mcsim_discontinuity_discontinuity_cvodes"
+    },
+    {
+      "input": "discontinuity/discontinuity_lsodes.in",
+      "model": "discontinuity/discontinuity.model",
+      "input_sha256": "f21c8d630bfeeb4bf9a2f2735d81f47ae89936932c46f448abb033f02e73a664",
+      "model_sha256": "d2cd3f77cff0796496a7cf430a32d8e349ba5bcbe7fa32fd9a8b27edb4f20ddc",
+      "status": "included",
+      "case": "discontinuity"
+    },
+    {
+      "input": "discrete/discrete.in",
+      "model": "discrete/discrete.model",
+      "input_sha256": "468b44910e9aef518d86b31f70fbb5e54b799fa23e21f24518881d009f455ed0",
+      "model_sha256": "167cbbb601e0660c772c076a3c2c54a39abd725371f4fff20c9636521eb933df",
+      "status": "unsupported",
+      "reason": "Integrate(Euler, step) expects 2 arguments"
+    },
+    {
+      "input": "err_in_var/err_in_var.in",
+      "model": "err_in_var/err_in_var.model",
+      "input_sha256": "7703cd96989bef80e1c721768e26a7d39e44c5b2c3441561beaf7ddb5ef7e809",
+      "model_sha256": "3cdb5eba314a0561e345e6727d064c232db137c1210cba4ea5d95a01613cb72c",
+      "status": "included",
+      "case": "mcsim_err_in_var_err_in_var"
+    },
+    {
+      "input": "err_in_var/err_in_var_ODE.in",
+      "model": "err_in_var/err_in_var_ODE.model",
+      "input_sha256": "4767fe9f07bde5d353ec76e81ee80dc2fb5c6aa5a785739eb9befe3a2bb2957b",
+      "model_sha256": "71afad7e193fb87fd2438b636583dc04e122042c60a87cd34e945513409f3d61",
+      "status": "unsupported",
+      "reason": "array declarations and assignment bounds need integer literals"
+    },
+    {
+      "input": "err_in_var/err_in_var_ODE_MCMC.in",
+      "model": "err_in_var/err_in_var_ODE.model",
+      "input_sha256": "8bf8d68e8001a9930ca37658b215bc52425809bdc1fe99ed473bfac63b160a57",
+      "model_sha256": "71afad7e193fb87fd2438b636583dc04e122042c60a87cd34e945513409f3d61",
+      "status": "unsupported",
+      "reason": "array declarations and assignment bounds need integer literals"
+    },
+    {
+      "input": "events/event.in",
+      "model": "events/event.model",
+      "input_sha256": "aac431b11a65f1f49c4783ec820ba9d8c99e415ed50c54b6b9bc25b68a5a9035",
+      "model_sha256": "1614f9c5fe609696405f563a614ea4bb4a8660dea0f5f5ccffc13462d757bbf1",
+      "status": "included",
+      "case": "events"
+    },
+    {
+      "input": "linear/linear.H.MCMC1.in",
+      "model": "linear/linear.model",
+      "input_sha256": "1ee9eb47f8c311dfdc26695d1d453102e1ddf8abc46ccf68c7830d7231eac9ad",
+      "model_sha256": "4f9645cf91cf9334d70f6ecc9fe3ad9f6a55dee2b377b16f7fd6348bfaf73eac",
+      "status": "included",
+      "case": "mcsim_linear_linear_H_MCMC1"
+    },
+    {
+      "input": "linear/linear.H.MCMC2.in",
+      "model": "linear/linear.model",
+      "input_sha256": "87c294f877ffd87844f3d4e1252573bffd3109340e114cf3779cf54f6fb365fd",
+      "model_sha256": "4f9645cf91cf9334d70f6ecc9fe3ad9f6a55dee2b377b16f7fd6348bfaf73eac",
+      "status": "included",
+      "case": "mcsim_linear_linear_H_MCMC2"
+    },
+    {
+      "input": "linear/linear.H.MCMC3.in",
+      "model": "linear/linear.model",
+      "input_sha256": "1745a19ac67bebdca1f79c9fdd74208e4b83a0aa6a837cf7b0931751605e1c08",
+      "model_sha256": "4f9645cf91cf9334d70f6ecc9fe3ad9f6a55dee2b377b16f7fd6348bfaf73eac",
+      "status": "included",
+      "case": "mcsim_linear_linear_H_MCMC3"
+    },
+    {
+      "input": "linear/linear.H.MCMC4.in",
+      "model": "linear/linear.model",
+      "input_sha256": "89de4d8ec786821ed6d266a68983e3475b163a13f91b2a60ed0f043ca15f150f",
+      "model_sha256": "4f9645cf91cf9334d70f6ecc9fe3ad9f6a55dee2b377b16f7fd6348bfaf73eac",
+      "status": "unsupported",
+      "reason": "only MCMC modes 0 (sampling) and 1 (prediction) are supported"
+    },
+    {
+      "input": "linear/linear.MCMC1.in",
+      "model": "linear/linear.model",
+      "input_sha256": "edc4f66e680e10067a7dbd5cde86b06bcce7fc7d9b2539d32bd43d16e0452120",
+      "model_sha256": "4f9645cf91cf9334d70f6ecc9fe3ad9f6a55dee2b377b16f7fd6348bfaf73eac",
+      "status": "included",
+      "case": "mcsim_linear_linear_MCMC1"
+    },
+    {
+      "input": "linear/linear.MCMC2.in",
+      "model": "linear/linear.model",
+      "input_sha256": "8d156b4de39d3d58e3a5c55510659a3c01a2857528774165ebf1331276b7e64f",
+      "model_sha256": "4f9645cf91cf9334d70f6ecc9fe3ad9f6a55dee2b377b16f7fd6348bfaf73eac",
+      "status": "included",
+      "case": "mcsim_linear_linear_MCMC2"
+    },
+    {
+      "input": "linear/linear.MCMC3.in",
+      "model": "linear/linear.model",
+      "input_sha256": "a7dcfaeabc166f41a7f3df28b70e898fa22cc76985b31354f3e00c6ef68205c7",
+      "model_sha256": "4f9645cf91cf9334d70f6ecc9fe3ad9f6a55dee2b377b16f7fd6348bfaf73eac",
+      "status": "included",
+      "case": "mcsim_linear_linear_MCMC3"
+    },
+    {
+      "input": "linear/linear.hier.mtc.in",
+      "model": "linear/linear.model",
+      "input_sha256": "ac161b317a9206ff5c79af92112dc8ac9389eefa76c918d9ea8e2bd68a831bfb",
+      "model_sha256": "4f9645cf91cf9334d70f6ecc9fe3ad9f6a55dee2b377b16f7fd6348bfaf73eac",
+      "status": "included",
+      "case": "mcsim_linear_linear_hier_mtc"
+    },
+    {
+      "input": "linear/linear.in",
+      "model": "linear/linear.model",
+      "input_sha256": "4ff274e8422cdb6d4f891043264c128c1ac65584c1310324f14a6a53faa2475d",
+      "model_sha256": "4f9645cf91cf9334d70f6ecc9fe3ad9f6a55dee2b377b16f7fd6348bfaf73eac",
+      "status": "included",
+      "case": "mcsim_linear_linear"
+    },
+    {
+      "input": "optimal_design/butadiene.opt.in",
+      "model": "optimal_design/butadiene.model",
+      "input_sha256": "501e0b02ee947ddc13a1e38a551870797e9e85ebb6f6451dcc429fde6172ad41",
+      "model_sha256": "412070ed7d67ac838923b48368ee793a98b22df655b9a4f8e17e9655c13cd2b3",
+      "status": "unsupported",
+      "reason": "array or complex assignment targets are not supported"
+    },
+    {
+      "input": "oscillators/oscillators.in",
+      "model": "oscillators/oscillators.model",
+      "input_sha256": "d42b7e8c9c22413153b900439dbe2dbaa55fe22febc5b8a5ff654bc930b0f86d",
+      "model_sha256": "e03e7274fb2ff081d114aa180eb03ba70697a50c3dc1a5e4bff4f6e148953e0a",
+      "status": "included",
+      "case": "oscillators"
+    },
+    {
+      "input": "pde1/pde1.in",
+      "model": "pde1/pde1.model",
+      "input_sha256": "b2524b220330421799bdc425853c2e09a9d371c965ccf3c30d0fbcb6d3aef095",
+      "model_sha256": "c2effde250f97ee95dd376d3d3e72ffa36c34838edc37f6ce0f718dc1a126294",
+      "status": "included",
+      "case": "mcsim_pde1_pde1"
+    },
+    {
+      "input": "pde2/pde2.in",
+      "model": "pde2/pde2.model",
+      "input_sha256": "ec97fe633839f8a8b95f37c92801c4482dbe94ad65b6a4bfca309b13b4312b29",
+      "model_sha256": "d43c7b700480ca578d25ef7eec40d40744afe67d383d404d6314b83492d93f86",
+      "status": "included",
+      "case": "pde2"
+    },
+    {
+      "input": "perc/perc.cvodes.in",
+      "model": "perc/perc.model",
+      "input_sha256": "4931fc6b7fce9a2c7f472c848891d09cf31cb3abbbab2f3bea1cbfa44a37e26e",
+      "model_sha256": "8a5e8661c9e0eb5ae39e466045b6d9f9326e3dba446a79fb9e140d14d47edb9d",
+      "status": "included",
+      "case": "mcsim_perc_perc_cvodes"
+    },
+    {
+      "input": "perc/perc.fit.in",
+      "model": "perc/perc.model",
+      "input_sha256": "17d1863f65d08f0cd2758586ef6117dc6c8e98776bad0a4cf07e7ba7b1bc63d5",
+      "model_sha256": "8a5e8661c9e0eb5ae39e466045b6d9f9326e3dba446a79fb9e140d14d47edb9d",
+      "status": "included",
+      "case": "mcsim_perc_perc_fit"
+    },
+    {
+      "input": "perc/perc.lsodes.in",
+      "model": "perc/perc.model",
+      "input_sha256": "4941decd9be31fe2000bcc6117bb80611116905ae2988e174b9351c6daf59c62",
+      "model_sha256": "8a5e8661c9e0eb5ae39e466045b6d9f9326e3dba446a79fb9e140d14d47edb9d",
+      "status": "included",
+      "case": "mcsim_perc_perc_lsodes"
+    },
+    {
+      "input": "perc/perc.mcmc-hier.in",
+      "model": "perc/perc.model",
+      "input_sha256": "aa7f619ef89182222855d5a9705cf5186452d021a0e3a2ed02f0797c6d4d1e9e",
+      "model_sha256": "8a5e8661c9e0eb5ae39e466045b6d9f9326e3dba446a79fb9e140d14d47edb9d",
+      "status": "included",
+      "case": "mcsim_perc_perc_mcmc_hier"
+    },
+    {
+      "input": "perc/perc.mcmc.in",
+      "model": "perc/perc.model",
+      "input_sha256": "212a817e30a333a2ff06e4f4754eb7a985a1e462a52b917d12a5c0b58ea44c69",
+      "model_sha256": "8a5e8661c9e0eb5ae39e466045b6d9f9326e3dba446a79fb9e140d14d47edb9d",
+      "status": "included",
+      "case": "mcsim_perc_perc_mcmc"
+    },
+    {
+      "input": "perc/perc.mtc.in",
+      "model": "perc/perc.model",
+      "input_sha256": "8b5357558844d907b344415aea0fdc308f9584304b4eb51d1559554da68b8ef7",
+      "model_sha256": "8a5e8661c9e0eb5ae39e466045b6d9f9326e3dba446a79fb9e140d14d47edb9d",
+      "status": "included",
+      "case": "mcsim_perc_perc_mtc"
+    },
+    {
+      "input": "perc/perc.ndoses.in",
+      "model": "perc/perc.model",
+      "input_sha256": "cc431cdc722a35ced7b7d249feea77f3926e9c33703aaba59f213b9aa315ac14",
+      "model_sha256": "8a5e8661c9e0eb5ae39e466045b6d9f9326e3dba446a79fb9e140d14d47edb9d",
+      "status": "included",
+      "case": "mcsim_perc_perc_ndoses"
+    },
+    {
+      "input": "perc/perc.setpoint.in",
+      "model": "perc/perc.model",
+      "input_sha256": "0da7822ee4671c9704dbf0b9a26b41870d4b93c6e63c02fd266caa7782d6ac78",
+      "model_sha256": "8a5e8661c9e0eb5ae39e466045b6d9f9326e3dba446a79fb9e140d14d47edb9d",
+      "status": "included",
+      "case": "mcsim_perc_perc_setpoint"
+    },
+    {
+      "input": "perc/perc.vect.ndoses.in",
+      "model": "perc/perc.vect.model",
+      "input_sha256": "e9eb14d51e4344e5d65bd76c8d9a0c18c9a05e1004dce685a4f4e083732a62c5",
+      "model_sha256": "b9abbf002d7132292f6c239cac4249ca3bb13c1f968e5e0afcb076e36485b20a",
+      "status": "included",
+      "case": "mcsim_perc_perc_vect_ndoses"
+    },
+    {
+      "input": "perc/perc.vect.setpoint.in",
+      "model": "perc/perc.vect.model",
+      "input_sha256": "51d8a9ba2108b9a7b55d84226129e301ced4c7d5b39766a41e1dbe1f3e8e65bf",
+      "model_sha256": "b9abbf002d7132292f6c239cac4249ca3bb13c1f968e5e0afcb076e36485b20a",
+      "status": "included",
+      "case": "mcsim_perc_perc_vect_setpoint"
+    },
+    {
+      "input": "probit/probit.in",
+      "model": "probit/probit.model",
+      "input_sha256": "69a635689d8d474538cbb57168ae93bafe3edf0cedb23131123ca204600f8b00",
+      "model_sha256": "bdc65f81c622bb78c2fbad77b05eb73dca64ee2ea9dd2e15af1ee18c0ac1fc35",
+      "status": "included",
+      "case": "mcsim_probit_probit"
+    },
+    {
+      "input": "random_numbers/random.in",
+      "model": "random_numbers/random.model",
+      "input_sha256": "96eca758dab5ab2588e162091fd3291dfd9d1bdeea1917dbe2ec50c01f780ec4",
+      "model_sha256": "6552daab94fe14dbd756cf3b083519e8d76fe72fbb196e84b95bb386248fc3ee",
+      "status": "included",
+      "case": "random_numbers"
+    },
+    {
+      "input": "test_transit_input/test_transit_input.in",
+      "model": "test_transit_input/test_transit_input.model",
+      "input_sha256": "62e28c828bb2bff9cfd496c6df582fb635b970088b70577e363529a8f48c11c0",
+      "model_sha256": "4fdd7b8eaec2c5f96a6f128bf9e8fbe7ed2508e5004cf071b108023fad0c3ca2",
+      "status": "included",
+      "case": "mcsim_test_transit_input_test_transit_input"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+model MCSimButadieneStructuralSubset {
+  time_unit = [min]
+
+  param MW_bu = 54.0914 [unitless]
+  param ppm_per_mM = 24450 [unitless]
+  param ppm_per_mg_per_l [unitless] = 24450/MW_bu
+  param C_inh = 2.0 [unitless]
+  param C_inh_mg_per_l [mg/L] = C_inh/ppm_per_mg_per_l * 1 [mg/L]
+  param BDW = 73 [kg]
+  param height = 1.6 [unitless]
+  param Age = 40 [unitless]
+  param Sex = 1 [unitless]
+  param Pct_BDW_wp = 0.2 [unitless]
+  param Flow_pul = 5 [L/min]
+  param Pct_Deadspace = 0.7 [unitless]
+  param Pct_Flow_fat = 0.1 [unitless]
+  param Pct_Flow_pp = 0.35 [unitless]
+  param PC_art = 2 [unitless]
+  param PC_fat = 22 [unitless]
+  param PC_wp = 0.8 [unitless]
+  param PC_pp = 0.8 [unitless]
+  param Vent_Perf = 1.14 [unitless]
+  param Kmetwp = 0.25 [1/min]
+  param Flow_alv [L/min] = Flow_pul * (1 - Pct_Deadspace)
+  param Flow_tot [L/min] = Flow_alv/Vent_Perf
+  param Pct_BDW_fat [unitless] = (1.2 * (BDW/1 [kg])/(height * height) - 10.8 * (2 - Sex) + 0.23 * Age - 5.4) * 0.01
+  param Eff_V_fat [L] = (Pct_BDW_fat * BDW)/1 [kg/L]
+  param Eff_V_wp [L] = (Pct_BDW_wp * BDW * (1 - Pct_BDW_fat))/1 [kg/L]
+  param Eff_V_pp [L] = 0.9 [L/kg] * BDW - Eff_V_fat - Eff_V_wp
+  param Flow_fat [L/min] = Pct_Flow_fat * Flow_tot
+  param Flow_pp [L/min] = Pct_Flow_pp * Flow_tot
+  param Flow_wp [L/min] = Flow_tot * (1 - Pct_Flow_pp - Pct_Flow_fat)
+
+  let Cout_fat = Q_fat/(Eff_V_fat * PC_fat)
+  let Cout_wp = Q_wp/(Eff_V_wp * PC_wp)
+  let Cout_pp = Q_pp/(Eff_V_pp * PC_pp)
+  let dQ_ven = Flow_fat * Cout_fat + Flow_wp * Cout_wp + Flow_pp * Cout_pp
+  let C_art = (Flow_alv * C_inh_mg_per_l + dQ_ven)/(Flow_tot + Flow_alv/PC_art)
+  let dQmet_wp = Kmetwp * Q_wp
+  let C_ven = dQ_ven/Flow_tot
+  let C_alv = C_art/PC_art
+  let C_exh = (1 - Pct_Deadspace) * C_alv + Pct_Deadspace * C_inh_mg_per_l
+  let Flow_pul_obs = Flow_pul/BDW^0.7
+  let PC_art_obs = PC_art
+
+  state Q_fat [mg] = 0
+  state Q_wp [mg] = 0
+  state Q_pp [mg] = 0
+  d(Q_fat)/dt = Flow_fat * (C_art - Cout_fat)
+  d(Q_wp)/dt = Flow_wp * (C_art - Cout_wp) - dQmet_wp
+  d(Q_pp)/dt = Flow_pp * (C_art - Cout_pp)
+
+  output C_exh, Flow_pul_obs, PC_art_obs
+}
+
+scenario Default for MCSimButadieneStructuralSubset {
+  times = every 2 [min] until 60 [min]
+  report C_exh, Flow_pul_obs, PC_art_obs
+}

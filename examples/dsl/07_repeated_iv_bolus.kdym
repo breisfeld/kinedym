@@ -1,0 +1,24 @@
+model RepeatedIvBolusExample {
+  param CL [L/h] = 4
+  param maintenance_dose [mg] = 25
+
+  compartment central {
+    volume [L] = 20
+  }
+
+  state central.amount [mg] = 0
+
+  d(central.amount)/dt = -CL * central.conc
+
+  event maintenance {
+    at = every 8 [h] from 0 [h] until 72 [h]
+    add central.amount = maintenance_dose
+  }
+
+  output central.amount, central.conc
+}
+
+scenario Default for RepeatedIvBolusExample {
+  times = every 0.25 [h] until 72 [h]
+  report central.amount, central.conc
+}

@@ -1,0 +1,15 @@
+model LogisticGrowthExample {
+  param r [1/h] = 0.8
+  param capacity [mg] = 1000
+
+  state biomass [mg] = 10
+
+  d(biomass)/dt = r * biomass * (1 - biomass/capacity)
+
+  output biomass
+}
+
+scenario Default for LogisticGrowthExample {
+  times = every 0.1 [h] until 12 [h]
+  report biomass
+}

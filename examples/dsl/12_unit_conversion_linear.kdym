@@ -1,0 +1,16 @@
+model UnitConversionLinearExample {
+  param zero_order_loss [ng/h] = 200000
+
+  let loss_rate [mg/h] = zero_order_loss
+
+  state amount [mg] = 100
+
+  d(amount)/dt = -loss_rate
+
+  output amount
+}
+
+scenario Default for UnitConversionLinearExample {
+  times = every 0.5 [h] until 24 [h]
+  report amount
+}

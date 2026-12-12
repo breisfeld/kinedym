@@ -1,0 +1,37 @@
+# Experimental finite-design uncertainty for sensitivity, conditional on this model.
+# Population intervals use separate random confirmation trajectories.
+model DecayConfirmation {
+  param k [1/h] = 0.2
+  param initial_amount [mg] = 100
+
+  state amount [mg] = initial_amount
+
+  d(amount)/dt = -k * amount
+
+  output amount
+}
+
+scenario Default for DecayConfirmation {
+  times = every 1 [h] until 24 [h]
+  report amount
+}
+
+sensitivity Drivers for DecayConfirmation {
+  design morris {
+    trajectories = 8
+    levels = 4
+    optimal_trajectories = 4
+    local_optimization = false
+    seed = 0
+  }
+  confirmation_trajectories = 8
+  confirmation_batches = 32
+  confidence_level = 0.95
+  parameters {
+    k = [0.1 [1/h], 0.3 [1/h]]
+    initial_amount = [80 [mg], 120 [mg]]
+  }
+  metrics {
+    final_amount = amount at 24 [h]
+  }
+}

@@ -1,0 +1,44 @@
+model DiffusionLimitedPbpkExample {
+  param BW [kg] = 70
+  param body_density [kg/L] = 1
+  param QC [L/h] = 300
+  param VFC [unitless] = 0.21
+  param QFC [unitless] = 0.05
+  param PF [unitless] = 25
+  param PAF [L/h] = 0.35
+
+  compartment blood {
+    volume [L] = 5
+  }
+
+  compartment fat_vascular {
+    volume [L] = 0.02 * VFC * (BW / body_density)
+  }
+  compartment fat_tissue {
+    volume [L] = 0.98 * VFC * (BW / body_density)
+  }
+
+  param Q_fat [L/h] = QFC * QC
+  let fat_perfusion [mg/h] = Q_fat * (blood.conc - fat_vascular.conc)
+  let fat_diffusion [mg/h] = PAF * (fat_vascular.conc - fat_tissue.conc / PF)
+
+  event bolus {
+    at = 0 [h]
+    add blood.amount = 100 [mg]
+  }
+
+  output blood.conc, fat_vascular.conc, fat_tissue.conc
+
+  state fat_vascular.amount [mg] = 0
+  state fat_tissue.amount [mg] = 0
+  state blood.amount [mg] = 0
+
+  d(fat_vascular.amount)/dt = fat_perfusion - fat_diffusion
+  d(fat_tissue.amount)/dt = fat_diffusion
+  d(blood.amount)/dt = -fat_perfusion
+}
+
+scenario Default for DiffusionLimitedPbpkExample {
+  times = every 0.1 [h] until 48 [h]
+  report blood.conc, fat_vascular.conc, fat_tissue.conc
+}

@@ -1,0 +1,26 @@
+function michaelis_menten(conc, Vmax, Km) {
+  return Vmax * conc/(Km + conc)
+}
+
+model MichaelisMentenEliminationExample {
+  param Vmax [mg/h] = 10
+  param Km [mg/L] = 2
+  param Vc [L] = 5
+
+  compartment central {
+    volume [L] = Vc
+  }
+
+  let elim_rate = michaelis_menten(central.conc, Vmax, Km)
+
+  state central.amount [mg] = 100
+
+  d(central.amount)/dt = -elim_rate
+
+  output central.amount, central.conc
+}
+
+scenario Default for MichaelisMentenEliminationExample {
+  times = every 0.5 [h] until 24 [h]
+  report central.amount, central.conc
+}

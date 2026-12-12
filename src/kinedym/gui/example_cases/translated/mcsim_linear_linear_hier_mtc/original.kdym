@@ -1,0 +1,42 @@
+# Translated from MCSim; suggested SciPy method: LSODA
+model MCSim_linear {
+  time_unit = [h]
+  units = none
+  param A = 0
+  param B = 1
+  param SD_true = 0.05
+  let y = A + B * t + (normal_random (0, abs (SD_true)))
+  output y
+}
+
+scenario MCSim_linear_Trajectory for MCSim_linear {
+  times = every 1 [h] until 10 [h]
+  report y
+  integration = scipy(
+    method = LSODA,
+    rtol = 1e-05,
+    atol = 1e-07
+  )
+}
+
+montecarlo MCSim_linear_MonteCarlo for MCSim_linear {
+  samples = 10
+  seed = 56761
+  vary {
+    A ~ normal(mean = 0, sd = 0.1)
+    B ~ normal(mean = 1, sd = 0.2)
+  }
+  metrics {
+    y_0_h = y at 0 [h]
+    y_1_h = y at 1 [h]
+    y_2_h = y at 2 [h]
+    y_3_h = y at 3 [h]
+    y_4_h = y at 4 [h]
+    y_5_h = y at 5 [h]
+    y_6_h = y at 6 [h]
+    y_7_h = y at 7 [h]
+    y_8_h = y at 8 [h]
+    y_9_h = y at 9 [h]
+    y_10_h = y at 10 [h]
+  }
+}

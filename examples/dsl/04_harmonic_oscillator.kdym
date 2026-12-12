@@ -1,0 +1,16 @@
+model HarmonicOscillatorExample {
+  param omega [1/h] = 2
+
+  state position [unitless] = 1
+  state velocity [1/h] = 0
+
+  d(position)/dt = velocity
+  d(velocity)/dt = -omega^2 * position
+
+  output position, velocity
+}
+
+scenario Default for HarmonicOscillatorExample {
+  times = every 0.02 [h] until 8 [h]
+  report position, velocity
+}

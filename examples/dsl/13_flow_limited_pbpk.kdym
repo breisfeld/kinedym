@@ -1,0 +1,45 @@
+function flow_limited(flow, source_conc, tissue_conc, partition) {
+  return flow * (source_conc - tissue_conc / partition)
+}
+
+model FlowLimitedPbpkExample {
+  param BW [kg] = 70
+  param body_density [kg/L] = 1
+  param QCC [L/h/kg^0.75] = 15
+  param VBC [unitless] = 0.07
+  param VLC [unitless] = 0.026
+  param QLC [unitless] = 0.25
+  param PL [unitless] = 4.0
+  param CLmetab [L/h] = 1.5
+  param QC [L/h] = QCC * BW^0.75
+
+  compartment blood {
+    volume [L] = VBC * (BW / body_density)
+  }
+
+  compartment liver {
+    volume [L] = VLC * (BW / body_density)
+  }
+
+  param Q_liver [L/h] = QLC * QC
+  let liver_uptake [mg/h] = flow_limited(Q_liver, blood.conc, liver.conc, PL)
+  let liver_elim [mg/h] = CLmetab * liver.conc
+
+  event bolus {
+    at = 0 [h]
+    add blood.amount = 100 [mg]
+  }
+
+  output blood.conc, liver.conc
+
+  state liver.amount [mg] = 0
+  state blood.amount [mg] = 0
+
+  d(liver.amount)/dt = liver_uptake - liver_elim
+  d(blood.amount)/dt = -liver_uptake
+}
+
+scenario Default for FlowLimitedPbpkExample {
+  times = every 0.1 [h] until 48 [h]
+  report blood.conc, liver.conc
+}

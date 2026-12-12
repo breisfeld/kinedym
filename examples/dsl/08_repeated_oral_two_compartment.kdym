@@ -1,0 +1,41 @@
+model RepeatedOralTwoCompartmentExample {
+  param CL [L/h] = 3
+  param Q [L/h] = 8
+  param Vc [L] = 20
+  param Vp [L] = 50
+  param ka [1/h] = 1.2
+  param dose = 100 [mg]
+
+  compartment central {
+    volume [L] = Vc
+  }
+  compartment peripheral {
+    volume [L] = Vp
+  }
+
+  state central.amount [mg] = 0
+  state peripheral.amount [mg] = 0
+  state gut [mg] = 0
+  let absorption = ka * gut
+  d(gut)/dt = -absorption
+
+  d(central.amount)/dt = (
+    absorption
+    - CL * central.conc
+    - Q * central.conc
+    + Q * peripheral.conc
+  )
+  d(peripheral.amount)/dt = Q * central.conc - Q * peripheral.conc
+
+  event oral_maintenance {
+    at = every 12 [h] from 0 [h] for 8
+    add gut = dose
+  }
+
+  output central.conc, peripheral.conc
+}
+
+scenario Default for RepeatedOralTwoCompartmentExample {
+  times = every 0.25 [h] until 96 [h]
+  report central.conc, peripheral.conc
+}

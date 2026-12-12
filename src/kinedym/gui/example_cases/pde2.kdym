@@ -1,0 +1,77 @@
+# Translated from MCSim; suggested SciPy method: LSODA
+model MCSim_pde2 {
+  time_unit = [h]
+  units = none
+  param k = 0.1
+  param delta_x = 0.5
+  state y_x_0 [unitless] = 0.00
+  state y_x_1 [unitless] = 0.19
+  state y_x_2 [unitless] = 0.36
+  state y_x_3 [unitless] = 0.51
+  state y_x_4 [unitless] = 0.64
+  state y_x_5 [unitless] = 0.75
+  state y_x_6 [unitless] = 0.84
+  state y_x_7 [unitless] = 0.91
+  state y_x_8 [unitless] = 0.96
+  state y_x_9 [unitless] = 0.99
+  state y_x_10 [unitless] = 1.00
+  state y_x_11 [unitless] = 0.99
+  state y_x_12 [unitless] = 0.96
+  state y_x_13 [unitless] = 0.91
+  state y_x_14 [unitless] = 0.84
+  state y_x_15 [unitless] = 0.75
+  state y_x_16 [unitless] = 0.64
+  state y_x_17 [unitless] = 0.51
+  state y_x_18 [unitless] = 0.36
+  state y_x_19 [unitless] = 0.19
+  d(y_x_0)/dt = (- k * ((y_x_1 - y_x_0) / delta_x)) / 1 [h]
+  d(y_x_1)/dt = (- k * ((y_x_2 - y_x_0) / (2 * delta_x))) / 1 [h]
+  d(y_x_2)/dt = (- k * ((y_x_3 - y_x_1) / (2 * delta_x))) / 1 [h]
+  d(y_x_3)/dt = (- k * ((y_x_4 - y_x_2) / (2 * delta_x))) / 1 [h]
+  d(y_x_4)/dt = (- k * ((y_x_5 - y_x_3) / (2 * delta_x))) / 1 [h]
+  d(y_x_5)/dt = (- k * ((y_x_6 - y_x_4) / (2 * delta_x))) / 1 [h]
+  d(y_x_6)/dt = (- k * ((y_x_7 - y_x_5) / (2 * delta_x))) / 1 [h]
+  d(y_x_7)/dt = (- k * ((y_x_8 - y_x_6) / (2 * delta_x))) / 1 [h]
+  d(y_x_8)/dt = (- k * ((y_x_9 - y_x_7) / (2 * delta_x))) / 1 [h]
+  d(y_x_9)/dt = (- k * ((y_x_10 - y_x_8) / (2 * delta_x))) / 1 [h]
+  d(y_x_10)/dt = (- k * ((y_x_11 - y_x_9) / (2 * delta_x))) / 1 [h]
+  d(y_x_11)/dt = (- k * ((y_x_12 - y_x_10) / (2 * delta_x))) / 1 [h]
+  d(y_x_12)/dt = (- k * ((y_x_13 - y_x_11) / (2 * delta_x))) / 1 [h]
+  d(y_x_13)/dt = (- k * ((y_x_14 - y_x_12) / (2 * delta_x))) / 1 [h]
+  d(y_x_14)/dt = (- k * ((y_x_15 - y_x_13) / (2 * delta_x))) / 1 [h]
+  d(y_x_15)/dt = (- k * ((y_x_16 - y_x_14) / (2 * delta_x))) / 1 [h]
+  d(y_x_16)/dt = (- k * ((y_x_17 - y_x_15) / (2 * delta_x))) / 1 [h]
+  d(y_x_17)/dt = (- k * ((y_x_18 - y_x_16) / (2 * delta_x))) / 1 [h]
+  d(y_x_18)/dt = (- k * ((y_x_19 - y_x_17) / (2 * delta_x))) / 1 [h]
+  d(y_x_19)/dt = (- k * ((y_x_19 - y_x_18) / delta_x)) / 1 [h]
+  output y_x_0
+  output y_x_1
+  output y_x_2
+  output y_x_3
+  output y_x_4
+  output y_x_5
+  output y_x_6
+  output y_x_7
+  output y_x_8
+  output y_x_9
+  output y_x_10
+  output y_x_11
+  output y_x_12
+  output y_x_13
+  output y_x_14
+  output y_x_15
+  output y_x_16
+  output y_x_17
+  output y_x_18
+  output y_x_19
+}
+
+scenario MCSim_pde2_Trajectory for MCSim_pde2 {
+  times = every 0.5 [h] until 10 [h]
+  report y_x_0, y_x_1, y_x_2, y_x_3, y_x_4, y_x_5, y_x_6, y_x_7, y_x_8, y_x_9, y_x_10, y_x_11, y_x_12, y_x_13, y_x_14, y_x_15, y_x_16, y_x_17, y_x_18, y_x_19
+  integration = scipy(
+    method = LSODA,
+    rtol = 1e-06,
+    atol = 1e-06
+  )
+}

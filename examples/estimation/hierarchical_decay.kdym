@@ -1,0 +1,46 @@
+model CovariateDecay {
+  param k = 0.2 [1/h]
+  param BW = 70 [kg]
+  let k_scaled = k * (BW / 70 [kg])
+  state amount [mg] = 100
+  d(amount)/dt = -k_scaled * amount
+  output amount
+}
+
+scenario Default for CovariateDecay {
+  times = every 1 [h] until 12 [h]
+  report amount
+}
+
+estimation CovariateFit for CovariateDecay {
+  data {
+    source "data/subjects.csv" {
+      time = "time_h" [h]
+      observe amount = "amount_mg" [mg]
+      id study = "STUDYID"
+      id individual = "SUBJID"
+    }
+  }
+  latent {
+    omega_k_study [unitless]
+    omega_k_individual [unitless]
+  }
+  priors {
+    k ~ lognormal(gm = 0.2, sdlog = 0.5)
+
+    omega_k_study ~ halfnormal(sd = 0.2)
+    omega_k_individual ~ halfnormal(sd = 0.15)
+  }
+  covariates {
+    BW = "weight_kg"
+  }
+  hierarchical {
+    nested study -> individual
+
+    k {
+      study ~ lognormal(gm = parent(k), sdlog = population(omega_k_study))
+      individual ~ lognormal(gm = parent(k), sdlog = population(omega_k_individual))
+    }
+  }
+  sampler = random_walk(chains = 2, draws = 400, tune = 200, seed = 7)
+}

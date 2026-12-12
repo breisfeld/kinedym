@@ -1,0 +1,10 @@
+[
+  {
+    "model": "MCSim_binomial_Prediction1",
+    "integrator": "Lsodes",
+    "method": "LSODA",
+    "rtol": 1e-05,
+    "atol": 1e-07,
+    "fixed_step": null
+  }
+]

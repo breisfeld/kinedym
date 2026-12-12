@@ -1,0 +1,11 @@
+# A bare reusable model: analysis tasks belong in the importing document.
+model SharedDecay {
+  param k [1/h] = 0.2
+  param initial [mg] = 100
+
+  state amount [mg] = initial
+
+  d(amount)/dt = -k * amount
+
+  output amount
+}

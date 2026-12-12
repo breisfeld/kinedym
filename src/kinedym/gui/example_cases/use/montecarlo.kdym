@@ -1,0 +1,9 @@
+# The same reusable model can support different analyses in separate documents.
+use "models/decay.kdym" as Decay
+
+montecarlo Uncertainty for Decay {
+  samples = 64
+  seed = 20261024
+  vary { k ~ uniform(lower = 0.1 [1/h], upper = 0.3 [1/h]) }
+  metrics { remaining = amount at 6 [h] }
+}

@@ -1,0 +1,14 @@
+model ExponentialDecayExample {
+  param k [1/h] = 0.2
+
+  state amount [mg] = 100
+
+  d(amount)/dt = -k * amount
+
+  output amount
+}
+
+scenario Default for ExponentialDecayExample {
+  times = every 0.1 [h] until 24 [h]
+  report amount
+}

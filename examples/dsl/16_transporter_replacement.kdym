@@ -1,0 +1,49 @@
+function saturable_transport(conc, Vmax, Km) {
+  return Vmax * conc / (Km + conc)
+}
+
+model TransporterReplacementExample {
+  param BW [kg] = 70
+  param body_density [kg/L] = 1
+  param QC [L/h] = 300
+  param VFC [unitless] = 0.21
+  param Vmax_transport [mg/h] = 5
+  param Km_transport [mg/L] = 2
+
+  compartment blood {
+    volume [L] = 5
+  }
+
+  compartment fat_vascular {
+    volume [L] = 0.02 * VFC * (BW / body_density)
+  }
+  compartment fat_tissue {
+    volume [L] = 0.98 * VFC * (BW / body_density)
+  }
+
+  param Q_fat [L/h] = 0.05 * QC
+  let fat_perfusion [mg/h] = Q_fat * (blood.conc - fat_vascular.conc)
+  let fat_transport [mg/h] = saturable_transport(
+    fat_vascular.conc, Vmax_transport, Km_transport
+  )
+
+  state fat_vascular.amount [mg] = 0
+  state fat_tissue.amount [mg] = 0
+  state blood.amount [mg] = 0
+
+  d(fat_vascular.amount)/dt = fat_perfusion - fat_transport
+  d(fat_tissue.amount)/dt = fat_transport
+  d(blood.amount)/dt = -fat_perfusion
+
+  event bolus {
+    at = 0 [h]
+    add blood.amount = 100 [mg]
+  }
+
+  output blood.conc, fat_vascular.conc, fat_tissue.conc
+}
+
+scenario Default for TransporterReplacementExample {
+  times = every 0.5 [h] until 20 [h]
+  report blood.conc, fat_vascular.conc, fat_tissue.conc
+}

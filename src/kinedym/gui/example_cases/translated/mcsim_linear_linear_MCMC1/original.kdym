@@ -1,0 +1,46 @@
+# Translated from MCSim; suggested SciPy method: LSODA
+model MCSim_linear {
+  time_unit = [h]
+  units = none
+  param A = 0
+  param B = 1
+  param SD_true = 0
+  let y = A + B * t + (0)
+  output y
+}
+
+scenario MCSim_linear_Trajectory for MCSim_linear {
+  times = [h](0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10)
+  report y
+  integration = scipy(
+    method = LSODA,
+    rtol = 1e-05,
+    atol = 1e-07
+  )
+}
+
+estimation MCSim_linear_Hierarchical for MCSim_linear {
+  data {
+    source "MCSim_linear_mcmc_data.csv" {
+      time = "time_h" [h]
+      observe y = "y" [unitless]
+    }
+  }
+  priors {
+    A ~ normal(mean = 0, sd = 10)
+    B ~ normal(mean = 1, sd = 10)
+  }
+  likelihood {
+    error = normal
+    noise = 0.05
+    output y {
+      error = normal
+      noise = 0.05
+    }
+  }
+  integration = scipy(method = LSODA, rtol = 1e-05, atol = 1e-07)
+  sampler = random_walk(
+    chains = 1, draws = 200,
+    tune = 100, seed = 434563
+  )
+}

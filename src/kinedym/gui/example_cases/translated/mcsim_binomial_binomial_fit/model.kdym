@@ -1,0 +1,33 @@
+# Translated from MCSim; suggested SciPy method: LSODA
+model MCSim_binomial_Prediction1 {
+  time_unit = [h]
+  units = none
+  param A = 0.11325
+  param B = 0.0224833
+  param C = 0.0250045
+  let P = A * exp (B * sin (C * t))
+  output P
+}
+
+scenario MCSim_binomial_Prediction1 for MCSim_binomial_Prediction1 {
+  times = every 1 [h] until 10 [h]
+  report P
+  integration = scipy(
+    method = LSODA,
+    rtol = 1e-05,
+    atol = 1e-07
+  )
+  metrics {
+    P_0_h = P at 0 [h]
+    P_1_h = P at 1 [h]
+    P_2_h = P at 2 [h]
+    P_3_h = P at 3 [h]
+    P_4_h = P at 4 [h]
+    P_5_h = P at 5 [h]
+    P_6_h = P at 6 [h]
+    P_7_h = P at 7 [h]
+    P_8_h = P at 8 [h]
+    P_9_h = P at 9 [h]
+    P_10_h = P at 10 [h]
+  }
+}

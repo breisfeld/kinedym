@@ -1,0 +1,49 @@
+[project]
+name = "kinedym"
+version = "0.1.0"
+description = "A Python framework for ODE simulation, sensitivity analysis, and Bayesian inference with automatic unit checking."
+readme = "README.md"
+authors = [{ name = "breisfeld" }]
+requires-python = ">=3.13"
+dependencies = [
+    "arviz>=0.23.4",
+    "cloudpickle>=3.1.2",
+    "mici>=0.4.1",
+    "numpy>=2.5.2",
+    "matplotlib>=3.11.1",
+    "pint>=0.25.3",
+    "salib>=1.5.2",
+    "scipy>=1.18.1",
+    "ziglang==0.17.1; sys_platform == 'linux' or sys_platform == 'darwin' or sys_platform == 'win32'",
+]
+
+[project.scripts]
+kinedym = "kinedym.cli:main"
+kinedym-workbench = "kinedym.gui.qt_app:main"
+
+[project.optional-dependencies]
+gui = [
+    "pyside6-addons>=6.10,<7",
+    "pyside6-essentials>=6.10,<7",
+]
+xlsx = ["openpyxl>=3.1.5"]
+notebooks = ["marimo>=0.24,<0.25"]
+
+[build-system]
+requires = ["uv_build>=0.9.7,<0.10.0"]
+build-backend = "uv_build"
+
+[project.urls]
+Repository = "https://github.com/breisfeld/kinedym"
+Issues = "https://github.com/breisfeld/kinedym/issues"
+
+[tool.uv.build-backend]
+source-include = [
+    "docs/**",
+    "examples/**",
+    "images/**",
+    "notebooks/*.md",
+    "notebooks/*.py",
+    ".python-version",
+    "uv.lock",
+]

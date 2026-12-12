@@ -1,0 +1,17 @@
+model SensitivityDecayExample {
+  param k [1/h] = 0.2
+  state amount [mg] = 100
+  d(amount)/dt = -k * amount
+  output amount
+}
+
+sensitivity DecaySensitivity for SensitivityDecayExample {
+  design sobol { base_samples = 256 }
+  parameters {
+    k = [0.1 [1/h], 0.3 [1/h]]
+  }
+
+  metrics {
+    final_amount = amount at 24 [h]
+  }
+}

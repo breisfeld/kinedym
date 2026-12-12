@@ -1,0 +1,237 @@
+# Translated from MCSim; suggested SciPy method: LSODA
+model MCSim_test_transit_input_1 {
+  time_unit = [h]
+  units = none
+  param Dose = 10
+  param Fa = 1
+  param Period = 24
+  param Delta = 1E-3
+  param isOnTr = 1
+  param Ntr = 5
+  param Ktr = 4.0
+  param Ka = 0.1
+  param CL = 3.0
+  param V = 20
+  let Q_n = Fa * Dose * input
+  let Q_tr = (select(isOnTr < 1 -> Q_5, otherwise -> Q_n))
+  let input = repeat(transit(1, rate = (Ktr) / 1 [h], compartments = Ntr, duration = (Period) * 1 [h]), every = (Period) * 1 [h], start = 0 [h])
+  state Q_0 [unitless] = 0
+  state Q_1 [unitless] = 0
+  state Q_2 [unitless] = 0
+  state Q_3 [unitless] = 0
+  state Q_4 [unitless] = 0
+  state Q_5 [unitless] = 0
+  state Q_a [unitless] = 0
+  state C_central [unitless] = 0
+  d(Q_0)/dt = (Fa * Dose * input / Delta - Ktr * Q_0) / 1 [h]
+  d(Q_1)/dt = (Ktr * (Q_0 - Q_1)) / 1 [h]
+  d(Q_2)/dt = (Ktr * (Q_1 - Q_2)) / 1 [h]
+  d(Q_3)/dt = (Ktr * (Q_2 - Q_3)) / 1 [h]
+  d(Q_4)/dt = (Ktr * (Q_3 - Q_4)) / 1 [h]
+  d(Q_5)/dt = (Ktr * (Q_4 - Q_5)) / 1 [h]
+  d(Q_a)/dt = (Ktr * Q_tr - Ka * Q_a) / 1 [h]
+  d(C_central)/dt = ((Ka * Q_a - CL * C_central) / V) / 1 [h]
+  output Q_tr
+  output Q_a
+  output C_central
+}
+
+scenario MCSim_test_transit_input_1_Trajectory for MCSim_test_transit_input_1 {
+  times = every 0.1 [h] until 120 [h]
+  report Q_tr, Q_a, C_central
+  integration = scipy(
+    method = LSODA,
+    rtol = 1e-05,
+    atol = 1e-07
+  )
+}
+
+# Translated from MCSim; suggested SciPy method: LSODA
+model MCSim_test_transit_input_2 {
+  time_unit = [h]
+  units = none
+  param Dose = 10
+  param Fa = 1
+  param Period = 24
+  param Delta = 1E-3
+  param isOnTr = 0
+  param Ktr = 4.0
+  param Ka = 0.1
+  param CL = 3.0
+  param V = 20
+  let Q_n = Fa * Dose * input
+  let Q_tr = (select(isOnTr < 1 -> Q_5, otherwise -> Q_n))
+  let input = repeat(pulse(1, duration = (Delta) * 1 [h]), every = (Period) * 1 [h], start = 0 [h])
+  state Q_0 [unitless] = 0
+  state Q_1 [unitless] = 0
+  state Q_2 [unitless] = 0
+  state Q_3 [unitless] = 0
+  state Q_4 [unitless] = 0
+  state Q_5 [unitless] = 0
+  state Q_a [unitless] = 0
+  state C_central [unitless] = 0
+  d(Q_0)/dt = (Fa * Dose * input / Delta - Ktr * Q_0) / 1 [h]
+  d(Q_1)/dt = (Ktr * (Q_0 - Q_1)) / 1 [h]
+  d(Q_2)/dt = (Ktr * (Q_1 - Q_2)) / 1 [h]
+  d(Q_3)/dt = (Ktr * (Q_2 - Q_3)) / 1 [h]
+  d(Q_4)/dt = (Ktr * (Q_3 - Q_4)) / 1 [h]
+  d(Q_5)/dt = (Ktr * (Q_4 - Q_5)) / 1 [h]
+  d(Q_a)/dt = (Ktr * Q_tr - Ka * Q_a) / 1 [h]
+  d(C_central)/dt = ((Ka * Q_a - CL * C_central) / V) / 1 [h]
+  output Q_tr
+  output Q_a
+  output C_central
+}
+
+scenario MCSim_test_transit_input_2_Trajectory for MCSim_test_transit_input_2 {
+  times = every 0.1 [h] until 120 [h]
+  report Q_tr, Q_a, C_central
+  integration = scipy(
+    method = LSODA,
+    rtol = 1e-05,
+    atol = 1e-07
+  )
+}
+
+# Translated from MCSim; suggested SciPy method: LSODA
+model MCSim_test_transit_input_3 {
+  time_unit = [h]
+  units = none
+  param Dose = 10
+  param Fa = 1
+  param Period = 2
+  param Delta = 1E-3
+  param isOnTr = 1
+  param Ntr = 5
+  param Ktr = 4.0
+  param Ka = 0.1
+  param CL = 3.0
+  param V = 20
+  let Q_n = Fa * Dose * input
+  let Q_tr = (select(isOnTr < 1 -> Q_5, otherwise -> Q_n))
+  let input = repeat(transit(1, rate = (Ktr) / 1 [h], compartments = Ntr, duration = (Period) * 1 [h]), every = (Period) * 1 [h], start = 0 [h])
+  state Q_0 [unitless] = 0
+  state Q_1 [unitless] = 0
+  state Q_2 [unitless] = 0
+  state Q_3 [unitless] = 0
+  state Q_4 [unitless] = 0
+  state Q_5 [unitless] = 0
+  state Q_a [unitless] = 0
+  state C_central [unitless] = 0
+  d(Q_0)/dt = (Fa * Dose * input / Delta - Ktr * Q_0) / 1 [h]
+  d(Q_1)/dt = (Ktr * (Q_0 - Q_1)) / 1 [h]
+  d(Q_2)/dt = (Ktr * (Q_1 - Q_2)) / 1 [h]
+  d(Q_3)/dt = (Ktr * (Q_2 - Q_3)) / 1 [h]
+  d(Q_4)/dt = (Ktr * (Q_3 - Q_4)) / 1 [h]
+  d(Q_5)/dt = (Ktr * (Q_4 - Q_5)) / 1 [h]
+  d(Q_a)/dt = (Ktr * Q_tr - Ka * Q_a) / 1 [h]
+  d(C_central)/dt = ((Ka * Q_a - CL * C_central) / V) / 1 [h]
+  output Q_tr
+  output Q_a
+  output C_central
+}
+
+scenario MCSim_test_transit_input_3_Trajectory for MCSim_test_transit_input_3 {
+  times = every 0.1 [h] until 120 [h]
+  report Q_tr, Q_a, C_central
+  integration = scipy(
+    method = LSODA,
+    rtol = 1e-05,
+    atol = 1e-07
+  )
+}
+
+# Translated from MCSim; suggested SciPy method: LSODA
+model MCSim_test_transit_input_4 {
+  time_unit = [h]
+  units = none
+  param Dose = 10
+  param Fa = 1
+  param Period = 2
+  param Delta = 1E-3
+  param isOnTr = 0
+  param Ktr = 4.0
+  param Ka = 0.1
+  param CL = 3.0
+  param V = 20
+  let Q_n = Fa * Dose * input
+  let Q_tr = (select(isOnTr < 1 -> Q_5, otherwise -> Q_n))
+  let input = repeat(pulse(1, duration = (Delta) * 1 [h]), every = (Period) * 1 [h], start = 0 [h])
+  state Q_0 [unitless] = 0
+  state Q_1 [unitless] = 0
+  state Q_2 [unitless] = 0
+  state Q_3 [unitless] = 0
+  state Q_4 [unitless] = 0
+  state Q_5 [unitless] = 0
+  state Q_a [unitless] = 0
+  state C_central [unitless] = 0
+  d(Q_0)/dt = (Fa * Dose * input / Delta - Ktr * Q_0) / 1 [h]
+  d(Q_1)/dt = (Ktr * (Q_0 - Q_1)) / 1 [h]
+  d(Q_2)/dt = (Ktr * (Q_1 - Q_2)) / 1 [h]
+  d(Q_3)/dt = (Ktr * (Q_2 - Q_3)) / 1 [h]
+  d(Q_4)/dt = (Ktr * (Q_3 - Q_4)) / 1 [h]
+  d(Q_5)/dt = (Ktr * (Q_4 - Q_5)) / 1 [h]
+  d(Q_a)/dt = (Ktr * Q_tr - Ka * Q_a) / 1 [h]
+  d(C_central)/dt = ((Ka * Q_a - CL * C_central) / V) / 1 [h]
+  output Q_tr
+  output Q_a
+  output C_central
+}
+
+scenario MCSim_test_transit_input_4_Trajectory for MCSim_test_transit_input_4 {
+  times = every 0.1 [h] until 120 [h]
+  report Q_tr, Q_a, C_central
+  integration = scipy(
+    method = LSODA,
+    rtol = 1e-05,
+    atol = 1e-07
+  )
+}
+
+# Translated from MCSim; suggested SciPy method: LSODA
+model MCSim_test_transit_input_5 {
+  time_unit = [h]
+  units = none
+  param Dose = 10
+  param Fa = 1
+  param Period = 24
+  param Delta = 1E-3
+  param isOnTr = 1
+  param Ntr = 17.375
+  param Ktr = 4.0
+  param Ka = 0.1
+  param CL = 3.0
+  param V = 20
+  let Q_n = Fa * Dose * input
+  let Q_tr = (select(isOnTr < 1 -> Q_5, otherwise -> Q_n))
+  let input = repeat(transit(1, rate = (Ktr) / 1 [h], compartments = Ntr, duration = (Period) * 1 [h]), every = (Period) * 1 [h], start = 0 [h])
+  state Q_0 [unitless] = 0
+  state Q_1 [unitless] = 0
+  state Q_2 [unitless] = 0
+  state Q_3 [unitless] = 0
+  state Q_4 [unitless] = 0
+  state Q_5 [unitless] = 0
+  state Q_a [unitless] = 0
+  state C_central [unitless] = 0
+  d(Q_0)/dt = (Fa * Dose * input / Delta - Ktr * Q_0) / 1 [h]
+  d(Q_1)/dt = (Ktr * (Q_0 - Q_1)) / 1 [h]
+  d(Q_2)/dt = (Ktr * (Q_1 - Q_2)) / 1 [h]
+  d(Q_3)/dt = (Ktr * (Q_2 - Q_3)) / 1 [h]
+  d(Q_4)/dt = (Ktr * (Q_3 - Q_4)) / 1 [h]
+  d(Q_5)/dt = (Ktr * (Q_4 - Q_5)) / 1 [h]
+  d(Q_a)/dt = (Ktr * Q_tr - Ka * Q_a) / 1 [h]
+  d(C_central)/dt = ((Ka * Q_a - CL * C_central) / V) / 1 [h]
+  output Q_tr
+  output Q_a
+  output C_central
+}
+
+scenario MCSim_test_transit_input_5_Trajectory for MCSim_test_transit_input_5 {
+  times = every 0.1 [h] until 120 [h]
+  report Q_tr, Q_a, C_central
+  integration = scipy(
+    method = LSODA,
+    rtol = 1e-05,
+    atol = 1e-07
+  )
+}

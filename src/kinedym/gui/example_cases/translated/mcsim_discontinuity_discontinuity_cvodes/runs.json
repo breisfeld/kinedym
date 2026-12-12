@@ -1,0 +1,10 @@
+[
+  {
+    "model": "MCSim_discontinuity",
+    "integrator": "Cvodes",
+    "method": "BDF",
+    "rtol": 1e-06,
+    "atol": 1e-06,
+    "fixed_step": null
+  }
+]

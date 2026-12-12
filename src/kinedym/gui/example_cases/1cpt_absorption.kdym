@@ -1,0 +1,55 @@
+model MCSimOneCompartmentAbsorption {
+  param ka = 1 [1/h]
+  param ke = 0.5 [1/h]
+  param F = 1 [unitless]
+  param V = 2 [L]
+  param dose = 1 [mg]
+
+  compartment central {
+    volume [L] = V
+  }
+
+  state central.amount [mg] = 0
+  state gut [mg] = 0
+  let absorption = ka * gut
+  d(gut)/dt = -absorption
+  d(central.amount)/dt = absorption - ke * central.amount
+
+  event oral_dose {
+    at = 0 [h]
+    add gut = F * dose
+  }
+
+  output central.amount, central.conc
+}
+
+scenario Default for MCSimOneCompartmentAbsorption {
+  times = every 0.05 [h] until 12 [h]
+  report central.amount, central.conc
+}
+
+# Seeded teaching analyses; variability assumptions are illustrative.
+montecarlo OralUncertainty for MCSimOneCompartmentAbsorption {
+  samples = 256
+  seed = 20261020
+  vary {
+    ka ~ uniform(lower = 0.7 [1/h], upper = 1.3 [1/h])
+    ke ~ uniform(lower = 0.3 [1/h], upper = 0.7 [1/h])
+  }
+  metrics {
+    remaining = central.conc at 4 [h]
+  }
+}
+sensitivity OralDrivers for MCSimOneCompartmentAbsorption {
+  design sobol {
+    base_samples = 128
+    seed = 20261020
+  }
+  parameters {
+    ka = [0.7 [1/h], 1.3 [1/h]]
+    ke = [0.3 [1/h], 0.7 [1/h]]
+  }
+  metrics {
+    remaining = central.conc at 4 [h]
+  }
+}

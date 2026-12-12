@@ -1,0 +1,48 @@
+# Python environments, caches, and coverage
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+__marimo__/
+.coverage
+.coverage.*
+htmlcov/
+
+# Build outputs
+/build/
+/dist/
+/site/
+*.egg-info/
+*.o
+*.so
+*.dylib
+*.dll
+
+# Local Kinedym results and working files
+/out/
+*.kstudy/
+*.kstudy.zip
+*.kresult.zip
+*.sqlite-shm
+*.sqlite-wal
+*.log
+/cooling.png
+
+# Ship the example library consumed by Workbench
+!/src/kinedym/gui/example_cases/archives/*.kstudy.zip
+
+# Local credentials and editor/OS files
+.env
+.env.*
+!.env.example
+.direnv/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*~

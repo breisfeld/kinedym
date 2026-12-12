@@ -1,0 +1,49 @@
+# Illustrative lumped building heat balance with capacity-limited cooling.
+# Effective capacities include fast furnishings and slower fabric thermal mass.
+model BuildingThermal {
+  param fast_capacity [kWh/K] = 2
+  param wall_capacity [kWh/K] = 10
+  param envelope [kW/K] = 0.15
+  param air_wall [kW/K] = 0.5
+  param wall_outside [kW/K] = 0.1
+  param solar_peak [kW] = 2
+  param cooling_capacity [kW] = 3
+  param controller_gain [kW/K] = 4
+  param internal_gains [kW] = 0.4
+  param shading [unitless] = 1
+  param outdoor_mean [K] = 303.15
+  param outdoor_swing [K] = 5
+  param day [h] = 24
+  param setpoint [K] = 297.15
+  param comfort_limit [K] = 299.15
+
+  let outdoor = outdoor_mean - outdoor_swing * cos(2 * 3.141592653589793 * t/day)
+  let sun = sin(2 * 3.141592653589793 * (t/day - 0.25))
+  let solar = shading * solar_peak * select(sun > 0 -> sun, otherwise -> 0)
+  let requested_cooling = controller_gain * (temperature - setpoint)
+  let cooling = select(
+    requested_cooling < 0 [kW] -> 0 [kW],
+    requested_cooling > cooling_capacity -> cooling_capacity,
+    otherwise -> requested_cooling
+  )
+  let excess = temperature - comfort_limit
+
+  state temperature [K] = 297.15
+  state wall_temperature [K] = 297.15
+  state cooling_energy [kWh] = 0
+  state discomfort [K*h] = 0
+
+  d(temperature)/dt = (
+    envelope * (outdoor - temperature)
+    + air_wall * (wall_temperature - temperature)
+    + solar + internal_gains - cooling
+  )/fast_capacity
+  d(wall_temperature)/dt = (
+    air_wall * (temperature - wall_temperature)
+    + wall_outside * (outdoor - wall_temperature)
+  )/wall_capacity
+  d(cooling_energy)/dt = cooling
+  d(discomfort)/dt = select(excess > 0 [K] -> excess, otherwise -> 0 [K])
+
+  output temperature, outdoor, cooling, cooling_energy, discomfort
+}

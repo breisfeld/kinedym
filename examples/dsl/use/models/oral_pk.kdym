@@ -1,0 +1,41 @@
+# Illustrative adult PK parameters, not a calibrated drug/population model.
+# Independent uncertainty ranges are declared in the importing analysis tasks.
+model OralPk {
+  param CL_renal [L/h] = 4
+  param CL_hepatic [L/h] = 2
+  param renal_fraction [unitless] = 1
+  param Vc [L] = 20
+  param Vp [L] = 40
+  param Q [L/h] = 8
+  param ka [1/h] = 1.2
+  param F [unitless] = 0.8
+  param dose_amount [mg] = 250
+
+  compartment central {
+    volume [L] = Vc
+  }
+  compartment peripheral {
+    volume [L] = Vp
+  }
+
+  let CL = renal_fraction * CL_renal + CL_hepatic
+
+  state gut [mg] = 0
+  state central.amount [mg] = 0
+  state peripheral.amount [mg] = 0
+  state exposure [mg*h/L] = 0
+
+  d(gut)/dt = -ka * gut
+  d(central.amount)/dt = (
+    F * ka * gut - CL * central.conc
+    - Q * (central.conc - peripheral.conc)
+  )
+  d(peripheral.amount)/dt = Q * (central.conc - peripheral.conc)
+  d(exposure)/dt = central.conc
+
+  event oral {
+    at = every 12 [h] from 0 [h] for 4
+    add gut = dose_amount
+  }
+  output central.conc, peripheral.conc, gut, exposure
+}

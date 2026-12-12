@@ -1,0 +1,29 @@
+use "models/building_thermal.kdym" as Building
+
+sensitivity RetrofitScreen for Building {
+  metric_times = until 72 [h]
+  design morris {
+    trajectories = 16
+    levels = 4
+    optimal_trajectories = 8
+    local_optimization = true
+    seed = 0
+  }
+  confirmation_trajectories = 8
+  confirmation_batches = 16
+  confidence_level = 0.95
+  parameters {
+    fast_capacity = [1 [kWh/K], 3 [kWh/K]]
+    wall_capacity = [6 [kWh/K], 18 [kWh/K]]
+    envelope = [0.08 [kW/K], 0.25 [kW/K]]
+    air_wall = [0.3 [kW/K], 1 [kW/K]]
+    wall_outside = [0.05 [kW/K], 0.15 [kW/K]]
+    solar_peak = [1 [kW], 4 [kW]]
+    cooling_capacity = [2 [kW], 4 [kW]]
+  }
+  metrics {
+    peak_excess = cmax(excess)
+    energy72 = cooling_energy at 72 [h]
+    discomfort72 = discomfort at 72 [h]
+  }
+}

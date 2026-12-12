@@ -1,0 +1,98 @@
+[
+  {
+    "model": "MCSim_perc_Prediction1",
+    "integrator": "Lsodes",
+    "method": "LSODA",
+    "rtol": 1e-06,
+    "atol": 1e-06,
+    "fixed_step": null
+  },
+  {
+    "model": "MCSim_perc_Prediction2",
+    "integrator": "Lsodes",
+    "method": "LSODA",
+    "rtol": 1e-06,
+    "atol": 1e-06,
+    "fixed_step": null
+  },
+  {
+    "model": "MCSim_perc_Prediction3",
+    "integrator": "Lsodes",
+    "method": "LSODA",
+    "rtol": 1e-06,
+    "atol": 1e-06,
+    "fixed_step": null
+  },
+  {
+    "model": "MCSim_perc_Prediction4",
+    "integrator": "Lsodes",
+    "method": "LSODA",
+    "rtol": 1e-06,
+    "atol": 1e-06,
+    "fixed_step": null
+  },
+  {
+    "model": "MCSim_perc_Prediction5",
+    "integrator": "Lsodes",
+    "method": "LSODA",
+    "rtol": 1e-06,
+    "atol": 1e-06,
+    "fixed_step": null
+  },
+  {
+    "model": "MCSim_perc_Prediction6",
+    "integrator": "Lsodes",
+    "method": "LSODA",
+    "rtol": 1e-06,
+    "atol": 1e-06,
+    "fixed_step": null
+  },
+  {
+    "model": "MCSim_perc_Prediction7",
+    "integrator": "Lsodes",
+    "method": "LSODA",
+    "rtol": 1e-06,
+    "atol": 1e-06,
+    "fixed_step": null
+  },
+  {
+    "model": "MCSim_perc_Prediction8",
+    "integrator": "Lsodes",
+    "method": "LSODA",
+    "rtol": 1e-06,
+    "atol": 1e-06,
+    "fixed_step": null
+  },
+  {
+    "model": "MCSim_perc_Prediction9",
+    "integrator": "Lsodes",
+    "method": "LSODA",
+    "rtol": 1e-06,
+    "atol": 1e-06,
+    "fixed_step": null
+  },
+  {
+    "model": "MCSim_perc_Prediction10",
+    "integrator": "Lsodes",
+    "method": "LSODA",
+    "rtol": 1e-06,
+    "atol": 1e-06,
+    "fixed_step": null
+  },
+  {
+    "model": "MCSim_perc_Prediction11",
+    "integrator": "Lsodes",
+    "method": "LSODA",
+    "rtol": 1e-06,
+    "atol": 1e-06,
+    "fixed_step": null
+  },
+  {
+    "model": "MCSim_perc_Prediction12",
+    "integrator": "Lsodes",
+    "method": "LSODA",
+    "rtol": 1e-06,
+    "atol": 1e-06,
+    "fixed_step": null
+  }
+]

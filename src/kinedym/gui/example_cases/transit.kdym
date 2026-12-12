@@ -1,0 +1,34 @@
+# Six-stage transit adaptation of test_transit_input/test_transit_input.model.
+# A 100 mg bolus starts in the first transit stage; Fa=1, Ktr=2/h, Ka=1/h.
+model TransitAbsorption {
+  param Ktr = 2 [1/h]
+  param Ka = 1 [1/h]
+  param CL = 1 [L/h]
+  param V = 10 [L]
+  let concentration = central/V
+  let total_mass = Q0 + Q1 + Q2 + Q3 + Q4 + Q5 + depot + central + eliminated
+  state Q0 [mg] = 100
+  state Q1 [mg] = 0
+  state Q2 [mg] = 0
+  state Q3 [mg] = 0
+  state Q4 [mg] = 0
+  state Q5 [mg] = 0
+  state depot [mg] = 0
+  state central [mg] = 0
+  state eliminated [mg] = 0
+  d(Q0)/dt = -Ktr * Q0
+  d(Q1)/dt = Ktr * (Q0 - Q1)
+  d(Q2)/dt = Ktr * (Q1 - Q2)
+  d(Q3)/dt = Ktr * (Q2 - Q3)
+  d(Q4)/dt = Ktr * (Q3 - Q4)
+  d(Q5)/dt = Ktr * (Q4 - Q5)
+  d(depot)/dt = Ktr * Q5 - Ka * depot
+  d(central)/dt = Ka * depot - CL * concentration
+  d(eliminated)/dt = CL * concentration
+  output concentration, total_mass
+}
+
+scenario Default for TransitAbsorption {
+  times = every 0.05 [h] until 24 [h]
+  report concentration, total_mass
+}

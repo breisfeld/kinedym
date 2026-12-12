@@ -1,0 +1,86 @@
+# Translated from MCSim; suggested SciPy method: LSODA
+model MCSim_1cpt {
+  time_unit = [h]
+  units = none
+  param ka = 1
+  param ke = 0.5
+  param F = 1
+  param V = 1
+  param SDb_ka = 0
+  param SDw_ka = 0
+  param SDb_ke = 0
+  param SDw_ke = 0
+  param SDb_V = 0
+  param min_F = 0
+  param max_F = 0
+  param SD_C_central = 0
+  param SD_AUC = 0
+  param CV_C_cen = 0
+  param CV_AUC = 0
+  param CV_C_cen_true = 0
+  param CV_AUC_true = 0
+  param mcsim_initial_Dose = 1
+  let tmp1 = (select(ka != ke -> (F * ka * Dose) / (V * (ka - ke)), otherwise -> (F * Dose) / V))
+  let tmp2 = (select(ka != ke -> 1 - exp (- ke * t), otherwise -> exp (- ka * t)))
+  let tmp3 = (select(ka != ke -> 1 - exp (- ka * t), otherwise -> ka * t))
+  let C_central = (select(ka != ke -> tmp1 * (tmp3 - tmp2), otherwise -> tmp1 * tmp2 * tmp3)) + (0)
+  let AUC = (select(ka != ke -> tmp1 * (tmp2 / ke - tmp3 / ka), otherwise -> tmp1 * (1 - (1 + tmp3) * tmp2) / ke)) + (0)
+  let ln_C_central = (select(C_central > 0 -> log (C_central), otherwise -> - 100))
+  let ln_AUC = (select(AUC > 0 -> log (AUC), otherwise -> - 100))
+  let SD_C_computed = (select(C_central > 0 -> C_central * CV_C_cen, otherwise -> 1e-10))
+  let SD_A_computed = (select(AUC > 0 -> AUC * CV_AUC, otherwise -> 1e-10))
+  let Dose = mcsim_initial_Dose
+  output ln_C_central
+  output ln_AUC
+}
+
+scenario MCSim_1cpt_Trajectory for MCSim_1cpt {
+  times = [h](1, 2, 3, 5, 10, 15, 20, 40, 50, 60, 100, 120, 140)
+  report ln_C_central, ln_AUC
+  integration = scipy(
+    method = LSODA,
+    rtol = 1e-05,
+    atol = 1e-07
+  )
+}
+
+estimation MCSim_1cpt_Hierarchical for MCSim_1cpt {
+  data {
+    source "MCSim_1cpt_mcmc_data_ln_C_central.csv" {
+      time = "time_h" [h]
+      observe ln_C_central = "ln_C_central" [unitless]
+      id individual = "individual"
+    }
+    source "MCSim_1cpt_mcmc_data_ln_AUC.csv" {
+      time = "time_h" [h]
+      observe ln_AUC = "ln_AUC" [unitless]
+      id individual = "individual"
+    }
+  }
+  covariates {
+    mcsim_initial_Dose = "covariate_mcsim_initial_Dose"
+  }
+  priors {
+    ka ~ trunclognormal(gm = 0.1, gsd = 10, lower = 0.001, upper = 10)
+    ke ~ trunclognormal(gm = 0.05, gsd = 10, lower = 0.0005, upper = 5)
+    F ~ uniform(lower = 0, upper = 1)
+    SD_C_central ~ uniform(lower = 0.09, upper = 0.11)
+    SD_AUC ~ uniform(lower = 0.09, upper = 0.11)
+  }
+  likelihood {
+    error = normal
+    output ln_C_central {
+      error = normal
+      noise = sampled(SD_C_central)
+    }
+    output ln_AUC {
+      error = normal
+      noise = sampled(SD_AUC)
+    }
+  }
+  integration = scipy(method = LSODA, rtol = 1e-05, atol = 1e-07)
+  sampler = random_walk(
+    chains = 1, draws = 32,
+    tune = 32, seed = 434563
+  )
+}

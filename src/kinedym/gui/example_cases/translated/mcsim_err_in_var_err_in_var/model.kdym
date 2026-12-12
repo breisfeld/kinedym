@@ -1,0 +1,1338 @@
+# Translated from MCSim; suggested SciPy method: LSODA
+model MCSim_err_in_var {
+  time_unit = [h]
+  units = none
+  param U = select (mcsim_leaf == 0 -> 1, mcsim_leaf == 1 -> 1, mcsim_leaf == 2 -> 1, mcsim_leaf == 3 -> 1, mcsim_leaf == 4 -> 1, mcsim_leaf == 5 -> 1, mcsim_leaf == 6 -> 1, mcsim_leaf == 7 -> 1, mcsim_leaf == 8 -> 1, mcsim_leaf == 9 -> 1, mcsim_leaf == 10 -> 1, mcsim_leaf == 11 -> 1, mcsim_leaf == 12 -> 1, mcsim_leaf == 13 -> 1, mcsim_leaf == 14 -> 1, mcsim_leaf == 15 -> 1, mcsim_leaf == 16 -> 1, mcsim_leaf == 17 -> 1, mcsim_leaf == 18 -> 1, mcsim_leaf == 19 -> 1, mcsim_leaf == 20 -> 1, mcsim_leaf == 21 -> 1, mcsim_leaf == 22 -> 1, mcsim_leaf == 23 -> 1, mcsim_leaf == 24 -> 1, mcsim_leaf == 25 -> 1, mcsim_leaf == 26 -> 1, mcsim_leaf == 27 -> 1, mcsim_leaf == 28 -> 1, mcsim_leaf == 29 -> 1, mcsim_leaf == 30 -> 1, mcsim_leaf == 31 -> 1, mcsim_leaf == 32 -> 1, mcsim_leaf == 33 -> 1, mcsim_leaf == 34 -> 1, mcsim_leaf == 35 -> 1, mcsim_leaf == 36 -> 1, mcsim_leaf == 37 -> 1, mcsim_leaf == 38 -> 1, mcsim_leaf == 39 -> 1, mcsim_leaf == 40 -> 1, mcsim_leaf == 41 -> 1, mcsim_leaf == 42 -> 1, mcsim_leaf == 43 -> 1, mcsim_leaf == 44 -> 1, mcsim_leaf == 45 -> 1, mcsim_leaf == 46 -> 1, mcsim_leaf == 47 -> 1, mcsim_leaf == 48 -> 1, mcsim_leaf == 49 -> mcsim_site_U_1_4_1, mcsim_leaf == 50 -> mcsim_site_U_1_4_2, mcsim_leaf == 51 -> mcsim_site_U_1_4_3, mcsim_leaf == 52 -> mcsim_site_U_1_4_4, mcsim_leaf == 53 -> mcsim_site_U_1_4_5, mcsim_leaf == 54 -> mcsim_site_U_1_4_6, mcsim_leaf == 55 -> mcsim_site_U_1_4_7, mcsim_leaf == 56 -> mcsim_site_U_1_4_8, mcsim_leaf == 57 -> mcsim_site_U_1_4_9, mcsim_leaf == 58 -> mcsim_site_U_1_4_10, mcsim_leaf == 59 -> mcsim_site_U_1_4_11, mcsim_leaf == 60 -> mcsim_site_U_1_4_12, mcsim_leaf == 61 -> mcsim_site_U_1_4_13, mcsim_leaf == 62 -> mcsim_site_U_1_4_14, mcsim_leaf == 63 -> mcsim_site_U_1_4_15, mcsim_leaf == 64 -> mcsim_site_U_1_4_16, mcsim_leaf == 65 -> mcsim_site_U_1_4_17, mcsim_leaf == 66 -> mcsim_site_U_1_4_18, mcsim_leaf == 67 -> mcsim_site_U_1_4_19, mcsim_leaf == 68 -> mcsim_site_U_1_4_20, mcsim_leaf == 69 -> mcsim_site_U_1_4_21, mcsim_leaf == 70 -> mcsim_site_U_1_4_22, mcsim_leaf == 71 -> mcsim_site_U_1_4_23, mcsim_leaf == 72 -> mcsim_site_U_1_4_24, mcsim_leaf == 73 -> mcsim_site_U_1_4_25, mcsim_leaf == 74 -> mcsim_site_U_1_5_1, mcsim_leaf == 75 -> mcsim_site_U_1_5_2, mcsim_leaf == 76 -> mcsim_site_U_1_5_3, mcsim_leaf == 77 -> mcsim_site_U_1_5_4, mcsim_leaf == 78 -> mcsim_site_U_1_5_5, mcsim_leaf == 79 -> mcsim_site_U_1_5_6, mcsim_leaf == 80 -> mcsim_site_U_1_5_7, mcsim_leaf == 81 -> mcsim_site_U_1_5_8, mcsim_leaf == 82 -> mcsim_site_U_1_5_9, mcsim_leaf == 83 -> mcsim_site_U_1_5_10, mcsim_leaf == 84 -> mcsim_site_U_1_5_11, mcsim_leaf == 85 -> mcsim_site_U_1_5_12, mcsim_leaf == 86 -> mcsim_site_U_1_5_13, mcsim_leaf == 87 -> 1, mcsim_leaf == 88 -> 1, mcsim_leaf == 89 -> 1, mcsim_leaf == 90 -> 1, mcsim_leaf == 91 -> 1, mcsim_leaf == 92 -> 1, mcsim_leaf == 93 -> 1, mcsim_leaf == 94 -> 1, mcsim_leaf == 95 -> 1, mcsim_leaf == 96 -> 1, mcsim_leaf == 97 -> 1, mcsim_leaf == 98 -> 1, mcsim_leaf == 99 -> 1, mcsim_leaf == 100 -> 1, mcsim_leaf == 101 -> 1, mcsim_leaf == 102 -> 1, mcsim_leaf == 103 -> 1, mcsim_leaf == 104 -> 1, mcsim_leaf == 105 -> 1, mcsim_leaf == 106 -> 1, mcsim_leaf == 107 -> 1, mcsim_leaf == 108 -> 1, mcsim_leaf == 109 -> 1, mcsim_leaf == 110 -> 1, mcsim_leaf == 111 -> 1, mcsim_leaf == 112 -> 1, mcsim_leaf == 113 -> 1, mcsim_leaf == 114 -> 1, mcsim_leaf == 115 -> 1, mcsim_leaf == 116 -> 1, mcsim_leaf == 117 -> 1, mcsim_leaf == 118 -> 1, mcsim_leaf == 119 -> 1, mcsim_leaf == 120 -> 1, mcsim_leaf == 121 -> 1, mcsim_leaf == 122 -> 1, mcsim_leaf == 123 -> 1, mcsim_leaf == 124 -> 1, mcsim_leaf == 125 -> 1, mcsim_leaf == 126 -> 1, mcsim_leaf == 127 -> 1, mcsim_leaf == 128 -> mcsim_site_U_1_7_1, mcsim_leaf == 129 -> mcsim_site_U_1_7_2, mcsim_leaf == 130 -> mcsim_site_U_1_7_3, mcsim_leaf == 131 -> mcsim_site_U_1_7_4, mcsim_leaf == 132 -> mcsim_site_U_1_7_5, mcsim_leaf == 133 -> mcsim_site_U_1_7_6, mcsim_leaf == 134 -> mcsim_site_U_1_7_7, mcsim_leaf == 135 -> mcsim_site_U_1_7_8, mcsim_leaf == 136 -> mcsim_site_U_1_7_9, mcsim_leaf == 137 -> mcsim_site_U_1_7_10, mcsim_leaf == 138 -> mcsim_site_U_1_7_11, mcsim_leaf == 139 -> mcsim_site_U_1_7_12, mcsim_leaf == 140 -> mcsim_site_U_1_7_13, mcsim_leaf == 141 -> mcsim_site_U_1_7_14, mcsim_leaf == 142 -> mcsim_site_U_1_7_15, mcsim_leaf == 143 -> mcsim_site_U_1_7_16, mcsim_leaf == 144 -> mcsim_site_U_1_7_17, mcsim_leaf == 145 -> mcsim_site_U_1_7_18, mcsim_leaf == 146 -> mcsim_site_U_1_7_19, mcsim_leaf == 147 -> mcsim_site_U_1_7_20, mcsim_leaf == 148 -> mcsim_site_U_1_7_21, otherwise -> mcsim_site_U_1_7_22)
+  param V = select (mcsim_leaf == 0 -> 1, mcsim_leaf == 1 -> 1, mcsim_leaf == 2 -> 1, mcsim_leaf == 3 -> 1, mcsim_leaf == 4 -> 1, mcsim_leaf == 5 -> 1, mcsim_leaf == 6 -> 1, mcsim_leaf == 7 -> 1, mcsim_leaf == 8 -> 1, mcsim_leaf == 9 -> 1, mcsim_leaf == 10 -> 1, mcsim_leaf == 11 -> 1, mcsim_leaf == 12 -> 1, mcsim_leaf == 13 -> 1, mcsim_leaf == 14 -> 1, mcsim_leaf == 15 -> 1, mcsim_leaf == 16 -> 1, mcsim_leaf == 17 -> 1, mcsim_leaf == 18 -> 1, mcsim_leaf == 19 -> 1, mcsim_leaf == 20 -> 1, mcsim_leaf == 21 -> 1, mcsim_leaf == 22 -> 1, mcsim_leaf == 23 -> 1, mcsim_leaf == 24 -> 1, mcsim_leaf == 25 -> 1, mcsim_leaf == 26 -> 1, mcsim_leaf == 27 -> 1, mcsim_leaf == 28 -> 1, mcsim_leaf == 29 -> 1, mcsim_leaf == 30 -> 1, mcsim_leaf == 31 -> 1, mcsim_leaf == 32 -> 1, mcsim_leaf == 33 -> 1, mcsim_leaf == 34 -> 1, mcsim_leaf == 35 -> 1, mcsim_leaf == 36 -> 1, mcsim_leaf == 37 -> 1, mcsim_leaf == 38 -> 1, mcsim_leaf == 39 -> 1, mcsim_leaf == 40 -> 1, mcsim_leaf == 41 -> 1, mcsim_leaf == 42 -> 1, mcsim_leaf == 43 -> 1, mcsim_leaf == 44 -> 1, mcsim_leaf == 45 -> 1, mcsim_leaf == 46 -> 1, mcsim_leaf == 47 -> 1, mcsim_leaf == 48 -> 1, mcsim_leaf == 49 -> 1, mcsim_leaf == 50 -> 1, mcsim_leaf == 51 -> 1, mcsim_leaf == 52 -> 1, mcsim_leaf == 53 -> 1, mcsim_leaf == 54 -> 1, mcsim_leaf == 55 -> 1, mcsim_leaf == 56 -> 1, mcsim_leaf == 57 -> 1, mcsim_leaf == 58 -> 1, mcsim_leaf == 59 -> 1, mcsim_leaf == 60 -> 1, mcsim_leaf == 61 -> 1, mcsim_leaf == 62 -> 1, mcsim_leaf == 63 -> 1, mcsim_leaf == 64 -> 1, mcsim_leaf == 65 -> 1, mcsim_leaf == 66 -> 1, mcsim_leaf == 67 -> 1, mcsim_leaf == 68 -> 1, mcsim_leaf == 69 -> 1, mcsim_leaf == 70 -> 1, mcsim_leaf == 71 -> 1, mcsim_leaf == 72 -> 1, mcsim_leaf == 73 -> 1, mcsim_leaf == 74 -> 1, mcsim_leaf == 75 -> 1, mcsim_leaf == 76 -> 1, mcsim_leaf == 77 -> 1, mcsim_leaf == 78 -> 1, mcsim_leaf == 79 -> 1, mcsim_leaf == 80 -> 1, mcsim_leaf == 81 -> 1, mcsim_leaf == 82 -> 1, mcsim_leaf == 83 -> 1, mcsim_leaf == 84 -> 1, mcsim_leaf == 85 -> 1, mcsim_leaf == 86 -> 1, mcsim_leaf == 87 -> mcsim_site_V_1_6_1, mcsim_leaf == 88 -> mcsim_site_V_1_6_2, mcsim_leaf == 89 -> mcsim_site_V_1_6_3, mcsim_leaf == 90 -> mcsim_site_V_1_6_4, mcsim_leaf == 91 -> mcsim_site_V_1_6_5, mcsim_leaf == 92 -> mcsim_site_V_1_6_6, mcsim_leaf == 93 -> mcsim_site_V_1_6_7, mcsim_leaf == 94 -> mcsim_site_V_1_6_8, mcsim_leaf == 95 -> mcsim_site_V_1_6_9, mcsim_leaf == 96 -> mcsim_site_V_1_6_10, mcsim_leaf == 97 -> mcsim_site_V_1_6_11, mcsim_leaf == 98 -> mcsim_site_V_1_6_12, mcsim_leaf == 99 -> mcsim_site_V_1_6_13, mcsim_leaf == 100 -> mcsim_site_V_1_6_14, mcsim_leaf == 101 -> mcsim_site_V_1_6_15, mcsim_leaf == 102 -> mcsim_site_V_1_6_16, mcsim_leaf == 103 -> mcsim_site_V_1_6_17, mcsim_leaf == 104 -> mcsim_site_V_1_6_18, mcsim_leaf == 105 -> mcsim_site_V_1_6_19, mcsim_leaf == 106 -> mcsim_site_V_1_6_20, mcsim_leaf == 107 -> mcsim_site_V_1_6_21, mcsim_leaf == 108 -> mcsim_site_V_1_6_22, mcsim_leaf == 109 -> mcsim_site_V_1_6_23, mcsim_leaf == 110 -> mcsim_site_V_1_6_24, mcsim_leaf == 111 -> mcsim_site_V_1_6_25, mcsim_leaf == 112 -> mcsim_site_V_1_6_26, mcsim_leaf == 113 -> mcsim_site_V_1_6_27, mcsim_leaf == 114 -> mcsim_site_V_1_6_28, mcsim_leaf == 115 -> mcsim_site_V_1_6_29, mcsim_leaf == 116 -> mcsim_site_V_1_6_30, mcsim_leaf == 117 -> mcsim_site_V_1_6_31, mcsim_leaf == 118 -> mcsim_site_V_1_6_32, mcsim_leaf == 119 -> mcsim_site_V_1_6_33, mcsim_leaf == 120 -> mcsim_site_V_1_6_34, mcsim_leaf == 121 -> mcsim_site_V_1_6_35, mcsim_leaf == 122 -> mcsim_site_V_1_6_36, mcsim_leaf == 123 -> mcsim_site_V_1_6_37, mcsim_leaf == 124 -> mcsim_site_V_1_6_38, mcsim_leaf == 125 -> mcsim_site_V_1_6_39, mcsim_leaf == 126 -> mcsim_site_V_1_6_40, mcsim_leaf == 127 -> mcsim_site_V_1_6_41, mcsim_leaf == 128 -> mcsim_site_V_1_7_1, mcsim_leaf == 129 -> mcsim_site_V_1_7_2, mcsim_leaf == 130 -> mcsim_site_V_1_7_3, mcsim_leaf == 131 -> mcsim_site_V_1_7_4, mcsim_leaf == 132 -> mcsim_site_V_1_7_5, mcsim_leaf == 133 -> mcsim_site_V_1_7_6, mcsim_leaf == 134 -> mcsim_site_V_1_7_7, mcsim_leaf == 135 -> mcsim_site_V_1_7_8, mcsim_leaf == 136 -> mcsim_site_V_1_7_9, mcsim_leaf == 137 -> mcsim_site_V_1_7_10, mcsim_leaf == 138 -> mcsim_site_V_1_7_11, mcsim_leaf == 139 -> mcsim_site_V_1_7_12, mcsim_leaf == 140 -> mcsim_site_V_1_7_13, mcsim_leaf == 141 -> mcsim_site_V_1_7_14, mcsim_leaf == 142 -> mcsim_site_V_1_7_15, mcsim_leaf == 143 -> mcsim_site_V_1_7_16, mcsim_leaf == 144 -> mcsim_site_V_1_7_17, mcsim_leaf == 145 -> mcsim_site_V_1_7_18, mcsim_leaf == 146 -> mcsim_site_V_1_7_19, mcsim_leaf == 147 -> mcsim_site_V_1_7_20, mcsim_leaf == 148 -> mcsim_site_V_1_7_21, otherwise -> mcsim_site_V_1_7_22)
+  param y_S = select (mcsim_leaf == 0 -> mcsim_site_y_S_1_1_1, mcsim_leaf == 1 -> mcsim_site_y_S_1_1_2, mcsim_leaf == 2 -> mcsim_site_y_S_1_1_3, mcsim_leaf == 3 -> mcsim_site_y_S_1_1_4, mcsim_leaf == 4 -> mcsim_site_y_S_1_1_5, mcsim_leaf == 5 -> mcsim_site_y_S_1_1_6, mcsim_leaf == 6 -> mcsim_site_y_S_1_1_7, mcsim_leaf == 7 -> mcsim_site_y_S_1_1_8, mcsim_leaf == 8 -> mcsim_site_y_S_1_1_9, mcsim_leaf == 9 -> mcsim_site_y_S_1_1_10, mcsim_leaf == 10 -> mcsim_site_y_S_1_1_11, mcsim_leaf == 11 -> mcsim_site_y_S_1_1_12, mcsim_leaf == 12 -> mcsim_site_y_S_1_1_13, mcsim_leaf == 13 -> mcsim_site_y_S_1_1_14, mcsim_leaf == 14 -> mcsim_site_y_S_1_1_15, mcsim_leaf == 15 -> mcsim_site_y_S_1_1_16, mcsim_leaf == 16 -> mcsim_site_y_S_1_1_17, mcsim_leaf == 17 -> mcsim_site_y_S_1_1_18, mcsim_leaf == 18 -> mcsim_site_y_S_1_1_19, mcsim_leaf == 19 -> mcsim_site_y_S_1_1_20, mcsim_leaf == 20 -> mcsim_site_y_S_1_2_1, mcsim_leaf == 21 -> mcsim_site_y_S_1_2_2, mcsim_leaf == 22 -> mcsim_site_y_S_1_2_3, mcsim_leaf == 23 -> mcsim_site_y_S_1_2_4, mcsim_leaf == 24 -> mcsim_site_y_S_1_2_5, mcsim_leaf == 25 -> mcsim_site_y_S_1_2_6, mcsim_leaf == 26 -> mcsim_site_y_S_1_2_7, mcsim_leaf == 27 -> mcsim_site_y_S_1_2_8, mcsim_leaf == 28 -> mcsim_site_y_S_1_2_9, mcsim_leaf == 29 -> mcsim_site_y_S_1_2_10, mcsim_leaf == 30 -> mcsim_site_y_S_1_2_11, mcsim_leaf == 31 -> mcsim_site_y_S_1_2_12, mcsim_leaf == 32 -> mcsim_site_y_S_1_2_13, mcsim_leaf == 33 -> mcsim_site_y_S_1_2_14, mcsim_leaf == 34 -> mcsim_site_y_S_1_2_15, mcsim_leaf == 35 -> mcsim_site_y_S_1_3_1, mcsim_leaf == 36 -> mcsim_site_y_S_1_3_2, mcsim_leaf == 37 -> mcsim_site_y_S_1_3_3, mcsim_leaf == 38 -> mcsim_site_y_S_1_3_4, mcsim_leaf == 39 -> mcsim_site_y_S_1_3_5, mcsim_leaf == 40 -> mcsim_site_y_S_1_3_6, mcsim_leaf == 41 -> mcsim_site_y_S_1_3_7, mcsim_leaf == 42 -> mcsim_site_y_S_1_3_8, mcsim_leaf == 43 -> mcsim_site_y_S_1_3_9, mcsim_leaf == 44 -> mcsim_site_y_S_1_3_10, mcsim_leaf == 45 -> mcsim_site_y_S_1_3_11, mcsim_leaf == 46 -> mcsim_site_y_S_1_3_12, mcsim_leaf == 47 -> mcsim_site_y_S_1_3_13, mcsim_leaf == 48 -> mcsim_site_y_S_1_3_14, mcsim_leaf == 49 -> mcsim_site_y_S_1_4_1, mcsim_leaf == 50 -> mcsim_site_y_S_1_4_2, mcsim_leaf == 51 -> mcsim_site_y_S_1_4_3, mcsim_leaf == 52 -> mcsim_site_y_S_1_4_4, mcsim_leaf == 53 -> mcsim_site_y_S_1_4_5, mcsim_leaf == 54 -> mcsim_site_y_S_1_4_6, mcsim_leaf == 55 -> mcsim_site_y_S_1_4_7, mcsim_leaf == 56 -> mcsim_site_y_S_1_4_8, mcsim_leaf == 57 -> mcsim_site_y_S_1_4_9, mcsim_leaf == 58 -> mcsim_site_y_S_1_4_10, mcsim_leaf == 59 -> mcsim_site_y_S_1_4_11, mcsim_leaf == 60 -> mcsim_site_y_S_1_4_12, mcsim_leaf == 61 -> mcsim_site_y_S_1_4_13, mcsim_leaf == 62 -> mcsim_site_y_S_1_4_14, mcsim_leaf == 63 -> mcsim_site_y_S_1_4_15, mcsim_leaf == 64 -> mcsim_site_y_S_1_4_16, mcsim_leaf == 65 -> mcsim_site_y_S_1_4_17, mcsim_leaf == 66 -> mcsim_site_y_S_1_4_18, mcsim_leaf == 67 -> mcsim_site_y_S_1_4_19, mcsim_leaf == 68 -> mcsim_site_y_S_1_4_20, mcsim_leaf == 69 -> mcsim_site_y_S_1_4_21, mcsim_leaf == 70 -> mcsim_site_y_S_1_4_22, mcsim_leaf == 71 -> mcsim_site_y_S_1_4_23, mcsim_leaf == 72 -> mcsim_site_y_S_1_4_24, mcsim_leaf == 73 -> mcsim_site_y_S_1_4_25, mcsim_leaf == 74 -> mcsim_site_y_S_1_5_1, mcsim_leaf == 75 -> mcsim_site_y_S_1_5_2, mcsim_leaf == 76 -> mcsim_site_y_S_1_5_3, mcsim_leaf == 77 -> mcsim_site_y_S_1_5_4, mcsim_leaf == 78 -> mcsim_site_y_S_1_5_5, mcsim_leaf == 79 -> mcsim_site_y_S_1_5_6, mcsim_leaf == 80 -> mcsim_site_y_S_1_5_7, mcsim_leaf == 81 -> mcsim_site_y_S_1_5_8, mcsim_leaf == 82 -> mcsim_site_y_S_1_5_9, mcsim_leaf == 83 -> mcsim_site_y_S_1_5_10, mcsim_leaf == 84 -> mcsim_site_y_S_1_5_11, mcsim_leaf == 85 -> mcsim_site_y_S_1_5_12, mcsim_leaf == 86 -> mcsim_site_y_S_1_5_13, mcsim_leaf == 87 -> mcsim_site_y_S_1_6_1, mcsim_leaf == 88 -> mcsim_site_y_S_1_6_2, mcsim_leaf == 89 -> mcsim_site_y_S_1_6_3, mcsim_leaf == 90 -> mcsim_site_y_S_1_6_4, mcsim_leaf == 91 -> mcsim_site_y_S_1_6_5, mcsim_leaf == 92 -> mcsim_site_y_S_1_6_6, mcsim_leaf == 93 -> mcsim_site_y_S_1_6_7, mcsim_leaf == 94 -> mcsim_site_y_S_1_6_8, mcsim_leaf == 95 -> mcsim_site_y_S_1_6_9, mcsim_leaf == 96 -> mcsim_site_y_S_1_6_10, mcsim_leaf == 97 -> mcsim_site_y_S_1_6_11, mcsim_leaf == 98 -> mcsim_site_y_S_1_6_12, mcsim_leaf == 99 -> mcsim_site_y_S_1_6_13, mcsim_leaf == 100 -> mcsim_site_y_S_1_6_14, mcsim_leaf == 101 -> mcsim_site_y_S_1_6_15, mcsim_leaf == 102 -> mcsim_site_y_S_1_6_16, mcsim_leaf == 103 -> mcsim_site_y_S_1_6_17, mcsim_leaf == 104 -> mcsim_site_y_S_1_6_18, mcsim_leaf == 105 -> mcsim_site_y_S_1_6_19, mcsim_leaf == 106 -> mcsim_site_y_S_1_6_20, mcsim_leaf == 107 -> mcsim_site_y_S_1_6_21, mcsim_leaf == 108 -> mcsim_site_y_S_1_6_22, mcsim_leaf == 109 -> mcsim_site_y_S_1_6_23, mcsim_leaf == 110 -> mcsim_site_y_S_1_6_24, mcsim_leaf == 111 -> mcsim_site_y_S_1_6_25, mcsim_leaf == 112 -> mcsim_site_y_S_1_6_26, mcsim_leaf == 113 -> mcsim_site_y_S_1_6_27, mcsim_leaf == 114 -> mcsim_site_y_S_1_6_28, mcsim_leaf == 115 -> mcsim_site_y_S_1_6_29, mcsim_leaf == 116 -> mcsim_site_y_S_1_6_30, mcsim_leaf == 117 -> mcsim_site_y_S_1_6_31, mcsim_leaf == 118 -> mcsim_site_y_S_1_6_32, mcsim_leaf == 119 -> mcsim_site_y_S_1_6_33, mcsim_leaf == 120 -> mcsim_site_y_S_1_6_34, mcsim_leaf == 121 -> mcsim_site_y_S_1_6_35, mcsim_leaf == 122 -> mcsim_site_y_S_1_6_36, mcsim_leaf == 123 -> mcsim_site_y_S_1_6_37, mcsim_leaf == 124 -> mcsim_site_y_S_1_6_38, mcsim_leaf == 125 -> mcsim_site_y_S_1_6_39, mcsim_leaf == 126 -> mcsim_site_y_S_1_6_40, mcsim_leaf == 127 -> mcsim_site_y_S_1_6_41, mcsim_leaf == 128 -> mcsim_site_y_S_1_7_1, mcsim_leaf == 129 -> mcsim_site_y_S_1_7_2, mcsim_leaf == 130 -> mcsim_site_y_S_1_7_3, mcsim_leaf == 131 -> mcsim_site_y_S_1_7_4, mcsim_leaf == 132 -> mcsim_site_y_S_1_7_5, mcsim_leaf == 133 -> mcsim_site_y_S_1_7_6, mcsim_leaf == 134 -> mcsim_site_y_S_1_7_7, mcsim_leaf == 135 -> mcsim_site_y_S_1_7_8, mcsim_leaf == 136 -> mcsim_site_y_S_1_7_9, mcsim_leaf == 137 -> mcsim_site_y_S_1_7_10, mcsim_leaf == 138 -> mcsim_site_y_S_1_7_11, mcsim_leaf == 139 -> mcsim_site_y_S_1_7_12, mcsim_leaf == 140 -> mcsim_site_y_S_1_7_13, mcsim_leaf == 141 -> mcsim_site_y_S_1_7_14, mcsim_leaf == 142 -> mcsim_site_y_S_1_7_15, mcsim_leaf == 143 -> mcsim_site_y_S_1_7_16, mcsim_leaf == 144 -> mcsim_site_y_S_1_7_17, mcsim_leaf == 145 -> mcsim_site_y_S_1_7_18, mcsim_leaf == 146 -> mcsim_site_y_S_1_7_19, mcsim_leaf == 147 -> mcsim_site_y_S_1_7_20, mcsim_leaf == 148 -> mcsim_site_y_S_1_7_21, otherwise -> mcsim_site_y_S_1_7_22)
+  param M_yS = mcsim_site_M_yS_1
+  param S2_yS = 1
+  param theta2 = mcsim_site_theta2_1
+  param theta3 = mcsim_site_theta3_1
+  param theta12 = mcsim_site_theta12_1
+  param theta13 = mcsim_site_theta13_1
+  param theta23 = mcsim_site_theta23_1
+  param theta123 = mcsim_site_theta123_1
+  param mcsim_leaf = 0
+  param mcsim_site_M_yS_1 = 1
+  param mcsim_site_theta2_1 = 1
+  param mcsim_site_theta3_1 = 1
+  param mcsim_site_theta12_1 = 1
+  param mcsim_site_theta13_1 = 1
+  param mcsim_site_theta23_1 = 1
+  param mcsim_site_theta123_1 = 1
+  param mcsim_site_y_S_1_1_1 = 1
+  param mcsim_site_y_S_1_1_2 = 1
+  param mcsim_site_y_S_1_1_3 = 1
+  param mcsim_site_y_S_1_1_4 = 1
+  param mcsim_site_y_S_1_1_5 = 1
+  param mcsim_site_y_S_1_1_6 = 1
+  param mcsim_site_y_S_1_1_7 = 1
+  param mcsim_site_y_S_1_1_8 = 1
+  param mcsim_site_y_S_1_1_9 = 1
+  param mcsim_site_y_S_1_1_10 = 1
+  param mcsim_site_y_S_1_1_11 = 1
+  param mcsim_site_y_S_1_1_12 = 1
+  param mcsim_site_y_S_1_1_13 = 1
+  param mcsim_site_y_S_1_1_14 = 1
+  param mcsim_site_y_S_1_1_15 = 1
+  param mcsim_site_y_S_1_1_16 = 1
+  param mcsim_site_y_S_1_1_17 = 1
+  param mcsim_site_y_S_1_1_18 = 1
+  param mcsim_site_y_S_1_1_19 = 1
+  param mcsim_site_y_S_1_1_20 = 1
+  param mcsim_site_y_S_1_2_1 = 1
+  param mcsim_site_y_S_1_2_2 = 1
+  param mcsim_site_y_S_1_2_3 = 1
+  param mcsim_site_y_S_1_2_4 = 1
+  param mcsim_site_y_S_1_2_5 = 1
+  param mcsim_site_y_S_1_2_6 = 1
+  param mcsim_site_y_S_1_2_7 = 1
+  param mcsim_site_y_S_1_2_8 = 1
+  param mcsim_site_y_S_1_2_9 = 1
+  param mcsim_site_y_S_1_2_10 = 1
+  param mcsim_site_y_S_1_2_11 = 1
+  param mcsim_site_y_S_1_2_12 = 1
+  param mcsim_site_y_S_1_2_13 = 1
+  param mcsim_site_y_S_1_2_14 = 1
+  param mcsim_site_y_S_1_2_15 = 1
+  param mcsim_site_y_S_1_3_1 = 1
+  param mcsim_site_y_S_1_3_2 = 1
+  param mcsim_site_y_S_1_3_3 = 1
+  param mcsim_site_y_S_1_3_4 = 1
+  param mcsim_site_y_S_1_3_5 = 1
+  param mcsim_site_y_S_1_3_6 = 1
+  param mcsim_site_y_S_1_3_7 = 1
+  param mcsim_site_y_S_1_3_8 = 1
+  param mcsim_site_y_S_1_3_9 = 1
+  param mcsim_site_y_S_1_3_10 = 1
+  param mcsim_site_y_S_1_3_11 = 1
+  param mcsim_site_y_S_1_3_12 = 1
+  param mcsim_site_y_S_1_3_13 = 1
+  param mcsim_site_y_S_1_3_14 = 1
+  param mcsim_site_y_S_1_4_1 = 1
+  param mcsim_site_U_1_4_1 = 1
+  param mcsim_site_y_S_1_4_2 = 1
+  param mcsim_site_U_1_4_2 = 1
+  param mcsim_site_y_S_1_4_3 = 1
+  param mcsim_site_U_1_4_3 = 1
+  param mcsim_site_y_S_1_4_4 = 1
+  param mcsim_site_U_1_4_4 = 1
+  param mcsim_site_y_S_1_4_5 = 1
+  param mcsim_site_U_1_4_5 = 1
+  param mcsim_site_y_S_1_4_6 = 1
+  param mcsim_site_U_1_4_6 = 1
+  param mcsim_site_y_S_1_4_7 = 1
+  param mcsim_site_U_1_4_7 = 1
+  param mcsim_site_y_S_1_4_8 = 1
+  param mcsim_site_U_1_4_8 = 1
+  param mcsim_site_y_S_1_4_9 = 1
+  param mcsim_site_U_1_4_9 = 1
+  param mcsim_site_y_S_1_4_10 = 1
+  param mcsim_site_U_1_4_10 = 1
+  param mcsim_site_y_S_1_4_11 = 1
+  param mcsim_site_U_1_4_11 = 1
+  param mcsim_site_y_S_1_4_12 = 1
+  param mcsim_site_U_1_4_12 = 1
+  param mcsim_site_y_S_1_4_13 = 1
+  param mcsim_site_U_1_4_13 = 1
+  param mcsim_site_y_S_1_4_14 = 1
+  param mcsim_site_U_1_4_14 = 1
+  param mcsim_site_y_S_1_4_15 = 1
+  param mcsim_site_U_1_4_15 = 1
+  param mcsim_site_y_S_1_4_16 = 1
+  param mcsim_site_U_1_4_16 = 1
+  param mcsim_site_y_S_1_4_17 = 1
+  param mcsim_site_U_1_4_17 = 1
+  param mcsim_site_y_S_1_4_18 = 1
+  param mcsim_site_U_1_4_18 = 1
+  param mcsim_site_y_S_1_4_19 = 1
+  param mcsim_site_U_1_4_19 = 1
+  param mcsim_site_y_S_1_4_20 = 1
+  param mcsim_site_U_1_4_20 = 1
+  param mcsim_site_y_S_1_4_21 = 1
+  param mcsim_site_U_1_4_21 = 1
+  param mcsim_site_y_S_1_4_22 = 1
+  param mcsim_site_U_1_4_22 = 1
+  param mcsim_site_y_S_1_4_23 = 1
+  param mcsim_site_U_1_4_23 = 1
+  param mcsim_site_y_S_1_4_24 = 1
+  param mcsim_site_U_1_4_24 = 1
+  param mcsim_site_y_S_1_4_25 = 1
+  param mcsim_site_U_1_4_25 = 1
+  param mcsim_site_y_S_1_5_1 = 1
+  param mcsim_site_U_1_5_1 = 1
+  param mcsim_site_y_S_1_5_2 = 1
+  param mcsim_site_U_1_5_2 = 1
+  param mcsim_site_y_S_1_5_3 = 1
+  param mcsim_site_U_1_5_3 = 1
+  param mcsim_site_y_S_1_5_4 = 1
+  param mcsim_site_U_1_5_4 = 1
+  param mcsim_site_y_S_1_5_5 = 1
+  param mcsim_site_U_1_5_5 = 1
+  param mcsim_site_y_S_1_5_6 = 1
+  param mcsim_site_U_1_5_6 = 1
+  param mcsim_site_y_S_1_5_7 = 1
+  param mcsim_site_U_1_5_7 = 1
+  param mcsim_site_y_S_1_5_8 = 1
+  param mcsim_site_U_1_5_8 = 1
+  param mcsim_site_y_S_1_5_9 = 1
+  param mcsim_site_U_1_5_9 = 1
+  param mcsim_site_y_S_1_5_10 = 1
+  param mcsim_site_U_1_5_10 = 1
+  param mcsim_site_y_S_1_5_11 = 1
+  param mcsim_site_U_1_5_11 = 1
+  param mcsim_site_y_S_1_5_12 = 1
+  param mcsim_site_U_1_5_12 = 1
+  param mcsim_site_y_S_1_5_13 = 1
+  param mcsim_site_U_1_5_13 = 1
+  param mcsim_site_y_S_1_6_1 = 1
+  param mcsim_site_V_1_6_1 = 1
+  param mcsim_site_y_S_1_6_2 = 1
+  param mcsim_site_V_1_6_2 = 1
+  param mcsim_site_y_S_1_6_3 = 1
+  param mcsim_site_V_1_6_3 = 1
+  param mcsim_site_y_S_1_6_4 = 1
+  param mcsim_site_V_1_6_4 = 1
+  param mcsim_site_y_S_1_6_5 = 1
+  param mcsim_site_V_1_6_5 = 1
+  param mcsim_site_y_S_1_6_6 = 1
+  param mcsim_site_V_1_6_6 = 1
+  param mcsim_site_y_S_1_6_7 = 1
+  param mcsim_site_V_1_6_7 = 1
+  param mcsim_site_y_S_1_6_8 = 1
+  param mcsim_site_V_1_6_8 = 1
+  param mcsim_site_y_S_1_6_9 = 1
+  param mcsim_site_V_1_6_9 = 1
+  param mcsim_site_y_S_1_6_10 = 1
+  param mcsim_site_V_1_6_10 = 1
+  param mcsim_site_y_S_1_6_11 = 1
+  param mcsim_site_V_1_6_11 = 1
+  param mcsim_site_y_S_1_6_12 = 1
+  param mcsim_site_V_1_6_12 = 1
+  param mcsim_site_y_S_1_6_13 = 1
+  param mcsim_site_V_1_6_13 = 1
+  param mcsim_site_y_S_1_6_14 = 1
+  param mcsim_site_V_1_6_14 = 1
+  param mcsim_site_y_S_1_6_15 = 1
+  param mcsim_site_V_1_6_15 = 1
+  param mcsim_site_y_S_1_6_16 = 1
+  param mcsim_site_V_1_6_16 = 1
+  param mcsim_site_y_S_1_6_17 = 1
+  param mcsim_site_V_1_6_17 = 1
+  param mcsim_site_y_S_1_6_18 = 1
+  param mcsim_site_V_1_6_18 = 1
+  param mcsim_site_y_S_1_6_19 = 1
+  param mcsim_site_V_1_6_19 = 1
+  param mcsim_site_y_S_1_6_20 = 1
+  param mcsim_site_V_1_6_20 = 1
+  param mcsim_site_y_S_1_6_21 = 1
+  param mcsim_site_V_1_6_21 = 1
+  param mcsim_site_y_S_1_6_22 = 1
+  param mcsim_site_V_1_6_22 = 1
+  param mcsim_site_y_S_1_6_23 = 1
+  param mcsim_site_V_1_6_23 = 1
+  param mcsim_site_y_S_1_6_24 = 1
+  param mcsim_site_V_1_6_24 = 1
+  param mcsim_site_y_S_1_6_25 = 1
+  param mcsim_site_V_1_6_25 = 1
+  param mcsim_site_y_S_1_6_26 = 1
+  param mcsim_site_V_1_6_26 = 1
+  param mcsim_site_y_S_1_6_27 = 1
+  param mcsim_site_V_1_6_27 = 1
+  param mcsim_site_y_S_1_6_28 = 1
+  param mcsim_site_V_1_6_28 = 1
+  param mcsim_site_y_S_1_6_29 = 1
+  param mcsim_site_V_1_6_29 = 1
+  param mcsim_site_y_S_1_6_30 = 1
+  param mcsim_site_V_1_6_30 = 1
+  param mcsim_site_y_S_1_6_31 = 1
+  param mcsim_site_V_1_6_31 = 1
+  param mcsim_site_y_S_1_6_32 = 1
+  param mcsim_site_V_1_6_32 = 1
+  param mcsim_site_y_S_1_6_33 = 1
+  param mcsim_site_V_1_6_33 = 1
+  param mcsim_site_y_S_1_6_34 = 1
+  param mcsim_site_V_1_6_34 = 1
+  param mcsim_site_y_S_1_6_35 = 1
+  param mcsim_site_V_1_6_35 = 1
+  param mcsim_site_y_S_1_6_36 = 1
+  param mcsim_site_V_1_6_36 = 1
+  param mcsim_site_y_S_1_6_37 = 1
+  param mcsim_site_V_1_6_37 = 1
+  param mcsim_site_y_S_1_6_38 = 1
+  param mcsim_site_V_1_6_38 = 1
+  param mcsim_site_y_S_1_6_39 = 1
+  param mcsim_site_V_1_6_39 = 1
+  param mcsim_site_y_S_1_6_40 = 1
+  param mcsim_site_V_1_6_40 = 1
+  param mcsim_site_y_S_1_6_41 = 1
+  param mcsim_site_V_1_6_41 = 1
+  param mcsim_site_y_S_1_7_1 = 1
+  param mcsim_site_U_1_7_1 = 1
+  param mcsim_site_V_1_7_1 = 1
+  param mcsim_site_y_S_1_7_2 = 1
+  param mcsim_site_U_1_7_2 = 1
+  param mcsim_site_V_1_7_2 = 1
+  param mcsim_site_y_S_1_7_3 = 1
+  param mcsim_site_U_1_7_3 = 1
+  param mcsim_site_V_1_7_3 = 1
+  param mcsim_site_y_S_1_7_4 = 1
+  param mcsim_site_U_1_7_4 = 1
+  param mcsim_site_V_1_7_4 = 1
+  param mcsim_site_y_S_1_7_5 = 1
+  param mcsim_site_U_1_7_5 = 1
+  param mcsim_site_V_1_7_5 = 1
+  param mcsim_site_y_S_1_7_6 = 1
+  param mcsim_site_U_1_7_6 = 1
+  param mcsim_site_V_1_7_6 = 1
+  param mcsim_site_y_S_1_7_7 = 1
+  param mcsim_site_U_1_7_7 = 1
+  param mcsim_site_V_1_7_7 = 1
+  param mcsim_site_y_S_1_7_8 = 1
+  param mcsim_site_U_1_7_8 = 1
+  param mcsim_site_V_1_7_8 = 1
+  param mcsim_site_y_S_1_7_9 = 1
+  param mcsim_site_U_1_7_9 = 1
+  param mcsim_site_V_1_7_9 = 1
+  param mcsim_site_y_S_1_7_10 = 1
+  param mcsim_site_U_1_7_10 = 1
+  param mcsim_site_V_1_7_10 = 1
+  param mcsim_site_y_S_1_7_11 = 1
+  param mcsim_site_U_1_7_11 = 1
+  param mcsim_site_V_1_7_11 = 1
+  param mcsim_site_y_S_1_7_12 = 1
+  param mcsim_site_U_1_7_12 = 1
+  param mcsim_site_V_1_7_12 = 1
+  param mcsim_site_y_S_1_7_13 = 1
+  param mcsim_site_U_1_7_13 = 1
+  param mcsim_site_V_1_7_13 = 1
+  param mcsim_site_y_S_1_7_14 = 1
+  param mcsim_site_U_1_7_14 = 1
+  param mcsim_site_V_1_7_14 = 1
+  param mcsim_site_y_S_1_7_15 = 1
+  param mcsim_site_U_1_7_15 = 1
+  param mcsim_site_V_1_7_15 = 1
+  param mcsim_site_y_S_1_7_16 = 1
+  param mcsim_site_U_1_7_16 = 1
+  param mcsim_site_V_1_7_16 = 1
+  param mcsim_site_y_S_1_7_17 = 1
+  param mcsim_site_U_1_7_17 = 1
+  param mcsim_site_V_1_7_17 = 1
+  param mcsim_site_y_S_1_7_18 = 1
+  param mcsim_site_U_1_7_18 = 1
+  param mcsim_site_V_1_7_18 = 1
+  param mcsim_site_y_S_1_7_19 = 1
+  param mcsim_site_U_1_7_19 = 1
+  param mcsim_site_V_1_7_19 = 1
+  param mcsim_site_y_S_1_7_20 = 1
+  param mcsim_site_U_1_7_20 = 1
+  param mcsim_site_V_1_7_20 = 1
+  param mcsim_site_y_S_1_7_21 = 1
+  param mcsim_site_U_1_7_21 = 1
+  param mcsim_site_V_1_7_21 = 1
+  param mcsim_site_y_S_1_7_22 = 1
+  param mcsim_site_U_1_7_22 = 1
+  param mcsim_site_V_1_7_22 = 1
+  let U_out1 = y_S
+  let V_out2 = y_S / theta2
+  let W_out3 = y_S / theta3
+  let U_out12 = U
+  let tmp1 = (y_S - U) / (theta2 + theta12 * U)
+  let V_out12 = (select(tmp1 > 0 -> tmp1, otherwise -> 1E-30))
+  let U_out13 = U
+  let tmp2 = (y_S - U) / (theta3 + theta13 * U)
+  let W_out13 = (select(tmp2 > 0 -> tmp2, otherwise -> 1E-30))
+  let V_out23 = V
+  let tmp3 = (y_S - theta2 * V) / (theta3 + theta23 * V)
+  let W_out23 = (select(tmp3 > 0 -> tmp3, otherwise -> 1E-30))
+  let U_out123 = U
+  let V_out123 = V
+  let tmp4 = (y_S - U - theta2 * V - theta12 * U * V) / (theta3 + theta13 * U + theta23 * V + theta123 * U * V)
+  let W_out123 = (select(tmp4 > 0 -> tmp4, otherwise -> 1E-30))
+  let mcsim_variance_U_out1 = 0.0064
+  let mcsim_variance_V_out2 = 0.0064
+  let mcsim_variance_W_out3 = 0.0064
+  let mcsim_variance_U_out12 = 0.0064
+  let mcsim_variance_V_out12 = 0.0064
+  let mcsim_variance_U_out13 = 0.0064
+  let mcsim_variance_W_out13 = 0.0064
+  let mcsim_variance_V_out23 = 0.0064
+  let mcsim_variance_W_out23 = 0.0064
+  let mcsim_variance_U_out123 = 0.0064
+  let mcsim_variance_V_out123 = 0.0064
+  let mcsim_variance_W_out123 = 0.0064
+  output U_out1
+  output V_out2
+  output W_out3
+  output U_out12
+  output V_out12
+  output U_out13
+  output W_out13
+  output V_out23
+  output W_out23
+  output U_out123
+  output V_out123
+  output W_out123
+  output mcsim_variance_U_out1
+  output mcsim_variance_V_out2
+  output mcsim_variance_W_out3
+  output mcsim_variance_U_out12
+  output mcsim_variance_V_out12
+  output mcsim_variance_U_out13
+  output mcsim_variance_W_out13
+  output mcsim_variance_V_out23
+  output mcsim_variance_W_out23
+  output mcsim_variance_U_out123
+  output mcsim_variance_V_out123
+  output mcsim_variance_W_out123
+}
+
+scenario MCSim_err_in_var_Trajectory for MCSim_err_in_var {
+  times = [h](1)
+  report U_out1, V_out2, W_out3, U_out12, V_out12, U_out13, W_out13, V_out23, W_out23, U_out123, V_out123, W_out123, mcsim_variance_U_out1, mcsim_variance_V_out2, mcsim_variance_W_out3, mcsim_variance_U_out12, mcsim_variance_V_out12, mcsim_variance_U_out13, mcsim_variance_W_out13, mcsim_variance_V_out23, mcsim_variance_W_out23, mcsim_variance_U_out123, mcsim_variance_V_out123, mcsim_variance_W_out123
+  integration = scipy(
+    method = LSODA,
+    rtol = 1e-05,
+    atol = 1e-07
+  )
+}
+
+estimation MCSim_err_in_var_Hierarchical for MCSim_err_in_var {
+  data {
+    source "MCSim_err_in_var_mcmc_data_U_out1.csv" {
+      time = "time_h" [h]
+      observe U_out1 = "U_out1" [unitless]
+      id mcsim_joint = "mcsim_joint"
+      id individual = "individual"
+    }
+    source "MCSim_err_in_var_mcmc_data_V_out2.csv" {
+      time = "time_h" [h]
+      observe V_out2 = "V_out2" [unitless]
+      id mcsim_joint = "mcsim_joint"
+      id individual = "individual"
+    }
+    source "MCSim_err_in_var_mcmc_data_W_out3.csv" {
+      time = "time_h" [h]
+      observe W_out3 = "W_out3" [unitless]
+      id mcsim_joint = "mcsim_joint"
+      id individual = "individual"
+    }
+    source "MCSim_err_in_var_mcmc_data_U_out12.csv" {
+      time = "time_h" [h]
+      observe U_out12 = "U_out12" [unitless]
+      id mcsim_joint = "mcsim_joint"
+      id individual = "individual"
+    }
+    source "MCSim_err_in_var_mcmc_data_V_out12.csv" {
+      time = "time_h" [h]
+      observe V_out12 = "V_out12" [unitless]
+      id mcsim_joint = "mcsim_joint"
+      id individual = "individual"
+    }
+    source "MCSim_err_in_var_mcmc_data_U_out13.csv" {
+      time = "time_h" [h]
+      observe U_out13 = "U_out13" [unitless]
+      id mcsim_joint = "mcsim_joint"
+      id individual = "individual"
+    }
+    source "MCSim_err_in_var_mcmc_data_W_out13.csv" {
+      time = "time_h" [h]
+      observe W_out13 = "W_out13" [unitless]
+      id mcsim_joint = "mcsim_joint"
+      id individual = "individual"
+    }
+    source "MCSim_err_in_var_mcmc_data_V_out23.csv" {
+      time = "time_h" [h]
+      observe V_out23 = "V_out23" [unitless]
+      id mcsim_joint = "mcsim_joint"
+      id individual = "individual"
+    }
+    source "MCSim_err_in_var_mcmc_data_W_out23.csv" {
+      time = "time_h" [h]
+      observe W_out23 = "W_out23" [unitless]
+      id mcsim_joint = "mcsim_joint"
+      id individual = "individual"
+    }
+    source "MCSim_err_in_var_mcmc_data_U_out123.csv" {
+      time = "time_h" [h]
+      observe U_out123 = "U_out123" [unitless]
+      id mcsim_joint = "mcsim_joint"
+      id individual = "individual"
+    }
+    source "MCSim_err_in_var_mcmc_data_V_out123.csv" {
+      time = "time_h" [h]
+      observe V_out123 = "V_out123" [unitless]
+      id mcsim_joint = "mcsim_joint"
+      id individual = "individual"
+    }
+    source "MCSim_err_in_var_mcmc_data_W_out123.csv" {
+      time = "time_h" [h]
+      observe W_out123 = "W_out123" [unitless]
+      id mcsim_joint = "mcsim_joint"
+      id individual = "individual"
+    }
+  }
+  covariates {
+    mcsim_leaf = "covariate_mcsim_leaf"
+  }
+  hierarchical {
+    nested mcsim_groups = mcsim_joint -> individual
+    mcsim_site_M_yS_1 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 500, initial = 314.467)
+    }
+    mcsim_site_theta2_1 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 10, initial = 3.66176)
+    }
+    mcsim_site_theta3_1 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 10, initial = 4.10121)
+    }
+    mcsim_site_theta12_1 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = -10, upper = 10, initial = -6.29199)
+    }
+    mcsim_site_theta13_1 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = -10, upper = 10, initial = -5.96213)
+    }
+    mcsim_site_theta23_1 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = -10, upper = 10, initial = 1.01703)
+    }
+    mcsim_site_theta123_1 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = -10, upper = 10, initial = -5.54373)
+    }
+    mcsim_site_y_S_1_1_1 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 314.263)
+    }
+    mcsim_site_y_S_1_1_2 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 240.167)
+    }
+    mcsim_site_y_S_1_1_3 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 301.765)
+    }
+    mcsim_site_y_S_1_1_4 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 373.581)
+    }
+    mcsim_site_y_S_1_1_5 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 346.712)
+    }
+    mcsim_site_y_S_1_1_6 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 372.383)
+    }
+    mcsim_site_y_S_1_1_7 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 344.576)
+    }
+    mcsim_site_y_S_1_1_8 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 403.175)
+    }
+    mcsim_site_y_S_1_1_9 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 332.193)
+    }
+    mcsim_site_y_S_1_1_10 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 413.235)
+    }
+    mcsim_site_y_S_1_1_11 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 397.039)
+    }
+    mcsim_site_y_S_1_1_12 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 239.099)
+    }
+    mcsim_site_y_S_1_1_13 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 309.725)
+    }
+    mcsim_site_y_S_1_1_14 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 217.196)
+    }
+    mcsim_site_y_S_1_1_15 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 343.677)
+    }
+    mcsim_site_y_S_1_1_16 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 261.617)
+    }
+    mcsim_site_y_S_1_1_17 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 255.276)
+    }
+    mcsim_site_y_S_1_1_18 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 332.563)
+    }
+    mcsim_site_y_S_1_1_19 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 446.141)
+    }
+    mcsim_site_y_S_1_1_20 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 306.653)
+    }
+    mcsim_site_y_S_1_2_1 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 274.582)
+    }
+    mcsim_site_y_S_1_2_2 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 332.867)
+    }
+    mcsim_site_y_S_1_2_3 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 379.267)
+    }
+    mcsim_site_y_S_1_2_4 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 181.614)
+    }
+    mcsim_site_y_S_1_2_5 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 348.204)
+    }
+    mcsim_site_y_S_1_2_6 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 329.426)
+    }
+    mcsim_site_y_S_1_2_7 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 403.022)
+    }
+    mcsim_site_y_S_1_2_8 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 267.803)
+    }
+    mcsim_site_y_S_1_2_9 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 254.55)
+    }
+    mcsim_site_y_S_1_2_10 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 317.069)
+    }
+    mcsim_site_y_S_1_2_11 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 279.168)
+    }
+    mcsim_site_y_S_1_2_12 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 371.108)
+    }
+    mcsim_site_y_S_1_2_13 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 424.595)
+    }
+    mcsim_site_y_S_1_2_14 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 268.878)
+    }
+    mcsim_site_y_S_1_2_15 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 431.991)
+    }
+    mcsim_site_y_S_1_3_1 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 269.118)
+    }
+    mcsim_site_y_S_1_3_2 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 353.751)
+    }
+    mcsim_site_y_S_1_3_3 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 210.822)
+    }
+    mcsim_site_y_S_1_3_4 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 291.074)
+    }
+    mcsim_site_y_S_1_3_5 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 327.955)
+    }
+    mcsim_site_y_S_1_3_6 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 345.273)
+    }
+    mcsim_site_y_S_1_3_7 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 335.053)
+    }
+    mcsim_site_y_S_1_3_8 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 218.154)
+    }
+    mcsim_site_y_S_1_3_9 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 305.185)
+    }
+    mcsim_site_y_S_1_3_10 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 319.867)
+    }
+    mcsim_site_y_S_1_3_11 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 264.812)
+    }
+    mcsim_site_y_S_1_3_12 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 407.84)
+    }
+    mcsim_site_y_S_1_3_13 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 386.453)
+    }
+    mcsim_site_y_S_1_3_14 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 383.269)
+    }
+    mcsim_site_y_S_1_4_1 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 308.57)
+    }
+    mcsim_site_U_1_4_1 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = at(mcsim_site_y_S_1_4_1, mcsim_joint), initial = 187.75)
+    }
+    mcsim_site_y_S_1_4_2 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 374.898)
+    }
+    mcsim_site_U_1_4_2 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = at(mcsim_site_y_S_1_4_2, mcsim_joint), initial = 190.602)
+    }
+    mcsim_site_y_S_1_4_3 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 446.705)
+    }
+    mcsim_site_U_1_4_3 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = at(mcsim_site_y_S_1_4_3, mcsim_joint), initial = 257.138)
+    }
+    mcsim_site_y_S_1_4_4 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 360.479)
+    }
+    mcsim_site_U_1_4_4 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = at(mcsim_site_y_S_1_4_4, mcsim_joint), initial = 9.94932)
+    }
+    mcsim_site_y_S_1_4_5 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 225.265)
+    }
+    mcsim_site_U_1_4_5 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = at(mcsim_site_y_S_1_4_5, mcsim_joint), initial = 146.424)
+    }
+    mcsim_site_y_S_1_4_6 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 323.663)
+    }
+    mcsim_site_U_1_4_6 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = at(mcsim_site_y_S_1_4_6, mcsim_joint), initial = 223.462)
+    }
+    mcsim_site_y_S_1_4_7 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 298.44)
+    }
+    mcsim_site_U_1_4_7 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = at(mcsim_site_y_S_1_4_7, mcsim_joint), initial = 150.425)
+    }
+    mcsim_site_y_S_1_4_8 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 339.846)
+    }
+    mcsim_site_U_1_4_8 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = at(mcsim_site_y_S_1_4_8, mcsim_joint), initial = 255.025)
+    }
+    mcsim_site_y_S_1_4_9 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 437.879)
+    }
+    mcsim_site_U_1_4_9 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = at(mcsim_site_y_S_1_4_9, mcsim_joint), initial = 161.733)
+    }
+    mcsim_site_y_S_1_4_10 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 229.443)
+    }
+    mcsim_site_U_1_4_10 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = at(mcsim_site_y_S_1_4_10, mcsim_joint), initial = 209.725)
+    }
+    mcsim_site_y_S_1_4_11 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 299.292)
+    }
+    mcsim_site_U_1_4_11 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = at(mcsim_site_y_S_1_4_11, mcsim_joint), initial = 120.032)
+    }
+    mcsim_site_y_S_1_4_12 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 397.691)
+    }
+    mcsim_site_U_1_4_12 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = at(mcsim_site_y_S_1_4_12, mcsim_joint), initial = 342.311)
+    }
+    mcsim_site_y_S_1_4_13 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 217.561)
+    }
+    mcsim_site_U_1_4_13 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = at(mcsim_site_y_S_1_4_13, mcsim_joint), initial = 208.655)
+    }
+    mcsim_site_y_S_1_4_14 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 217.535)
+    }
+    mcsim_site_U_1_4_14 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = at(mcsim_site_y_S_1_4_14, mcsim_joint), initial = 57.5061)
+    }
+    mcsim_site_y_S_1_4_15 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 300.054)
+    }
+    mcsim_site_U_1_4_15 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = at(mcsim_site_y_S_1_4_15, mcsim_joint), initial = 248.621)
+    }
+    mcsim_site_y_S_1_4_16 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 545.047)
+    }
+    mcsim_site_U_1_4_16 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = at(mcsim_site_y_S_1_4_16, mcsim_joint), initial = 75.9114)
+    }
+    mcsim_site_y_S_1_4_17 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 331.489)
+    }
+    mcsim_site_U_1_4_17 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = at(mcsim_site_y_S_1_4_17, mcsim_joint), initial = 132.906)
+    }
+    mcsim_site_y_S_1_4_18 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 336.375)
+    }
+    mcsim_site_U_1_4_18 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = at(mcsim_site_y_S_1_4_18, mcsim_joint), initial = 39.8497)
+    }
+    mcsim_site_y_S_1_4_19 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 341.161)
+    }
+    mcsim_site_U_1_4_19 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = at(mcsim_site_y_S_1_4_19, mcsim_joint), initial = 90.579)
+    }
+    mcsim_site_y_S_1_4_20 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 284.928)
+    }
+    mcsim_site_U_1_4_20 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = at(mcsim_site_y_S_1_4_20, mcsim_joint), initial = 34.7106)
+    }
+    mcsim_site_y_S_1_4_21 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 401.726)
+    }
+    mcsim_site_U_1_4_21 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = at(mcsim_site_y_S_1_4_21, mcsim_joint), initial = 209.947)
+    }
+    mcsim_site_y_S_1_4_22 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 386.838)
+    }
+    mcsim_site_U_1_4_22 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = at(mcsim_site_y_S_1_4_22, mcsim_joint), initial = 286.432)
+    }
+    mcsim_site_y_S_1_4_23 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 338.389)
+    }
+    mcsim_site_U_1_4_23 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = at(mcsim_site_y_S_1_4_23, mcsim_joint), initial = 62.8186)
+    }
+    mcsim_site_y_S_1_4_24 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 241.879)
+    }
+    mcsim_site_U_1_4_24 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = at(mcsim_site_y_S_1_4_24, mcsim_joint), initial = 212.563)
+    }
+    mcsim_site_y_S_1_4_25 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 341.724)
+    }
+    mcsim_site_U_1_4_25 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = at(mcsim_site_y_S_1_4_25, mcsim_joint), initial = 119.017)
+    }
+    mcsim_site_y_S_1_5_1 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 302.684)
+    }
+    mcsim_site_U_1_5_1 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = at(mcsim_site_y_S_1_5_1, mcsim_joint), initial = 260.614)
+    }
+    mcsim_site_y_S_1_5_2 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 280.389)
+    }
+    mcsim_site_U_1_5_2 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = at(mcsim_site_y_S_1_5_2, mcsim_joint), initial = 30.629)
+    }
+    mcsim_site_y_S_1_5_3 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 244.197)
+    }
+    mcsim_site_U_1_5_3 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = at(mcsim_site_y_S_1_5_3, mcsim_joint), initial = 83.5659)
+    }
+    mcsim_site_y_S_1_5_4 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 409.096)
+    }
+    mcsim_site_U_1_5_4 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = at(mcsim_site_y_S_1_5_4, mcsim_joint), initial = 176.636)
+    }
+    mcsim_site_y_S_1_5_5 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 344.295)
+    }
+    mcsim_site_U_1_5_5 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = at(mcsim_site_y_S_1_5_5, mcsim_joint), initial = 236.973)
+    }
+    mcsim_site_y_S_1_5_6 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 377.645)
+    }
+    mcsim_site_U_1_5_6 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = at(mcsim_site_y_S_1_5_6, mcsim_joint), initial = 326.879)
+    }
+    mcsim_site_y_S_1_5_7 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 339.01)
+    }
+    mcsim_site_U_1_5_7 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = at(mcsim_site_y_S_1_5_7, mcsim_joint), initial = 219.738)
+    }
+    mcsim_site_y_S_1_5_8 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 385.826)
+    }
+    mcsim_site_U_1_5_8 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = at(mcsim_site_y_S_1_5_8, mcsim_joint), initial = 175.032)
+    }
+    mcsim_site_y_S_1_5_9 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 217.895)
+    }
+    mcsim_site_U_1_5_9 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = at(mcsim_site_y_S_1_5_9, mcsim_joint), initial = 163.171)
+    }
+    mcsim_site_y_S_1_5_10 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 234.112)
+    }
+    mcsim_site_U_1_5_10 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = at(mcsim_site_y_S_1_5_10, mcsim_joint), initial = 43.1137)
+    }
+    mcsim_site_y_S_1_5_11 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 277.022)
+    }
+    mcsim_site_U_1_5_11 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = at(mcsim_site_y_S_1_5_11, mcsim_joint), initial = 248.933)
+    }
+    mcsim_site_y_S_1_5_12 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 282.674)
+    }
+    mcsim_site_U_1_5_12 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = at(mcsim_site_y_S_1_5_12, mcsim_joint), initial = 36.2373)
+    }
+    mcsim_site_y_S_1_5_13 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 345.582)
+    }
+    mcsim_site_U_1_5_13 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = at(mcsim_site_y_S_1_5_13, mcsim_joint), initial = 36.5092)
+    }
+    mcsim_site_y_S_1_6_1 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 344.211)
+    }
+    mcsim_site_V_1_6_1 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 500, initial = 307.628)
+    }
+    mcsim_site_y_S_1_6_2 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 265.274)
+    }
+    mcsim_site_V_1_6_2 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 500, initial = 323.264)
+    }
+    mcsim_site_y_S_1_6_3 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 354.501)
+    }
+    mcsim_site_V_1_6_3 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 500, initial = 3.95705)
+    }
+    mcsim_site_y_S_1_6_4 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 304.261)
+    }
+    mcsim_site_V_1_6_4 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 500, initial = 71.6706)
+    }
+    mcsim_site_y_S_1_6_5 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 301.908)
+    }
+    mcsim_site_V_1_6_5 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 500, initial = 67.3255)
+    }
+    mcsim_site_y_S_1_6_6 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 333.924)
+    }
+    mcsim_site_V_1_6_6 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 500, initial = 13.1169)
+    }
+    mcsim_site_y_S_1_6_7 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 370.821)
+    }
+    mcsim_site_V_1_6_7 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 500, initial = 382.162)
+    }
+    mcsim_site_y_S_1_6_8 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 298.677)
+    }
+    mcsim_site_V_1_6_8 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 500, initial = 190.715)
+    }
+    mcsim_site_y_S_1_6_9 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 449.486)
+    }
+    mcsim_site_V_1_6_9 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 500, initial = 197.369)
+    }
+    mcsim_site_y_S_1_6_10 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 325.648)
+    }
+    mcsim_site_V_1_6_10 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 500, initial = 6.8811)
+    }
+    mcsim_site_y_S_1_6_11 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 454.819)
+    }
+    mcsim_site_V_1_6_11 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 500, initial = 232.765)
+    }
+    mcsim_site_y_S_1_6_12 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 373.353)
+    }
+    mcsim_site_V_1_6_12 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 500, initial = 45.8178)
+    }
+    mcsim_site_y_S_1_6_13 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 487.943)
+    }
+    mcsim_site_V_1_6_13 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 500, initial = 50.418)
+    }
+    mcsim_site_y_S_1_6_14 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 472.029)
+    }
+    mcsim_site_V_1_6_14 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 500, initial = 211.428)
+    }
+    mcsim_site_y_S_1_6_15 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 342.209)
+    }
+    mcsim_site_V_1_6_15 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 500, initial = 181.669)
+    }
+    mcsim_site_y_S_1_6_16 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 317.224)
+    }
+    mcsim_site_V_1_6_16 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 500, initial = 81.4575)
+    }
+    mcsim_site_y_S_1_6_17 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 282.376)
+    }
+    mcsim_site_V_1_6_17 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 500, initial = 263.649)
+    }
+    mcsim_site_y_S_1_6_18 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 307.16)
+    }
+    mcsim_site_V_1_6_18 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 500, initial = 369.287)
+    }
+    mcsim_site_y_S_1_6_19 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 303.646)
+    }
+    mcsim_site_V_1_6_19 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 500, initial = 217.438)
+    }
+    mcsim_site_y_S_1_6_20 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 462.236)
+    }
+    mcsim_site_V_1_6_20 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 500, initial = 10.5816)
+    }
+    mcsim_site_y_S_1_6_21 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 275.897)
+    }
+    mcsim_site_V_1_6_21 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 500, initial = 187.053)
+    }
+    mcsim_site_y_S_1_6_22 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 306.398)
+    }
+    mcsim_site_V_1_6_22 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 500, initial = 326.92)
+    }
+    mcsim_site_y_S_1_6_23 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 302.355)
+    }
+    mcsim_site_V_1_6_23 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 500, initial = 254.388)
+    }
+    mcsim_site_y_S_1_6_24 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 325.927)
+    }
+    mcsim_site_V_1_6_24 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 500, initial = 14.1924)
+    }
+    mcsim_site_y_S_1_6_25 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 393.763)
+    }
+    mcsim_site_V_1_6_25 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 500, initial = 54.6231)
+    }
+    mcsim_site_y_S_1_6_26 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 291.597)
+    }
+    mcsim_site_V_1_6_26 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 500, initial = 435.808)
+    }
+    mcsim_site_y_S_1_6_27 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 258.158)
+    }
+    mcsim_site_V_1_6_27 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 500, initial = 41.1252)
+    }
+    mcsim_site_y_S_1_6_28 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 440.816)
+    }
+    mcsim_site_V_1_6_28 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 500, initial = 338.713)
+    }
+    mcsim_site_y_S_1_6_29 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 239.367)
+    }
+    mcsim_site_V_1_6_29 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 500, initial = 283.367)
+    }
+    mcsim_site_y_S_1_6_30 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 411.748)
+    }
+    mcsim_site_V_1_6_30 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 500, initial = 77.7811)
+    }
+    mcsim_site_y_S_1_6_31 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 243.44)
+    }
+    mcsim_site_V_1_6_31 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 500, initial = 346.591)
+    }
+    mcsim_site_y_S_1_6_32 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 251.491)
+    }
+    mcsim_site_V_1_6_32 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 500, initial = 41.474)
+    }
+    mcsim_site_y_S_1_6_33 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 202.034)
+    }
+    mcsim_site_V_1_6_33 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 500, initial = 188.495)
+    }
+    mcsim_site_y_S_1_6_34 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 292.602)
+    }
+    mcsim_site_V_1_6_34 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 500, initial = 384.042)
+    }
+    mcsim_site_y_S_1_6_35 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 282.875)
+    }
+    mcsim_site_V_1_6_35 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 500, initial = 298.675)
+    }
+    mcsim_site_y_S_1_6_36 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 461.168)
+    }
+    mcsim_site_V_1_6_36 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 500, initial = 281.351)
+    }
+    mcsim_site_y_S_1_6_37 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 294.288)
+    }
+    mcsim_site_V_1_6_37 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 500, initial = 291.75)
+    }
+    mcsim_site_y_S_1_6_38 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 445.74)
+    }
+    mcsim_site_V_1_6_38 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 500, initial = 39.9842)
+    }
+    mcsim_site_y_S_1_6_39 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 293.859)
+    }
+    mcsim_site_V_1_6_39 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 500, initial = 343.857)
+    }
+    mcsim_site_y_S_1_6_40 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 156.033)
+    }
+    mcsim_site_V_1_6_40 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 500, initial = 317.134)
+    }
+    mcsim_site_y_S_1_6_41 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.06), initial = 313.399)
+    }
+    mcsim_site_V_1_6_41 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 500, initial = 455.847)
+    }
+    mcsim_site_y_S_1_7_1 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.04), initial = 323.416)
+    }
+    mcsim_site_U_1_7_1 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = at(mcsim_site_y_S_1_7_1, mcsim_joint), initial = 297.202)
+    }
+    mcsim_site_V_1_7_1 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 500, initial = 224.987)
+    }
+    mcsim_site_y_S_1_7_2 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.04), initial = 306.216)
+    }
+    mcsim_site_U_1_7_2 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = at(mcsim_site_y_S_1_7_2, mcsim_joint), initial = 176.832)
+    }
+    mcsim_site_V_1_7_2 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 500, initial = 111.613)
+    }
+    mcsim_site_y_S_1_7_3 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.04), initial = 399.914)
+    }
+    mcsim_site_U_1_7_3 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = at(mcsim_site_y_S_1_7_3, mcsim_joint), initial = 99.9172)
+    }
+    mcsim_site_V_1_7_3 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 500, initial = 142.598)
+    }
+    mcsim_site_y_S_1_7_4 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.04), initial = 348.557)
+    }
+    mcsim_site_U_1_7_4 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = at(mcsim_site_y_S_1_7_4, mcsim_joint), initial = 147.319)
+    }
+    mcsim_site_V_1_7_4 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 500, initial = 166.617)
+    }
+    mcsim_site_y_S_1_7_5 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.04), initial = 344.897)
+    }
+    mcsim_site_U_1_7_5 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = at(mcsim_site_y_S_1_7_5, mcsim_joint), initial = 305.134)
+    }
+    mcsim_site_V_1_7_5 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 500, initial = 161.178)
+    }
+    mcsim_site_y_S_1_7_6 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.04), initial = 405.403)
+    }
+    mcsim_site_U_1_7_6 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = at(mcsim_site_y_S_1_7_6, mcsim_joint), initial = 195.236)
+    }
+    mcsim_site_V_1_7_6 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 500, initial = 236.812)
+    }
+    mcsim_site_y_S_1_7_7 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.04), initial = 273.499)
+    }
+    mcsim_site_U_1_7_7 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = at(mcsim_site_y_S_1_7_7, mcsim_joint), initial = 258.851)
+    }
+    mcsim_site_V_1_7_7 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 500, initial = 246.448)
+    }
+    mcsim_site_y_S_1_7_8 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.04), initial = 284.658)
+    }
+    mcsim_site_U_1_7_8 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = at(mcsim_site_y_S_1_7_8, mcsim_joint), initial = 204.817)
+    }
+    mcsim_site_V_1_7_8 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 500, initial = 163.27)
+    }
+    mcsim_site_y_S_1_7_9 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.04), initial = 282.49)
+    }
+    mcsim_site_U_1_7_9 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = at(mcsim_site_y_S_1_7_9, mcsim_joint), initial = 106.395)
+    }
+    mcsim_site_V_1_7_9 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 500, initial = 157.982)
+    }
+    mcsim_site_y_S_1_7_10 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.04), initial = 320.841)
+    }
+    mcsim_site_U_1_7_10 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = at(mcsim_site_y_S_1_7_10, mcsim_joint), initial = 29.382)
+    }
+    mcsim_site_V_1_7_10 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 500, initial = 151.738)
+    }
+    mcsim_site_y_S_1_7_11 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.04), initial = 255.711)
+    }
+    mcsim_site_U_1_7_11 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = at(mcsim_site_y_S_1_7_11, mcsim_joint), initial = 159.598)
+    }
+    mcsim_site_V_1_7_11 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 500, initial = 136.668)
+    }
+    mcsim_site_y_S_1_7_12 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.04), initial = 333.853)
+    }
+    mcsim_site_U_1_7_12 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = at(mcsim_site_y_S_1_7_12, mcsim_joint), initial = 158.27)
+    }
+    mcsim_site_V_1_7_12 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 500, initial = 116.792)
+    }
+    mcsim_site_y_S_1_7_13 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.04), initial = 304.711)
+    }
+    mcsim_site_U_1_7_13 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = at(mcsim_site_y_S_1_7_13, mcsim_joint), initial = 5.98008)
+    }
+    mcsim_site_V_1_7_13 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 500, initial = 13.1621)
+    }
+    mcsim_site_y_S_1_7_14 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.04), initial = 632.25)
+    }
+    mcsim_site_U_1_7_14 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = at(mcsim_site_y_S_1_7_14, mcsim_joint), initial = 39.0337)
+    }
+    mcsim_site_V_1_7_14 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 500, initial = 141.604)
+    }
+    mcsim_site_y_S_1_7_15 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.04), initial = 242.114)
+    }
+    mcsim_site_U_1_7_15 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = at(mcsim_site_y_S_1_7_15, mcsim_joint), initial = 173.126)
+    }
+    mcsim_site_V_1_7_15 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 500, initial = 257.833)
+    }
+    mcsim_site_y_S_1_7_16 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.04), initial = 235.321)
+    }
+    mcsim_site_U_1_7_16 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = at(mcsim_site_y_S_1_7_16, mcsim_joint), initial = 179.897)
+    }
+    mcsim_site_V_1_7_16 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 500, initial = 227.184)
+    }
+    mcsim_site_y_S_1_7_17 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.04), initial = 247.839)
+    }
+    mcsim_site_U_1_7_17 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = at(mcsim_site_y_S_1_7_17, mcsim_joint), initial = 62.2593)
+    }
+    mcsim_site_V_1_7_17 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 500, initial = 203.223)
+    }
+    mcsim_site_y_S_1_7_18 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.04), initial = 345.21)
+    }
+    mcsim_site_U_1_7_18 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = at(mcsim_site_y_S_1_7_18, mcsim_joint), initial = 163.155)
+    }
+    mcsim_site_V_1_7_18 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 500, initial = 168.757)
+    }
+    mcsim_site_y_S_1_7_19 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.04), initial = 457.342)
+    }
+    mcsim_site_U_1_7_19 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = at(mcsim_site_y_S_1_7_19, mcsim_joint), initial = 38.9849)
+    }
+    mcsim_site_V_1_7_19 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 500, initial = 172.653)
+    }
+    mcsim_site_y_S_1_7_20 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.04), initial = 206.537)
+    }
+    mcsim_site_U_1_7_20 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = at(mcsim_site_y_S_1_7_20, mcsim_joint), initial = 173.25)
+    }
+    mcsim_site_V_1_7_20 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 500, initial = 400.688)
+    }
+    mcsim_site_y_S_1_7_21 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.04), initial = 236.619)
+    }
+    mcsim_site_U_1_7_21 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = at(mcsim_site_y_S_1_7_21, mcsim_joint), initial = 156.074)
+    }
+    mcsim_site_V_1_7_21 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 500, initial = 81.4026)
+    }
+    mcsim_site_y_S_1_7_22 in mcsim_groups {
+      mcsim_joint ~ lognormal(meanlog = log(at(mcsim_site_M_yS_1, mcsim_joint)), sdlog = sqrt(0.04), initial = 242.114)
+    }
+    mcsim_site_U_1_7_22 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = at(mcsim_site_y_S_1_7_22, mcsim_joint), initial = 9.57273)
+    }
+    mcsim_site_V_1_7_22 in mcsim_groups {
+      mcsim_joint ~ uniform(lower = 0, upper = 500, initial = 84.8995)
+    }
+  }
+  likelihood {
+    error = lognormal
+    output U_out1 {
+      error = lognormal
+      noise = sqrt(prediction(mcsim_variance_U_out1))
+    }
+    output V_out2 {
+      error = lognormal
+      noise = sqrt(prediction(mcsim_variance_V_out2))
+    }
+    output W_out3 {
+      error = lognormal
+      noise = sqrt(prediction(mcsim_variance_W_out3))
+    }
+    output U_out12 {
+      error = lognormal
+      noise = sqrt(prediction(mcsim_variance_U_out12))
+    }
+    output V_out12 {
+      error = lognormal
+      noise = sqrt(prediction(mcsim_variance_V_out12))
+    }
+    output U_out13 {
+      error = lognormal
+      noise = sqrt(prediction(mcsim_variance_U_out13))
+    }
+    output W_out13 {
+      error = lognormal
+      noise = sqrt(prediction(mcsim_variance_W_out13))
+    }
+    output V_out23 {
+      error = lognormal
+      noise = sqrt(prediction(mcsim_variance_V_out23))
+    }
+    output W_out23 {
+      error = lognormal
+      noise = sqrt(prediction(mcsim_variance_W_out23))
+    }
+    output U_out123 {
+      error = lognormal
+      noise = sqrt(prediction(mcsim_variance_U_out123))
+    }
+    output V_out123 {
+      error = lognormal
+      noise = sqrt(prediction(mcsim_variance_V_out123))
+    }
+    output W_out123 {
+      error = lognormal
+      noise = sqrt(prediction(mcsim_variance_W_out123))
+    }
+  }
+  integration = scipy(method = LSODA, rtol = 1e-05, atol = 1e-07)
+  sampler = random_walk(
+    chains = 1, draws = 2,
+    tune = 1, seed = 109256, initialize_from_map = false
+  )
+}

@@ -1,0 +1,28 @@
+model FirstOrderAbsorptionExample {
+  param CL [L/h] = 5
+  param ka [1/h] = 1.5
+  param dose = 100 [mg]
+
+  compartment central {
+    volume [L] = 10
+  }
+
+  state central.amount [mg] = 0
+  state gut [mg] = 0
+  let absorption = ka * gut
+  d(gut)/dt = -absorption
+
+  d(central.amount)/dt = absorption - CL * central.conc
+
+  event oral_dose {
+    at = 0 [h]
+    add gut = dose
+  }
+
+  output central.amount, central.conc
+}
+
+scenario Default for FirstOrderAbsorptionExample {
+  times = every 0.1 [h] until 10 [h]
+  report central.amount, central.conc
+}

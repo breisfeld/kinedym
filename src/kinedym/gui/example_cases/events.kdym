@@ -1,0 +1,40 @@
+# Translated from MCSim; suggested SciPy method: LSODA
+model MCSim_event {
+  time_unit = [h]
+  units = none
+  state v1 [unitless] = 1
+  state v2 [unitless] = 2
+  d(v1)/dt = (- 0.1 * v1) / 1 [h]
+  d(v2)/dt = (- 0.1 * v2) / 1 [h]
+  event mcsim_reset_0_0 {
+    at = select((1 [h]) == 0 [h] -> 1 [h], (1 [h]) < 10 [h] -> 1 [h], otherwise -> 11 [h])
+    add v1 = 1
+  }
+
+  event mcsim_reset_0_1 {
+    at = select((9 [h]) == 0 [h] -> 9 [h], (9 [h]) < 10 [h] -> 9 [h], otherwise -> 11 [h])
+    add v1 = 4
+  }
+
+  event mcsim_reset_1_0 {
+    at = select((1 [h]) == 0 [h] -> 1 [h], (1 [h]) < 10 [h] -> 1 [h], otherwise -> 11 [h])
+    multiply v2 = 2
+  }
+
+  event mcsim_reset_1_1 {
+    at = select((5 [h]) == 0 [h] -> 5 [h], (5 [h]) < 10 [h] -> 5 [h], otherwise -> 11 [h])
+    set v2 = 6
+  }
+  output v1
+  output v2
+}
+
+scenario MCSim_event_Trajectory for MCSim_event {
+  times = every 0.01 [h] until 10 [h]
+  report v1, v2
+  integration = scipy(
+    method = LSODA,
+    rtol = 1e-05,
+    atol = 1e-07
+  )
+}

@@ -1,0 +1,4 @@
+# Study manifests and example provenance can hash source files byte for byte.
+* text=auto eol=lf
+/src/kinedym/gui/example_cases/** -text
+*.zip binary

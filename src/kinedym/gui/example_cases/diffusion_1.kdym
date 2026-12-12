@@ -1,0 +1,81 @@
+# Translated from MCSim; suggested SciPy method: LSODA
+model MCSim_diffusion_1 {
+  time_unit = [h]
+  units = none
+  param k = 0.5
+  let mass_balance = Q_1 + Q_2 + Q_3 + Q_4 + Q_5 + Q_6 + Q_7 + Q_8 + Q_9 + Q_10 + Q_11 + Q_12 + Q_13 + Q_14 + Q_15 + Q_16 + Q_17 + Q_18 + Q_19 + Q_20 + Q_21
+  state Q_1 [unitless] = 1
+  state Q_2 [unitless] = 0
+  state Q_3 [unitless] = 0
+  state Q_4 [unitless] = 0
+  state Q_5 [unitless] = 0
+  state Q_6 [unitless] = 0
+  state Q_7 [unitless] = 0
+  state Q_8 [unitless] = 0
+  state Q_9 [unitless] = 0
+  state Q_10 [unitless] = 0
+  state Q_11 [unitless] = 0
+  state Q_12 [unitless] = 0
+  state Q_13 [unitless] = 0
+  state Q_14 [unitless] = 0
+  state Q_15 [unitless] = 0
+  state Q_16 [unitless] = 0
+  state Q_17 [unitless] = 0
+  state Q_18 [unitless] = 0
+  state Q_19 [unitless] = 0
+  state Q_20 [unitless] = 0
+  state Q_21 [unitless] = 0
+  d(Q_1)/dt = (- k * (Q_1 - 0)) / 1 [h]
+  d(Q_2)/dt = (- k * (Q_2 - Q_1)) / 1 [h]
+  d(Q_3)/dt = (- k * (Q_3 - Q_2)) / 1 [h]
+  d(Q_4)/dt = (- k * (Q_4 - Q_3)) / 1 [h]
+  d(Q_5)/dt = (- k * (Q_5 - Q_4)) / 1 [h]
+  d(Q_6)/dt = (- k * (Q_6 - Q_5)) / 1 [h]
+  d(Q_7)/dt = (- k * (Q_7 - Q_6)) / 1 [h]
+  d(Q_8)/dt = (- k * (Q_8 - Q_7)) / 1 [h]
+  d(Q_9)/dt = (- k * (Q_9 - Q_8)) / 1 [h]
+  d(Q_10)/dt = (- k * (Q_10 - Q_9)) / 1 [h]
+  d(Q_11)/dt = (- k * (Q_11 - Q_10)) / 1 [h]
+  d(Q_12)/dt = (- k * (Q_12 - Q_11)) / 1 [h]
+  d(Q_13)/dt = (- k * (Q_13 - Q_12)) / 1 [h]
+  d(Q_14)/dt = (- k * (Q_14 - Q_13)) / 1 [h]
+  d(Q_15)/dt = (- k * (Q_15 - Q_14)) / 1 [h]
+  d(Q_16)/dt = (- k * (Q_16 - Q_15)) / 1 [h]
+  d(Q_17)/dt = (- k * (Q_17 - Q_16)) / 1 [h]
+  d(Q_18)/dt = (- k * (Q_18 - Q_17)) / 1 [h]
+  d(Q_19)/dt = (- k * (Q_19 - Q_18)) / 1 [h]
+  d(Q_20)/dt = (- k * (Q_20 - Q_19)) / 1 [h]
+  d(Q_21)/dt = (- k * (0 - Q_20)) / 1 [h]
+  output Q_1
+  output Q_2
+  output Q_3
+  output Q_4
+  output Q_5
+  output Q_6
+  output Q_7
+  output Q_8
+  output Q_9
+  output Q_10
+  output Q_11
+  output Q_12
+  output Q_13
+  output Q_14
+  output Q_15
+  output Q_16
+  output Q_17
+  output Q_18
+  output Q_19
+  output Q_20
+  output Q_21
+  output mass_balance
+}
+
+scenario MCSim_diffusion_1_Trajectory for MCSim_diffusion_1 {
+  times = every 0.5 [h] until 10 [h]
+  report Q_1, Q_2, Q_3, Q_4, Q_5, Q_6, Q_7, Q_8, Q_9, Q_10, Q_11, Q_12, Q_13, Q_14, Q_15, Q_16, Q_17, Q_18, Q_19, Q_20, Q_21, mass_balance
+  integration = scipy(
+    method = LSODA,
+    rtol = 1e-06,
+    atol = 1e-06
+  )
+}

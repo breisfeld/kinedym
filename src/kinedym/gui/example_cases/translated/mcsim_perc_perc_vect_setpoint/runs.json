@@ -1,0 +1,10 @@
+[
+  {
+    "model": "MCSim_perc_vect",
+    "integrator": "Lsodes",
+    "method": "LSODA",
+    "rtol": 1e-06,
+    "atol": 1e-06,
+    "fixed_step": null
+  }
+]

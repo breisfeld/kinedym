@@ -1,0 +1,185 @@
+# Translated from MCSim; suggested SciPy method: LSODA
+model MCSim_butadiene {
+  time_unit = [h]
+  units = none
+  param MW_bu = 54.0914
+  param ppm_per_mM = 24450
+  param ppm_per_mg_per_l = 24450 / 54.0914
+  param mg_per_l_per_ppm = 1 / ppm_per_mg_per_l
+  param BDW = 73
+  param height = 1.6
+  param Age = 40
+  param Sex = 1
+  param N_BR = 12
+  param Pct_BDW_wp = 0.2
+  param Flow_pul = 5
+  param Pct_Deadspace = 0.7
+  param Pct_Flow_fat = 0.1
+  param Pct_Flow_pp = 0.35
+  param PC_art = 2
+  param PC_fat = 22
+  param PC_wp = 0.8
+  param PC_pp = 0.8
+  param Vent_Perf = 1.14
+  param Kmetwp = 0.25
+  param Vr_PC_pp = 0.182
+  param Vr_PC_wp = 0.182
+  param Vr_Pct_dead = 0.182
+  param Vr_Pct_Flow_fat = 0.182
+  param Vr_Pct_Flow_pp = 0.182
+  param Vr_Pct_BDW_wp = 0.182
+  param Vr_PC_art = 0.182
+  param Vr_Flow_pul = 0.182
+  param Vr_Km_wp = 0.182
+  param SD_exh = 1.3
+  param Va_Pct_dead = 0.182
+  param Va_Pct_BDW_wp = 0.182
+  param Va_Pct_Flow_fat = 0.182
+  param Va_Pct_Flow_pp = 0.182
+  param Va_Flow_pul = 0.182
+  param Va_PC_art = 0.182
+  param Va_PC_pp = 0.182
+  param Va_PC_wp = 0.182
+  param Va_Km_wp = 0.182
+  param Flow_tot = Flow_alv / Vent_Perf
+  param Flow_alv = Flow_pul * (1 - Pct_Deadspace)
+  param Eff_V_fat = Pct_BDW_fat * BDW
+  param Eff_V_wp = Pct_BDW_wp * BDW * (1 - Pct_BDW_fat)
+  param Eff_V_pp = 0.9 * BDW - Eff_V_fat - Eff_V_wp
+  param Flow_fat = Pct_Flow_fat * Flow_tot
+  param Flow_wp = Flow_tot * (1 - Pct_Flow_pp - Pct_Flow_fat)
+  param Flow_pp = Pct_Flow_pp * Flow_tot
+  param Pct_BDW_fat = (1.2 * BDW / (height * height) - 10.8 * (2 - Sex) + 0.23 * Age - 5.4) * 0.01
+  let Cout_fat = Q_fat / (Eff_V_fat * PC_fat)
+  let Cout_wp = Q_wp / (Eff_V_wp * PC_wp)
+  let Cout_pp = Q_pp / (Eff_V_pp * PC_pp)
+  let dQ_ven = Flow_fat * Cout_fat + Flow_wp * Cout_wp + Flow_pp * Cout_pp
+  let C_art = (Flow_alv * C_inh / ppm_per_mg_per_l + dQ_ven) / (Flow_tot + Flow_alv / PC_art)
+  let dQmet_wp = Kmetwp * Q_wp
+  let C_ven = dQ_ven / Flow_tot
+  let C_alv = C_art / PC_art
+  let C_exh = (select(C_alv <= 0 -> 10E-30, otherwise -> (1 - Pct_Deadspace) * C_alv * ppm_per_mg_per_l + Pct_Deadspace * C_inh))
+  let Flow_pul_obs = Flow_pul / ((BDW) ^ (0.7))
+  let PC_art_obs = PC_art
+  let C_inh = sequence(step(2, start = 0 [h]), step((0) - (2), start = 20 [h]))
+  state Q_fat [unitless] = 0
+  state Q_wp [unitless] = 0
+  state Q_pp [unitless] = 0
+  d(Q_fat)/dt = Flow_fat * (C_art - Cout_fat)
+  d(Q_wp)/dt = Flow_wp * (C_art - Cout_wp) - dQmet_wp
+  d(Q_pp)/dt = Flow_pp * (C_art - Cout_pp)
+  output PC_art_obs
+  output Flow_pul_obs
+  output C_exh
+}
+
+scenario MCSim_butadiene_Trajectory for MCSim_butadiene {
+  report PC_art_obs { times = [h](10) }
+  report Flow_pul_obs { times = [h](10) }
+  report C_exh { times = [h](2, 5, 10, 15, 19, 21, 22, 28, 38, 58) }
+  integration = scipy(
+    method = LSODA,
+    rtol = 1e-06,
+    atol = 1e-06
+  )
+}
+
+estimation MCSim_butadiene_Hierarchical for MCSim_butadiene {
+  data {
+    source "MCSim_butadiene_mcmc_data_C_exh.csv" {
+      time = "time_h" [h]
+      observe C_exh = "C_exh" [unitless]
+      id level_1 = "level_1"
+      id individual = "individual"
+    }
+    source "MCSim_butadiene_mcmc_data_Flow_pul_obs.csv" {
+      time = "time_h" [h]
+      observe Flow_pul_obs = "Flow_pul_obs" [unitless]
+      id level_1 = "level_1"
+      id individual = "individual"
+    }
+    source "MCSim_butadiene_mcmc_data_PC_art_obs.csv" {
+      time = "time_h" [h]
+      observe PC_art_obs = "PC_art_obs" [unitless]
+      id level_1 = "level_1"
+      id individual = "individual"
+    }
+  }
+  covariates {
+    Age = "covariate_Age"
+    BDW = "covariate_BDW"
+    Sex = "covariate_Sex"
+    height = "covariate_height"
+  }
+  priors {
+    Pct_BDW_wp ~ trunclognormal(gm = 0.2, gsd = 1.2, lower = 0.1, upper = 0.35)
+    Pct_Deadspace ~ trunclognormal(gm = 0.4, gsd = 1.2, lower = 0.23, upper = 0.45)
+    Pct_Flow_fat ~ trunclognormal(gm = 0.05, gsd = 1.2, lower = 0.03, upper = 0.09)
+    Pct_Flow_pp ~ trunclognormal(gm = 0.15, gsd = 1.2, lower = 0.06, upper = 0.26)
+    Flow_pul ~ trunclognormal(gm = 7, gsd = 1.2, lower = 4.0, upper = 12.0)
+    PC_art ~ trunclognormal(gm = 1.3, gsd = 1.2, lower = 0.75, upper = 2.25)
+    PC_pp ~ trunclognormal(gm = 0.7, gsd = 1.2, lower = 0.4, upper = 1.2)
+    PC_wp ~ trunclognormal(gm = 0.7, gsd = 1.2, lower = 0.4, upper = 1.2)
+    Kmetwp ~ uniform(lower = 0.01, upper = 0.6)
+    Vr_Pct_BDW_wp ~ halfnormal(sd = 0.3)
+    Vr_Pct_dead ~ halfnormal(sd = 0.3)
+    Vr_Pct_Flow_fat ~ halfnormal(sd = 0.3)
+    Vr_Pct_Flow_pp ~ halfnormal(sd = 0.3)
+    Vr_Flow_pul ~ halfnormal(sd = 0.3)
+    Vr_PC_art ~ halfnormal(sd = 0.3)
+    Vr_PC_pp ~ halfnormal(sd = 0.3)
+    Vr_PC_wp ~ halfnormal(sd = 0.3)
+    Vr_Km_wp ~ halfnormal(sd = 0.3)
+    SD_exh ~ mcsim_loguniform(lower = 1, upper = 1.3)
+  }
+  hierarchical {
+    nested mcsim_groups = level_1 -> individual
+    Pct_BDW_wp in mcsim_groups {
+      level_1 ~ trunclognormal(gm = population(Pct_BDW_wp), sdlog = sqrt(population(Vr_Pct_BDW_wp)), lower = 0.1, upper = 0.35)
+    }
+    Pct_Deadspace in mcsim_groups {
+      level_1 ~ trunclognormal(gm = population(Pct_Deadspace), sdlog = sqrt(population(Vr_Pct_dead)), lower = 0.23, upper = 0.45)
+    }
+    Pct_Flow_fat in mcsim_groups {
+      level_1 ~ trunclognormal(gm = population(Pct_Flow_fat), sdlog = sqrt(population(Vr_Pct_Flow_fat)), lower = 0.03, upper = 0.09)
+    }
+    Pct_Flow_pp in mcsim_groups {
+      level_1 ~ trunclognormal(gm = population(Pct_Flow_pp), sdlog = sqrt(population(Vr_Pct_Flow_pp)), lower = 0.06, upper = 0.26)
+    }
+    Flow_pul in mcsim_groups {
+      level_1 ~ trunclognormal(gm = population(Flow_pul), sdlog = sqrt(population(Vr_Flow_pul)), lower = 4.0, upper = 12.0)
+    }
+    PC_art in mcsim_groups {
+      level_1 ~ trunclognormal(gm = population(PC_art), sdlog = sqrt(population(Vr_PC_art)), lower = 0.75, upper = 2.25)
+    }
+    PC_pp in mcsim_groups {
+      level_1 ~ trunclognormal(gm = population(PC_pp), sdlog = sqrt(population(Vr_PC_pp)), lower = 0.4, upper = 1.2)
+    }
+    PC_wp in mcsim_groups {
+      level_1 ~ trunclognormal(gm = population(PC_wp), sdlog = sqrt(population(Vr_PC_wp)), lower = 0.4, upper = 1.2)
+    }
+    Kmetwp in mcsim_groups {
+      level_1 ~ trunclognormal(gm = population(Kmetwp), sdlog = sqrt(population(Vr_Km_wp)), lower = 0.01, upper = 0.6)
+    }
+  }
+  likelihood {
+    error = lognormal
+    output C_exh {
+      error = lognormal
+      noise = log(sampled(SD_exh))
+    }
+    output Flow_pul_obs {
+      error = lognormal
+      noise = 0.0953101798043249
+    }
+    output PC_art_obs {
+      error = lognormal
+      noise = 0.157003748809665
+    }
+  }
+  integration = scipy(method = LSODA, rtol = 1e-06, atol = 1e-06)
+  sampler = random_walk(
+    chains = 1, draws = 1000,
+    tune = 500, seed = 1607704
+  )
+}

@@ -1,0 +1,185 @@
+# Translated from MCSim; suggested SciPy method: LSODA
+model MCSim_perc_1 {
+  time_unit = [h]
+  units = none
+  param PPM_per_mg_per_l = 72.0 / 0.488
+  param mg_per_l_per_PPM = 1 / PPM_per_mg_per_l
+  param InhMag = 72
+  param Period = 1e10
+  param Exposure = 240
+  param IngDose = 0.0
+  param LeanBodyWt = 55
+  param Pct_M_fat = .16
+  param Pct_LM_liv = .03
+  param Pct_LM_wp = .17
+  param Pct_LM_pp = .70
+  param Pct_Flow_fat = .09
+  param Pct_Flow_liv = .34
+  param Pct_Flow_wp = .50
+  param Pct_Flow_pp = .07
+  param PC_fat = 144
+  param PC_liv = 4.6
+  param PC_wp = 8.7
+  param PC_pp = 1.4
+  param PC_art = 12.0
+  param Flow_pul = 8.0
+  param Vent_Perf = 1.14
+  param sc_Vmax = .0026
+  param Km = 1.0
+  param BodyWt = LeanBodyWt / (1 - Pct_M_fat)
+  param V_fat = Pct_M_fat * BodyWt / 0.92
+  param V_liv = Pct_LM_liv * LeanBodyWt
+  param V_wp = Pct_LM_wp * LeanBodyWt
+  param V_pp = 0.9 * LeanBodyWt - V_liv - V_wp
+  param Flow_fat = Pct_Flow_fat * Flow_tot
+  param Flow_liv = Pct_Flow_liv * Flow_tot
+  param Flow_wp = Flow_tot - Flow_fat - Flow_liv - Flow_pp
+  param Flow_pp = Pct_Flow_pp * Flow_tot
+  param Flow_tot = Flow_alv / Vent_Perf
+  param Flow_alv = Flow_pul * 0.7
+  param Vmax = sc_Vmax * exp (0.7 * log (LeanBodyWt))
+  let Cout_fat = Q_fat / (V_fat * PC_fat)
+  let Cout_wp = Q_wp / (V_wp * PC_wp)
+  let Cout_pp = Q_pp / (V_pp * PC_pp)
+  let Cout_liv = Q_liv / (V_liv * PC_liv)
+  let dQ_ven = Flow_fat * Cout_fat + Flow_wp * Cout_wp + Flow_pp * Cout_pp + Flow_liv * Cout_liv
+  let C_ven = dQ_ven / Flow_tot
+  let C_art = (Flow_alv * C_inh / PPM_per_mg_per_l + dQ_ven) / (Flow_tot + Flow_alv / PC_art)
+  let C_alv = C_art / PC_art
+  let C_exh = 0.7 * C_alv + 0.3 * C_inh / PPM_per_mg_per_l
+  let dQmet_liv = Vmax * Q_liv / (Km + Q_liv)
+  let C_liv = Q_liv / V_liv
+  let Pct_metabolized = (select((InhMag) != 0 -> 100 * Q_met / (1440 * Flow_alv * InhMag * mg_per_l_per_PPM), otherwise -> 0))
+  let C_exh_ug = C_exh * 1000
+  let C_inh = repeat(pulse(InhMag, duration = (Exposure) * 1 [h]), every = (Period) * 1 [h], start = 0.0 [h])
+  let R_ing = 0
+  state Q_fat [unitless] = 0
+  state Q_wp [unitless] = 0
+  state Q_pp [unitless] = 0
+  state Q_liv [unitless] = 0
+  state Q_exh [unitless] = 0
+  state Q_met [unitless] = 0
+  d(Q_fat)/dt = Flow_fat * (C_art - Cout_fat)
+  d(Q_wp)/dt = Flow_wp * (C_art - Cout_wp)
+  d(Q_pp)/dt = Flow_pp * (C_art - Cout_pp)
+  d(Q_liv)/dt = R_ing + Flow_liv * (C_art - Cout_liv) - dQmet_liv
+  d(Q_exh)/dt = Flow_alv * C_alv
+  d(Q_met)/dt = dQmet_liv
+  output Q_fat
+  output Q_wp
+  output Q_pp
+  output Q_liv
+  output Q_exh
+  output Q_met
+  output C_exh_ug
+  output C_ven
+}
+
+scenario MCSim_perc_1_Trajectory for MCSim_perc_1 {
+  report Q_fat { times = [h](200, 239.9, 240, 240.1, 360, 1320, 2760, 4260, 5700, 8580, 10020) }
+  report Q_wp { times = [h](200, 239.9, 240, 240.1, 360, 1320, 2760, 4260, 5700, 8580, 10020) }
+  report Q_pp { times = [h](200, 239.9, 240, 240.1, 360, 1320, 2760, 4260, 5700, 8580, 10020) }
+  report Q_liv { times = [h](200, 239.9, 240, 240.1, 360, 1320, 2760, 4260, 5700, 8580, 10020) }
+  report Q_exh { times = [h](200, 239.9, 240, 240.1, 360, 1320, 2760, 4260, 5700, 8580, 10020) }
+  report Q_met { times = [h](200, 239.9, 240, 240.1, 360, 1320, 2760, 4260, 5700, 8580, 10020) }
+  report C_exh_ug { times = [h](239.9, 245, 270, 360, 1320, 2760, 4260, 5700, 8580, 10020) }
+  report C_ven { times = [h](239.9, 360, 1320, 2760, 4260, 5700, 8580, 10020) }
+  integration = scipy(
+    method = LSODA,
+    rtol = 1e-06,
+    atol = 1e-06
+  )
+}
+
+# Translated from MCSim; suggested SciPy method: LSODA
+model MCSim_perc_2 {
+  time_unit = [h]
+  units = none
+  param PPM_per_mg_per_l = 72.0 / 0.488
+  param mg_per_l_per_PPM = 1 / PPM_per_mg_per_l
+  param InhMag = 144
+  param Period = 1e10
+  param Exposure = 240
+  param IngDose = 0.0
+  param LeanBodyWt = 55
+  param Pct_M_fat = .16
+  param Pct_LM_liv = .03
+  param Pct_LM_wp = .17
+  param Pct_LM_pp = .70
+  param Pct_Flow_fat = .09
+  param Pct_Flow_liv = .34
+  param Pct_Flow_wp = .50
+  param Pct_Flow_pp = .07
+  param PC_fat = 144
+  param PC_liv = 4.6
+  param PC_wp = 8.7
+  param PC_pp = 1.4
+  param PC_art = 12.0
+  param Flow_pul = 8.0
+  param Vent_Perf = 1.14
+  param sc_Vmax = .0026
+  param Km = 1.0
+  param BodyWt = LeanBodyWt / (1 - Pct_M_fat)
+  param V_fat = Pct_M_fat * BodyWt / 0.92
+  param V_liv = Pct_LM_liv * LeanBodyWt
+  param V_wp = Pct_LM_wp * LeanBodyWt
+  param V_pp = 0.9 * LeanBodyWt - V_liv - V_wp
+  param Flow_fat = Pct_Flow_fat * Flow_tot
+  param Flow_liv = Pct_Flow_liv * Flow_tot
+  param Flow_wp = Flow_tot - Flow_fat - Flow_liv - Flow_pp
+  param Flow_pp = Pct_Flow_pp * Flow_tot
+  param Flow_tot = Flow_alv / Vent_Perf
+  param Flow_alv = Flow_pul * 0.7
+  param Vmax = sc_Vmax * exp (0.7 * log (LeanBodyWt))
+  let Cout_fat = Q_fat / (V_fat * PC_fat)
+  let Cout_wp = Q_wp / (V_wp * PC_wp)
+  let Cout_pp = Q_pp / (V_pp * PC_pp)
+  let Cout_liv = Q_liv / (V_liv * PC_liv)
+  let dQ_ven = Flow_fat * Cout_fat + Flow_wp * Cout_wp + Flow_pp * Cout_pp + Flow_liv * Cout_liv
+  let C_ven = dQ_ven / Flow_tot
+  let C_art = (Flow_alv * C_inh / PPM_per_mg_per_l + dQ_ven) / (Flow_tot + Flow_alv / PC_art)
+  let C_alv = C_art / PC_art
+  let C_exh = 0.7 * C_alv + 0.3 * C_inh / PPM_per_mg_per_l
+  let dQmet_liv = Vmax * Q_liv / (Km + Q_liv)
+  let C_liv = Q_liv / V_liv
+  let Pct_metabolized = (select((InhMag) != 0 -> 100 * Q_met / (1440 * Flow_alv * InhMag * mg_per_l_per_PPM), otherwise -> 0))
+  let C_exh_ug = C_exh * 1000
+  let C_inh = repeat(pulse(InhMag, duration = (Exposure) * 1 [h]), every = (Period) * 1 [h], start = 0.0 [h])
+  let R_ing = 0
+  state Q_fat [unitless] = 0
+  state Q_wp [unitless] = 0
+  state Q_pp [unitless] = 0
+  state Q_liv [unitless] = 0
+  state Q_exh [unitless] = 0
+  state Q_met [unitless] = 0
+  d(Q_fat)/dt = Flow_fat * (C_art - Cout_fat)
+  d(Q_wp)/dt = Flow_wp * (C_art - Cout_wp)
+  d(Q_pp)/dt = Flow_pp * (C_art - Cout_pp)
+  d(Q_liv)/dt = R_ing + Flow_liv * (C_art - Cout_liv) - dQmet_liv
+  d(Q_exh)/dt = Flow_alv * C_alv
+  d(Q_met)/dt = dQmet_liv
+  output Q_fat
+  output Q_wp
+  output Q_pp
+  output Q_liv
+  output Q_exh
+  output Q_met
+  output C_exh_ug
+  output C_ven
+}
+
+scenario MCSim_perc_2_Trajectory for MCSim_perc_2 {
+  report Q_fat { times = [h](200, 239.9, 240, 240.1, 360, 1320, 2760, 4260, 5700, 8580, 10020) }
+  report Q_wp { times = [h](200, 239.9, 240, 240.1, 360, 1320, 2760, 4260, 5700, 8580, 10020) }
+  report Q_pp { times = [h](200, 239.9, 240, 240.1, 360, 1320, 2760, 4260, 5700, 8580, 10020) }
+  report Q_liv { times = [h](200, 239.9, 240, 240.1, 360, 1320, 2760, 4260, 5700, 8580, 10020) }
+  report Q_exh { times = [h](200, 239.9, 240, 240.1, 360, 1320, 2760, 4260, 5700, 8580, 10020) }
+  report Q_met { times = [h](200, 239.9, 240, 240.1, 360, 1320, 2760, 4260, 5700, 8580, 10020) }
+  report C_exh_ug { times = [h](239.9, 245, 270, 360, 1320, 2760, 4260, 5700, 8580, 10020) }
+  report C_ven { times = [h](239.9, 360, 1320, 2760, 4260, 5700, 8580, 10020) }
+  integration = scipy(
+    method = LSODA,
+    rtol = 1e-06,
+    atol = 1e-06
+  )
+}

@@ -1,0 +1,17 @@
+model TwoStateChainExample {
+  param k12 [1/h] = 0.5
+  param k20 [1/h] = 0.1
+
+  state source [mg] = 100
+  state sink [mg] = 0
+
+  d(source)/dt = -k12 * source
+  d(sink)/dt = k12 * source - k20 * sink
+
+  output source, sink
+}
+
+scenario Default for TwoStateChainExample {
+  times = every 0.1 [h] until 24 [h]
+  report source, sink
+}

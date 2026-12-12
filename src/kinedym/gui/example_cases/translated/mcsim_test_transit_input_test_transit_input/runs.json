@@ -1,0 +1,42 @@
+[
+  {
+    "model": "MCSim_test_transit_input_1",
+    "integrator": "Lsodes",
+    "method": "LSODA",
+    "rtol": 1e-05,
+    "atol": 1e-07,
+    "fixed_step": null
+  },
+  {
+    "model": "MCSim_test_transit_input_2",
+    "integrator": "Lsodes",
+    "method": "LSODA",
+    "rtol": 1e-05,
+    "atol": 1e-07,
+    "fixed_step": null
+  },
+  {
+    "model": "MCSim_test_transit_input_3",
+    "integrator": "Lsodes",
+    "method": "LSODA",
+    "rtol": 1e-05,
+    "atol": 1e-07,
+    "fixed_step": null
+  },
+  {
+    "model": "MCSim_test_transit_input_4",
+    "integrator": "Lsodes",
+    "method": "LSODA",
+    "rtol": 1e-05,
+    "atol": 1e-07,
+    "fixed_step": null
+  },
+  {
+    "model": "MCSim_test_transit_input_5",
+    "integrator": "Lsodes",
+    "method": "LSODA",
+    "rtol": 1e-05,
+    "atol": 1e-07,
+    "fixed_step": null
+  }
+]

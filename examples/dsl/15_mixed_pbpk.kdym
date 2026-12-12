@@ -1,0 +1,64 @@
+function flow_limited(flow, source_conc, tissue_conc, partition) {
+  return flow * (source_conc - tissue_conc / partition)
+}
+
+model MixedPbpkExample {
+  param BW [kg] = 70
+  param body_density [kg/L] = 1
+  param QCC [L/h/kg^0.75] = 15
+  param VBC [unitless] = 0.07
+  param VLC [unitless] = 0.026
+  param VFC [unitless] = 0.21
+  param QLC [unitless] = 0.25
+  param QFC [unitless] = 0.05
+  param PL [unitless] = 4.0
+  param PF [unitless] = 25.0
+  param PAF [L/h] = 0.35
+  param CLmetab [L/h] = 1.5
+  param QC [L/h] = QCC * BW^0.75
+
+  compartment blood {
+    volume [L] = VBC * (BW / body_density)
+  }
+
+  compartment liver {
+    volume [L] = VLC * (BW / body_density)
+  }
+
+  param Q_liver [L/h] = QLC * QC
+  let liver_uptake [mg/h] = flow_limited(Q_liver, blood.conc, liver.conc, PL)
+  let liver_elim [mg/h] = CLmetab * liver.conc
+
+  compartment fat_vascular {
+    volume [L] = 0.02 * VFC * (BW / body_density)
+  }
+  compartment fat_tissue {
+    volume [L] = 0.98 * VFC * (BW / body_density)
+  }
+
+  param Q_fat [L/h] = QFC * QC
+  let fat_perfusion [mg/h] = Q_fat * (blood.conc - fat_vascular.conc)
+  let fat_diffusion [mg/h] = PAF * (fat_vascular.conc - fat_tissue.conc / PF)
+
+  event bolus {
+    at = 0 [h]
+    add blood.amount = 100 [mg]
+  }
+
+  output blood.conc, liver.conc, fat_tissue.conc
+
+  state liver.amount [mg] = 0
+  state fat_vascular.amount [mg] = 0
+  state fat_tissue.amount [mg] = 0
+  state blood.amount [mg] = 0
+
+  d(liver.amount)/dt = liver_uptake - liver_elim
+  d(fat_vascular.amount)/dt = fat_perfusion - fat_diffusion
+  d(fat_tissue.amount)/dt = fat_diffusion
+  d(blood.amount)/dt = -liver_uptake - fat_perfusion
+}
+
+scenario Default for MixedPbpkExample {
+  times = every 0.1 [h] until 48 [h]
+  report blood.conc, liver.conc, fat_tissue.conc
+}

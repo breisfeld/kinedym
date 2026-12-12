@@ -1,0 +1,41 @@
+model ParallelAbsorptionExample {
+  param CL [L/h] = 4
+  param Vc [L] = 20
+  param ka_fast [1/h] = 1.8
+  param ka_slow [1/h] = 0.25
+  param dose_fast = 60 [mg]
+  param dose_slow = 40 [mg]
+
+  compartment central {
+    volume [L] = Vc
+  }
+
+  state central.amount [mg] = 0
+  state gut_fast [mg] = 0
+  let absorption_fast = ka_fast * gut_fast
+  d(gut_fast)/dt = -absorption_fast
+  state gut_slow [mg] = 0
+  let absorption_slow = ka_slow * gut_slow
+  d(gut_slow)/dt = -absorption_slow
+
+  d(central.amount)/dt = (
+    absorption_fast + absorption_slow - CL * central.conc
+  )
+
+  event fast_fraction {
+    at = 0 [h]
+    add gut_fast = dose_fast
+  }
+
+  event slow_fraction {
+    at = 0 [h]
+    add gut_slow = dose_slow
+  }
+
+  output central.amount, central.conc
+}
+
+scenario Default for ParallelAbsorptionExample {
+  times = every 0.1 [h] until 24 [h]
+  report central.amount, central.conc
+}

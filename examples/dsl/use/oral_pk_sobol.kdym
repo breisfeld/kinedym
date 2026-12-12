@@ -1,0 +1,32 @@
+# Demonstration budgets: increase base size and replicate count independently.
+use "models/oral_pk.kdym" as Oral
+
+sensitivity ExposureDrivers for Oral {
+  metric_times = until 48 [h]
+  design sobol {
+    base_samples = 32
+    scrambles = 4
+    seed = 0
+    second_order = false
+  }
+  confidence_level = 0.95
+  parameters {
+    CL_renal = [2 [L/h], 6 [L/h]]
+    CL_hepatic = [1 [L/h], 4 [L/h]]
+    Vc = [15 [L], 30 [L]]
+    Vp = [25 [L], 70 [L]]
+    Q = [4 [L/h], 15 [L/h]]
+    ka = [0.5 [1/h], 2.5 [1/h]]
+    F = [0.6 [unitless], 0.95 [unitless]]
+  }
+  metrics {
+    peak = cmax(central.conc)
+    auc48 = exposure at 48 [h]
+    trough48 = central.conc at 48 [h]
+  }
+}
+
+scenario Default for Oral {
+  times = every 0.5 [h] until 48 [h]
+  report central.conc, peripheral.conc, gut, exposure
+}

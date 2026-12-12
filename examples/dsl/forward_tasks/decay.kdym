@@ -1,0 +1,33 @@
+model UncertainDecay {
+  param k = 0.2 [1/h]
+  state amount [mg] = 100
+  d(amount)/dt = -k * amount
+  output amount
+}
+
+scenario Default for UncertainDecay {
+  times = every 0.5 [h] until 24 [h]
+  report amount
+}
+
+montecarlo Uncertainty for UncertainDecay {
+  metric_times = until 24 [h]
+  samples = 100
+  seed = 42
+  vary { k ~ uniform(lower = 0.1 [1/h], upper = 0.3 [1/h]) }
+  metrics {
+    final = amount at 24 [h]
+    exposure = auc(amount)
+  }
+}
+
+ensemble Replay for UncertainDecay {
+  parameters = import("parameter_draws.csv")
+  metrics { final = amount at 24 [h] }
+}
+
+sensitivity Drivers for UncertainDecay {
+  design sobol { base_samples = 256 }
+  parameters { k = [0.1 [1/h], 0.3 [1/h]] }
+  metrics { final = amount at 24 [h] }
+}

@@ -1,0 +1,19 @@
+model ConstantRateInfusionExample {
+  param CL [L/h] = 5
+
+  compartment central {
+    volume [L] = 10
+  }
+
+  state central.amount [mg] = 0
+
+  let infusion [mg/h] = pulse(100 [mg] / 4 [h], start = 2 [h], duration = 4 [h])
+  d(central.amount)/dt = -CL * central.conc + infusion
+
+  output central.amount, central.conc
+}
+
+scenario Default for ConstantRateInfusionExample {
+  times = every 0.1 [h] until 20 [h]
+  report central.amount, central.conc
+}

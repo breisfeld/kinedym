@@ -1,0 +1,19 @@
+# Candidate generation is separate from the retained evaluation budget.
+use "models/decay.kdym" as Decay
+
+sensitivity Screening for Decay {
+  design morris {
+    trajectories = 24
+    seed = 0
+    levels = 6
+    optimal_trajectories = 8
+    local_optimization = true
+  }
+  bootstrap_resamples = 1000
+  confidence_level = 0.9
+  parameters {
+    k = [0.1 [1/h], 0.3 [1/h]]
+    initial = [80 [mg], 120 [mg]]
+  }
+  metrics { remaining = amount at 6 [h] }
+}

@@ -1,0 +1,45 @@
+# Translated from MCSim; suggested SciPy method: LSODA
+model MCSim_binomial {
+  time_unit = [h]
+  units = none
+  param A = 0.1
+  param B = 1
+  param C = 1
+  let P = A * exp (B * sin (C * t))
+  output P
+}
+
+scenario MCSim_binomial_Trajectory for MCSim_binomial {
+  times = [h](0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10)
+  report P
+  integration = scipy(
+    method = LSODA,
+    rtol = 1e-05,
+    atol = 1e-07
+  )
+}
+
+estimation MCSim_binomial_Hierarchical for MCSim_binomial {
+  data {
+    source "MCSim_binomial_mcmc_data.csv" {
+      time = "time_h" [h]
+      observe P = "P" [unitless]
+    }
+  }
+  priors {
+    A ~ uniform(lower = 0, upper = 0.5)
+    B ~ truncnormal(mean = 0.01, sd = 0.01, lower = 0.000001, upper = 0.999999)
+    C ~ uniform(lower = 0, upper = 0.1)
+  }
+  likelihood {
+    error = binomial(trials = "trials_P")
+    output P {
+      error = binomial(trials = "trials_P")
+    }
+  }
+  integration = scipy(method = LSODA, rtol = 1e-05, atol = 1e-07)
+  sampler = random_walk(
+    chains = 4, draws = 20000,
+    tune = 5000, seed = 434563
+  )
+}

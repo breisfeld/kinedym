@@ -1,0 +1,30 @@
+# Deterministic link function from MCSim linear/linear.model.
+# Synthetic observations and fit settings are Kinedym teaching additions.
+model LinearRegression {
+  param A = 2 [unitless]
+  param B = 1 [unitless]
+  let y = A + B * t/1 [h]
+  output y
+}
+
+scenario Default for LinearRegression {
+  times = every 0.1 [h] until 10 [h]
+  report y
+}
+estimation LinearFit for LinearRegression {
+  data {
+    source "observations.csv" {
+      time = "time" [h]
+      observe y = "observed" [unitless]
+    }
+  }
+  priors {
+    A ~ normal(mean = 2, sd = 2)
+    B ~ normal(mean = 1, sd = 1)
+  }
+  likelihood {
+    noise = 0.2 [unitless]
+  }
+  sampler = nuts(chains = 4, draws = 1000, tune = 1000,
+    target_accept_prob = 0.9, max_tree_depth = 8, seed = 20261020)
+}

@@ -1,0 +1,33 @@
+model DosedDecay {
+  time_unit = [h]
+  param k [1/h] = 0.2
+  state amount [mg] = 0
+  d(amount)/dt = -k * amount
+  event bolus {
+    at = import("data/doses.csv", time = "time_h", value = "amount_mg") {
+      col_mapping { individual = "subject" }
+    }
+    add amount = event.value
+  }
+  output amount
+}
+
+scenario Default for DosedDecay {
+  times = every 1 [h] until 8 [h]
+  report amount
+}
+
+estimation FitDosedDecay for DosedDecay {
+  data {
+    source "data/dose_observations.csv" {
+      time = "time_h" [h]
+      observe amount = "observed_mg" [mg]
+      id individual = "subject"
+    }
+  }
+  priors { k ~ lognormal(gm = 0.2 [1/h], sdlog = 0.5) }
+  likelihood {
+    noise = 1 [mg]
+  }
+  sampler = random_walk(chains = 1, draws = 6, tune = 4, seed = 11)
+}

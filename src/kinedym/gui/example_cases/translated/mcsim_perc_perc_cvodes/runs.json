@@ -1,0 +1,18 @@
+[
+  {
+    "model": "MCSim_perc_1",
+    "integrator": "Cvodes",
+    "method": "BDF",
+    "rtol": 1e-06,
+    "atol": 1e-06,
+    "fixed_step": null
+  },
+  {
+    "model": "MCSim_perc_2",
+    "integrator": "Cvodes",
+    "method": "BDF",
+    "rtol": 1e-06,
+    "atol": 1e-06,
+    "fixed_step": null
+  }
+]
