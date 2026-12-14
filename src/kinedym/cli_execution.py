@@ -140,6 +140,7 @@ from kinedym.result_bundle import (
     verify_bundle,
     write_bundle,
 )
+from kinedym.run_comparison import ScenarioComparison
 from kinedym.run_facts import RunFactsService
 from kinedym.run_outcome import OutcomeStatus, RunOutcome
 from kinedym.scenario_configuration import scenario_task_name
@@ -1736,7 +1737,7 @@ def _study_compare_runs_command(args: argparse.Namespace) -> int:
     return 0
 
 
-def _comparison_json(comparison: Any) -> dict[str, Any]:
+def _comparison_json(comparison: ScenarioComparison) -> dict[str, object]:
     return {
         "baseline_run_id": comparison.baseline_run_id,
         "baseline_artifact_id": comparison.baseline_artifact_id,

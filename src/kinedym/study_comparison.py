@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from kinedym.comparison_analysis import Alignment
-from kinedym.gui.run_comparison import (
+from kinedym.run_comparison import (
     RunComparisonService,
     ScenarioComparison,
 )

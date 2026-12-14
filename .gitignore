@@ -31,6 +31,7 @@ htmlcov/
 *.sqlite-wal
 *.log
 /cooling.png
+tests
 
 # Ship the example library consumed by Workbench
 !/src/kinedym/gui/example_cases/archives/*.kstudy.zip
