@@ -296,10 +296,21 @@ Report issues on [GitHub](https://github.com/breisfeld/kinedym/issues). Include
 the command, operating system, Python version, diagnostic output, and a small
 model that reproduces the problem if you can share it.
 
-## Third-party notices
+## Licensing
+
+Kinedym’s original software is distributed under the
+[PolyForm Noncommercial License 1.0.0](LICENSE). Commercial licensing is
+available by separate agreement.
+
+Kinedym’s original documentation, including this README and the guides under
+`docs/`, is distributed under the
+[Creative Commons Attribution-NonCommercial 4.0 International License](docs/LICENSE)
+(CC BY-NC 4.0), except where otherwise indicated.
+
+### Third-party notices
 
 The source distribution carries the
 [liblsoda license](src/kinedym/_vendor/liblsoda/LICENSE) and the
 [PyMC notice](src/kinedym/licenses/PyMC-LICENSE). The Workbench example library
-includes translated and adapted [GNU MCSim cases](docs/gui/example-library.md)
-and the [GNU MCSim license](src/kinedym/licenses/GNU-MCSim-COPYING).
+includes [GNU MCSim cases](docs/gui/example-library.md), including translations
+and adaptations, under the [GNU MCSim license](src/kinedym/licenses/GNU-MCSim-COPYING).

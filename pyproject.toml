@@ -3,7 +3,16 @@ name = "kinedym"
 version = "0.1.0"
 description = "A Python framework for ODE simulation, sensitivity analysis, and Bayesian inference with automatic unit checking."
 readme = "README.md"
-authors = [{ name = "breisfeld" }]
+authors = [{ name = "brad reisfeld" }]
+license = "PolyForm-Noncommercial-1.0.0 AND CC-BY-NC-4.0 AND Apache-2.0 AND MIT AND GPL-3.0-or-later"
+license-files = [
+    "LICENSE",
+    "docs/LICENSE",
+    "src/kinedym/_vendor/liblsoda/LICENSE",
+    "src/kinedym/licenses/GNU-MCSim-AUTHORS",
+    "src/kinedym/licenses/GNU-MCSim-COPYING",
+    "src/kinedym/licenses/PyMC-LICENSE",
+]
 requires-python = ">=3.13"
 dependencies = [
     "arviz>=0.23.4",
