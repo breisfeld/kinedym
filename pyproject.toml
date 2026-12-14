@@ -15,7 +15,8 @@ license-files = [
 ]
 requires-python = ">=3.13"
 dependencies = [
-    "arviz>=0.23.4",
+    # Inference data construction uses the ArviZ 0.23 API.
+    "arviz~=0.23.4",
     "cloudpickle>=3.1.2",
     "mici>=0.4.1",
     "numpy>=2.5.2",

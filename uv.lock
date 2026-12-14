@@ -420,7 +420,7 @@ xlsx = [
 
 [package.metadata]
 requires-dist = [
-    { name = "arviz", specifier = ">=0.23.4" },
+    { name = "arviz", specifier = "~=0.23.4" },
     { name = "cloudpickle", specifier = ">=3.1.2" },
     { name = "marimo", marker = "extra == 'notebooks'", specifier = ">=0.24,<0.25" },
     { name = "matplotlib", specifier = ">=3.11.1" },
