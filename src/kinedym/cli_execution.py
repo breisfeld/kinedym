@@ -2511,7 +2511,6 @@ def _run_trajectory(args: argparse.Namespace) -> int:
         return _emit_payload(
             {"ok": False, "diagnostics": _diagnostics_json(diagnostics)}
         )
-    _warn_fixed_step_options(args, solver_options, diagnostics)
     if (
         isinstance(solver_options, ScipySolverOptions)
         and solver_options.fixed_step is None
@@ -2531,6 +2530,8 @@ def _run_trajectory(args: argparse.Namespace) -> int:
             {"ok": False, "diagnostics": _diagnostics_json(diagnostics)}
         )
     diagnostics.extend(preflight.diagnostics)
+    if preflight.ready:
+        _warn_fixed_step_options(args, solver_options, diagnostics)
     if args.dry_run or not preflight.ready:
         return _emit_payload(
             {

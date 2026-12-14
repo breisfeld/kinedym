@@ -76,7 +76,6 @@ STATEMENT_KEYWORDS = {
     "sensitivity": _FORWARD_SETTINGS | {"bootstrap_resamples", "confidence_level"},
     "estimation": frozenset({"integration", "sampler"}),
     "source": SOURCE_BINDING_KEYWORDS | {"time"},
-    "parameters": frozenset({"param"}),
     "likelihood": frozenset({"error", "noise", "noise_proportional"}),
     "hierarchical": frozenset({"nested"}),
     "export": frozenset({"formats"}),

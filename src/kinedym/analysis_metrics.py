@@ -455,11 +455,11 @@ def run_scenario_task(
     """Evaluate a supplied trajectory, or solve with metric error control.
 
     Omit ``solution`` for adaptive metric resolution. Pass ``dense_output`` to
-    sample all refinement grids from one bounded solve. ``NativeValueSolverOptions``
-    selects the native LSODA value solver for capture. Supplied solutions use their
-    observation arrays, recorded binding and solver metadata. Scenario overrides
-    take precedence over caller parameters, and those effective overrides must
-    agree with a recorded binding.
+    sample all refinement grids from one bounded solve. The native LSODA value
+    solver uses bounded dense capture with default limits when ``dense_output``
+    is omitted. Supplied solutions use their observation arrays, recorded binding
+    and solver metadata. Scenario overrides take precedence over caller parameters,
+    and those effective overrides must agree with a recorded binding.
     """
     from kinedym.analysis import _task_metric_grid
 
